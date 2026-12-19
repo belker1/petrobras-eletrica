@@ -3,6 +3,7 @@ import { AREAS, LETRAS, ORDEM_AREAS, type Area, type Questao } from '../domain/t
 import { registrarTentativa, type ResultadoTentativa } from '../store/db';
 import type { Dados } from '../store/useDados';
 import { Alternativas, atalhoPermitido, indiceDaTecla } from '../components/QuestaoInterativa';
+import { linkFormulario } from '../formulario/formulario';
 
 const DIFICULDADES = { 1: 'Fácil', 2: 'Média', 3: 'Difícil' } as const;
 
@@ -263,6 +264,11 @@ export function Questoes({ dados, recarregar }: { dados: Dados; recarregar: () =
               </p>
               <h3 style={{ marginTop: '0.8rem', marginBottom: 0 }}>Resolução</h3>
               <p className="resolucao">{atual.resolucao}</p>
+              {linkFormulario(atual.topicoId) && (
+                <a className="pequeno" href={linkFormulario(atual.topicoId)}>
+                  Ver fórmulas de {topicoAtual?.nome ?? 'este tópico'} no Formulário →
+                </a>
+              )}
             </div>
           )}
 

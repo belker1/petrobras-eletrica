@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Painel } from './pages/Painel';
 import { Questoes } from './pages/Questoes';
-import { Formulario } from './pages/Esqueletos';
 import { Plano } from './pages/Plano';
 import { Simulado } from './pages/Simulado';
 import { Erros } from './pages/Erros';
 import { useDados } from './store/useDados';
+
+// KaTeX + marked só são baixados ao abrir o Formulário
+const Formulario = lazy(() => import('./pages/Formulario').then((m) => ({ default: m.Formulario })));
 
 const ABAS = [
   { id: 'painel', nome: 'Painel' },
@@ -86,7 +88,11 @@ export default function App() {
             {aba === 'plano' && <Plano dados={estado.dados} recarregar={recarregar} />}
             {aba === 'simulado' && <Simulado dados={estado.dados} recarregar={recarregar} />}
             {aba === 'erros' && <Erros dados={estado.dados} recarregar={recarregar} />}
-            {aba === 'formulario' && <Formulario />}
+            {aba === 'formulario' && (
+              <Suspense fallback={<p className="suave">Carregando formulário…</p>}>
+                <Formulario dados={estado.dados} />
+              </Suspense>
+            )}
           </>
         )}
       </main>

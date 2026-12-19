@@ -22,6 +22,7 @@ import {
   salvarHorasSemana,
 } from '../store/db';
 import type { Dados } from '../store/useDados';
+import { linkFormulario } from '../formulario/formulario';
 
 const fmtDataHora = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 const DURACAO_BLOCO_SEG = MINUTOS_BLOCO * 60;
@@ -243,6 +244,7 @@ export function Plano({ dados, recarregar }: { dados: Dados; recarregar: () => v
                       Parar cronômetro
                     </button>
                     <span className="espaco" />
+                    {linkFormulario(proximo.topicoId) && <a href={linkFormulario(proximo.topicoId)}>Formulário →</a>}
                     <a href={`#questoes?topico=${encodeURIComponent(proximo.topicoId)}`}>Treinar questões →</a>
                   </div>
                 </>
@@ -258,6 +260,7 @@ export function Plano({ dados, recarregar }: { dados: Dados; recarregar: () => v
                     Pular
                   </button>
                   <span className="espaco" />
+                  {linkFormulario(proximo.topicoId) && <a href={linkFormulario(proximo.topicoId)}>Formulário →</a>}
                   <a href={`#questoes?topico=${encodeURIComponent(proximo.topicoId)}`}>Treinar questões →</a>
                 </div>
               )}

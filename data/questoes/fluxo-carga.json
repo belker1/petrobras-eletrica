@@ -78,5 +78,53 @@
     "resolucao": "P ≈ (V1·V2/X) sen δ → controlado pela diferença angular.\nQ ≈ (V1/X)(V1 − V2 cos δ) ≈ (V1/X)(V1 − V2) para δ pequeno → controlado pela diferença de módulos.\nPor isso há o acoplamento P–δ e Q–V usado nos métodos desacoplados e no controle de tensão por reativos.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-06",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Em um sistema de três barras, a barra 1 liga-se à barra 2 por uma linha de impedância j0,1 pu e à barra 3 por uma linha de impedância j0,2 pu (sem elementos em derivação). O elemento Y11 da matriz admitância nodal é:",
+    "alternativas": [
+      "Y11 = +j15 pu",
+      "Y11 = −j0,3 pu",
+      "Y11 = −j10 pu",
+      "Y11 = +j5 pu",
+      "Y11 = −j15 pu"
+    ],
+    "correta": 4,
+    "resolucao": "Elemento diagonal: soma das admitâncias ligadas à barra.\ny12 = 1/(j0,1) = −j10; y13 = 1/(j0,2) = −j5.\nY11 = −j10 − j5 = −j15 pu.\nElementos fora da diagonal: Y12 = −y12 = +j10; Y13 = +j5.\nDistratores: −j0,3 soma impedâncias em vez de admitâncias; +j15 erra o sinal (1/j = −j).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-07",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Duas barras são ligadas por uma linha de impedância j0,1 pu. A barra 1 é a referência (V1 = 1∠0° pu); a barra 2 é PQ, com carga de 0,5 pu de potência ativa e reativa nula. Partindo de V2 = 1∠0°, a primeira iteração de Gauss-Seidel fornece V2 com ângulo de, aproximadamente:",
+    "alternativas": [
+      "−2,86°",
+      "−1,43°",
+      "−5,73°",
+      "2,86°",
+      "−28,6°"
+    ],
+    "correta": 0,
+    "resolucao": "Y22 = 1/(j0,1) = −j10; Y21 = +j10. Potência injetada na barra 2: S2 = −0,5 + j0.\nV2 = (1/Y22)·[S2*/V2* − Y21·V1] = (1/(−j10))·[−0,5/1 − j10·1].\n1/(−j10) = j0,1 → V2 = j0,1·(−0,5 − j10) = 1 − j0,05.\nÂngulo: arctan(−0,05/1) ≈ −2,86° (|V2| ≈ 1,001 pu).\nÂngulo negativo: a barra de carga fica atrasada em relação à de referência, coerente com P fluindo de 1 para 2.\nDistratores: −5,73° corresponde a 0,1 rad; 2,86° erra o sinal (carga tratada como geração).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-08",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Em um estudo de fluxo de carga linearizado (CC), na base de 100 MVA, uma linha de reatância 0,05 pu liga a barra 1 (θ1 = 0) à barra 2 (θ2 = −0,1 rad). O fluxo de potência ativa da barra 1 para a barra 2 é:",
+    "alternativas": [
+      "20 MW",
+      "200 MW",
+      "50 MW",
+      "100 MW",
+      "400 MW"
+    ],
+    "correta": 1,
+    "resolucao": "Fluxo CC: P12 = (θ1 − θ2)/x12 = (0 − (−0,1))/0,05 = 2,0 pu.\nP12 = 2,0 · 100 = 200 MW.\nO ângulo deve estar em radianos; o modelo despreza perdas e supõe |V| = 1 pu.\nDistratores: 50 MW divide x por θ (0,05/0,1 · 100); 400 MW dobra o resultado.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

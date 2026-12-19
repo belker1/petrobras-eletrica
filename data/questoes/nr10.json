@@ -62,5 +62,53 @@
     "resolucao": "Item 10.2.4 da NR-10: estabelecimentos com carga instalada superior a 75 kW devem constituir e manter o Prontuário de Instalações Elétricas.\nO prontuário reúne, entre outros: conjunto de procedimentos e instruções técnicas e administrativas de segurança, documentação das inspeções e medições do sistema de proteção contra descargas atmosféricas e aterramentos, especificação dos EPC/EPI, documentação de qualificação e autorização dos trabalhadores e relatório técnico das inspeções com recomendações.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "nr10-05",
+    "topicoId": "nr10",
+    "enunciado": "De acordo com a NR-10 (item 10.8), é considerado profissional legalmente habilitado o trabalhador:",
+    "alternativas": [
+      "que recebeu capacitação sob orientação de profissional autorizado",
+      "previamente qualificado e com registro no competente conselho de classe",
+      "que tem anuência formal da empresa para trabalhar em instalações elétricas",
+      "que concluiu o curso básico de segurança em instalações e serviços com eletricidade",
+      "que comprovou conclusão de curso específico na área elétrica reconhecido pelo Sistema Oficial de Ensino"
+    ],
+    "correta": 1,
+    "resolucao": "Item 10.8 da NR-10:\n• Qualificado (10.8.1): comprovou conclusão de curso específico na área elétrica reconhecido pelo Sistema Oficial de Ensino.\n• Habilitado (10.8.2): previamente qualificado e com registro no competente conselho de classe.\n• Capacitado (10.8.3): recebeu capacitação sob orientação e responsabilidade de profissional habilitado e autorizado, e trabalha sob a responsabilidade de profissional habilitado e autorizado.\n• Autorizado (10.8.4): qualificados ou capacitados e habilitados, com anuência formal da empresa.\nO curso básico (NR-10) é exigência de treinamento para os autorizados, não define habilitação.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "nr10-06",
+    "topicoId": "nr10",
+    "enunciado": "Segundo a NR-10, os serviços em instalações elétricas energizadas em alta tensão:",
+    "alternativas": [
+      "podem ser realizados por trabalhador capacitado sem supervisão",
+      "dispensam ordem de serviço quando forem de rotina",
+      "não podem ser realizados individualmente",
+      "podem ser feitos por qualquer profissional qualificado, sem autorização",
+      "são permitidos apenas em extra-baixa tensão"
+    ],
+    "correta": 2,
+    "resolucao": "Item 10.7.3 da NR-10: os serviços em instalações elétricas energizadas em AT, bem como aqueles executados no SEP, não podem ser realizados individualmente.\nAlém disso, os trabalhadores que intervêm em AT devem ser autorizados e ter o treinamento complementar (SEP) previsto na norma, e o serviço deve ser precedido de ordem de serviço específica.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "nr10-07",
+    "topicoId": "nr10",
+    "enunciado": "Segundo a NR-10 (item 10.2.8.2), as medidas de proteção coletiva compreendem, prioritariamente:",
+    "alternativas": [
+      "o uso de luvas isolantes e vestimentas antichama",
+      "a sinalização da área e o isolamento com fitas",
+      "o aterramento temporário de todas as massas",
+      "a desenergização elétrica e, na sua impossibilidade, o emprego de tensão de segurança",
+      "o uso de ferramentas isoladas"
+    ],
+    "correta": 3,
+    "resolucao": "Item 10.2.8.2: as medidas de proteção coletiva compreendem, prioritariamente, a desenergização elétrica conforme estabelece a norma e, na sua impossibilidade, o emprego de tensão de segurança.\nNa impossibilidade dessas medidas, adotam-se outras, como isolação das partes vivas, obstáculos, barreiras, sinalização, sistema de seccionamento automático e bloqueio do religamento automático.\nLuvas e vestimentas são EPI, usados quando as medidas coletivas forem insuficientes.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

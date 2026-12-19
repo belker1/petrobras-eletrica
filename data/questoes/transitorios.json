@@ -78,5 +78,53 @@
     "resolucao": "Em CC, em regime, nada varia: dv/dt = 0 e di/dt = 0.\nCapacitor: i = C dv/dt = 0 → circuito aberto.\nIndutor: v = L di/dt = 0 → curto-circuito.\nPor isso, ao analisar transitórios, calcula-se x(∞) substituindo C por aberto e L por curto.",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "transitorios-06",
+    "topicoId": "transitorios",
+    "enunciado": "Um capacitor de 10 µF, carregado inicialmente com 20 V, é ligado em t = 0, por meio de um resistor de 1 kΩ, a uma fonte CC de 5 V. A tensão no capacitor em t = 10 ms é, aproximadamente:",
+    "alternativas": [
+      "5,52 V",
+      "10,5 V",
+      "7,36 V",
+      "12,6 V",
+      "14,5 V"
+    ],
+    "correta": 1,
+    "resolucao": "τ = RC = 1×10³ · 10×10⁻⁶ = 10 ms.\nResposta completa: v(t) = v(∞) + [v(0) − v(∞)] e^(−t/τ) = 5 + (20 − 5) e^(−t/τ).\nv(10 ms) = 5 + 15 · e^(−1) = 5 + 15 · 0,368 ≈ 10,5 V.\nDistratores: 7,36 V supõe descarga até zero (20 e^(−1)); 14,5 V = 20 − 15 e^(−1) (sinal invertido); 5,52 V é só a parcela transitória.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "transitorios-07",
+    "topicoId": "transitorios",
+    "enunciado": "Um indutor de 0,2 H conduz 2 A em regime quando, em t = 0, a fonte é retirada e o indutor passa a descarregar sobre um resistor de 100 Ω. O tempo necessário para a corrente cair a 0,5 A é, aproximadamente:",
+    "alternativas": [
+      "1,39 ms",
+      "2,00 ms",
+      "2,77 ms",
+      "4,00 ms",
+      "6,00 ms"
+    ],
+    "correta": 2,
+    "resolucao": "τ = L/R = 0,2/100 = 2 ms; i(t) = 2 e^(−t/τ).\n0,5 = 2 e^(−t/τ) → e^(−t/τ) = 0,25 → t = τ · ln 4 = 2 · 1,386 ≈ 2,77 ms.\nDistratores: 2,00 ms é uma constante de tempo (cai só a 36,8%); 1,39 ms = τ · ln 2 (corrente de 1 A).\nAtenção prática: no instante da abertura, a tensão sobre o resistor salta para 2 · 100 = 200 V.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "transitorios-08",
+    "topicoId": "transitorios",
+    "enunciado": "Um circuito RLC série tem L = 0,1 H e C = 10 µF. O valor de R que torna a resposta natural criticamente amortecida é:",
+    "alternativas": [
+      "50 Ω",
+      "100 Ω",
+      "141 Ω",
+      "200 Ω",
+      "400 Ω"
+    ],
+    "correta": 3,
+    "resolucao": "Série: α = R/(2L) e ω0 = 1/√(LC). Amortecimento crítico: α = ω0.\nR/(2L) = 1/√(LC) → R = 2√(L/C) = 2 · √(0,1/10×10⁻⁶) = 2 · 100 = 200 Ω.\nR > 200 Ω → superamortecido; R < 200 Ω → subamortecido.\nDistrator: 100 Ω é √(L/C) (esquece o fator 2).",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

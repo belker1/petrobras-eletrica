@@ -78,5 +78,53 @@
     "resolucao": "A seccionadora não tem capacidade de interrupção (exceto as seccionadoras sob carga): deve ser aberta somente após a abertura do disjuntor.\nSua função é criar uma separação visível, garantindo a segurança na manutenção do disjuntor e dos equipamentos a jusante — por isso costuma haver intertravamento entre disjuntor e seccionadora.\nQuem interrompe curto-circuito é o disjuntor (comandado por relés) ou o fusível.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-06",
+    "topicoId": "nbr14039",
+    "enunciado": "Uma subestação tem transformador de 1.000 kVA, 13,8 kV/380 V, z = 5%. A potência de curto-circuito da rede no ponto de entrega é 250 MVA. A corrente de curto-circuito trifásico nos terminais de baixa tensão, considerando a impedância da rede, é aproximadamente:",
+    "alternativas": [
+      "28,1 kA",
+      "1,52 kA",
+      "24,4 kA",
+      "30,4 kA",
+      "48,7 kA"
+    ],
+    "correta": 0,
+    "resolucao": "Base 1 MVA: z_rede = 1/250 = 0,004 pu; z_trafo = 0,05 pu → z_total = 0,054 pu.\nIn(BT) = 1.000.000/(√3 · 380) ≈ 1.519 A.\nIcc = 1.519/0,054 ≈ 28.140 A ≈ 28,1 kA.\nDistratores: 30,4 kA despreza a rede (fonte infinita); 24,4 kA é a falta bifásica (0,866 · 28,1); 48,7 kA omite o √3.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-07",
+    "topicoId": "nbr14039",
+    "enunciado": "Na proteção de sobrecorrente do lado de média tensão de um transformador de subestação, o ajuste da unidade instantânea (função 50) de fase deve, em geral, ser:",
+    "alternativas": [
+      "inferior à corrente nominal do transformador, para máxima sensibilidade",
+      "superior à corrente de energização (inrush) do transformador e à corrente de curto vista do lado primário para faltas na BT",
+      "igual à corrente nominal multiplicada por 1,05",
+      "inferior à corrente de inrush, para proteger o transformador na energização",
+      "ajustado apenas pela capacidade do TC, independentemente do inrush"
+    ],
+    "correta": 1,
+    "resolucao": "A unidade instantânea não tem atraso: precisa ficar acima de correntes que não devem provocar desligamento instantâneo:\n• a corrente de inrush na energização (tipicamente ~8–12 · In por alguns ciclos);\n• a corrente de curto-circuito na BT refletida no primário, para não perder seletividade com a proteção da baixa tensão.\nFaltas internas e no primário, de corrente maior, são eliminadas instantaneamente; as sobrecorrentes menores ficam com a unidade temporizada (51).\nOs critérios exatos de ajuste costumam vir da concessionária e do estudo de seletividade.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-08",
+    "topicoId": "nbr14039",
+    "enunciado": "Um transformador Dyn1, 13,8 kV/380-220 V, sofre um curto-circuito fase-terra franco no lado de baixa tensão, com corrente de falta de 10 kA. Desprezando a corrente de carga, as correntes nas linhas do lado de 13,8 kV são, aproximadamente:",
+    "alternativas": [
+      "em uma única fase, 159 A; nas outras duas, zero",
+      "nas três fases, 91,8 A cada",
+      "em duas fases, 159 A cada; na terceira, zero",
+      "em duas fases, 275 A cada; na terceira, zero",
+      "nenhuma corrente, pois o triângulo bloqueia a sequência zero"
+    ],
+    "correta": 2,
+    "resolucao": "Relação de espiras: o enrolamento em Δ está sob 13.800 V; o enrolamento em Y, sob 380/√3 = 219,4 V → N = 13.800/219,4 ≈ 62,9.\nSó o enrolamento da fase em falta conduz: I(Δ) = 10.000/62,9 ≈ 159 A.\nCada enrolamento do triângulo está ligado entre duas linhas → duas linhas da AT conduzem 159 A; a terceira, zero.\nDistratores: 275 A = 159 · √3 (tratado como corrente de linha de sistema equilibrado); a sequência zero não passa para as linhas da AT, mas a falta também tem sequências positiva e negativa, que passam.\nConsequência: um relé de terra (51N) no primário não enxerga essa falta; a proteção de terra da BT precisa ser feita no lado de 380 V.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

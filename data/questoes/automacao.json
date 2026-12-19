@@ -78,5 +78,53 @@
     "resolucao": "Com o “zero vivo”, o mínimo da faixa corresponde a 4 mA. Uma corrente próxima de 0 mA indica falha (cabo rompido, transmissor sem alimentação), não leitura mínima.\nAlém disso, os 4 mA permitem alimentar transmissores a dois fios pelo próprio laço, e a transmissão em corrente é pouco sensível à resistência dos cabos e a ruídos.\nO protocolo HART sobrepõe um sinal digital ao 4–20 mA, mas por modulação FSK.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "automacao-06",
+    "topicoId": "automacao",
+    "enunciado": "Uma planta de primeira ordem G(s) = 2/(10s + 1) é controlada em malha fechada com realimentação unitária por um controlador proporcional de ganho Kp = 4. Para uma referência em degrau unitário, o erro em regime permanente é, aproximadamente:",
+    "alternativas": [
+      "0%",
+      "12,5%",
+      "11,1%",
+      "25,0%",
+      "50,0%"
+    ],
+    "correta": 2,
+    "resolucao": "Ganho de malha em regime: K = Kp · G(0) = 4 · 2 = 8.\nErro ao degrau (sistema tipo 0): e∞ = 1/(1 + K) = 1/9 ≈ 0,111 → 11,1%.\nA constante de tempo de malha fechada cai para 10/(1 + 8) ≈ 1,11 s.\nDistratores: 0% exigiria ação integral; 12,5% = 1/8 (esquece o “1 +”).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "automacao-07",
+    "topicoId": "automacao",
+    "enunciado": "Um sistema de segunda ordem subamortecido tem coeficiente de amortecimento ζ = 0,5. A máxima sobre-elevação (overshoot) percentual da resposta ao degrau é, aproximadamente:",
+    "alternativas": [
+      "4,3%",
+      "9,5%",
+      "25,4%",
+      "16,3%",
+      "50,0%"
+    ],
+    "correta": 3,
+    "resolucao": "Mp = exp(−π·ζ/√(1 − ζ²)).\n√(1 − 0,25) = 0,866 → expoente = −π · 0,5/0,866 = −1,814 → Mp = e^(−1,814) ≈ 0,163 → 16,3%.\nReferências: ζ = 0,707 → 4,3%; ζ = 0,6 → 9,5%; ζ = 0,4 → 25,4%.\nDistrator: 50,0% supõe Mp = ζ.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "automacao-08",
+    "topicoId": "automacao",
+    "enunciado": "Um sinal de 4 a 20 mA é convertido em tensão por um resistor de 250 Ω e lido por um conversor A/D de 12 bits com faixa de 0 a 5 V (4.095 contagens no fundo de escala). Para 12 mA, a contagem lida será, aproximadamente:",
+    "alternativas": [
+      "1.229",
+      "1.638",
+      "2.048",
+      "3.276",
+      "2.457"
+    ],
+    "correta": 4,
+    "resolucao": "Tensão no resistor: 12 mA · 250 Ω = 3,0 V (a faixa 4–20 mA vira 1–5 V).\nContagem: 3,0/5 · 4.095 ≈ 2.457.\nDistratores: 2.048 supõe que 12 mA (meio da faixa de corrente) é meio da escala do A/D — mas o A/D vai de 0 V, não de 1 V; 1.638 corresponde a 2 V.\nNa conversão para engenharia, use (contagem − 819)/(4.095 − 819) · faixa, pois 4 mA = 1 V = 819 contagens.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

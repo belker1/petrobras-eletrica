@@ -78,5 +78,53 @@
     "resolucao": "D) correta: o texto diz que a preditiva “acompanha a condição real do equipamento — vibração, temperatura, análise de óleo — e indica o momento mais adequado para intervir”.\nA) contradiz “não substitui a preventiva; complementa-a”.\nB) inverte os conceitos: quem segue a condição real é a preditiva; a preventiva segue calendário.\nC) extrapolação: o texto diz que ela evita falhas inesperadas, não que elimina qualquer falha.\nE) o texto não atribui as falhas à manutenção preventiva.\nObs.: em “complementa-a”, o pronome “a” retoma “a (manutenção) preventiva”.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "portugues-06",
+    "topicoId": "portugues",
+    "enunciado": "Assinale a frase em que a colocação do pronome oblíquo átono está de acordo com a norma-padrão.",
+    "alternativas": [
+      "Não se deve operar a chave seccionadora sob carga.",
+      "Me informaram sobre a falha no transformador.",
+      "Nunca esqueça-se de bloquear o disjuntor.",
+      "Quando apresentou-se o problema, a equipe já havia saído.",
+      "Os técnicos tinham avisado-me sobre o risco."
+    ],
+    "correta": 0,
+    "resolucao": "Correta: “Não se deve operar…” — palavra negativa (“não”) atrai o pronome (próclise).\n“Me informaram…”: a norma-padrão não admite pronome átono iniciando a frase → “Informaram-me”.\n“Nunca esqueça-se”: “nunca” é palavra negativa e exige próclise → “Nunca se esqueça”.\n“Quando apresentou-se”: conjunção subordinativa (“quando”) atrai o pronome → “Quando se apresentou”.\n“tinham avisado-me”: não se usa ênclise ao particípio → “tinham-me avisado”.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "portugues-07",
+    "topicoId": "portugues",
+    "enunciado": "Assinale a frase que está de acordo com a norma-padrão quanto à concordância verbal.",
+    "alternativas": [
+      "Aluga-se salas para treinamento técnico.",
+      "Consertam-se motores elétricos de qualquer potência.",
+      "Precisam-se de eletricistas com experiência em subestações.",
+      "Verificou-se as conexões de todos os painéis.",
+      "Faltava ainda muitos testes para liberar o equipamento."
+    ],
+    "correta": 1,
+    "resolucao": "Correta: “Consertam-se motores” — voz passiva sintética (verbo transitivo direto + se); o sujeito é “motores”, e o verbo concorda com ele (= motores são consertados).\n“Aluga-se salas” → “Alugam-se salas” (salas são alugadas).\n“Precisam-se de eletricistas” → “Precisa-se de eletricistas”: verbo transitivo indireto + se = índice de indeterminação do sujeito; o verbo fica no singular.\n“Verificou-se as conexões” → “Verificaram-se as conexões”.\n“Faltava ainda muitos testes” → “Faltavam ainda muitos testes”: “faltar” é pessoal e concorda com o sujeito posposto “muitos testes”.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "portugues-08",
+    "topicoId": "portugues",
+    "enunciado": "Considere a frase: “Embora a subestação tenha sido modernizada, as falhas persistem.”\n\nA conjunção “Embora” pode ser substituída, mantendo-se o sentido original e a correção gramatical, por:",
+    "alternativas": [
+      "Visto que",
+      "Desde que",
+      "Ainda que",
+      "À medida que",
+      "Contanto que"
+    ],
+    "correta": 2,
+    "resolucao": "“Embora” introduz oração concessiva (admite um fato que não impede o outro).\n“Ainda que” também é concessiva e pede o mesmo modo verbal (subjuntivo: “tenha sido”) → mantém sentido e correção.\n“Visto que”: causal. “À medida que”: proporcional.\n“Desde que” e “Contanto que”: condicionais — mudariam o sentido para uma condição.\nAtenção: “desde que” pode ser temporal ou condicional, nunca concessiva.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

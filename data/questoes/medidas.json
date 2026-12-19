@@ -78,5 +78,53 @@
     "resolucao": "O TC impõe a corrente: com o secundário aberto, não há fluxo de desmagnetização do secundário e toda a corrente primária magnetiza o núcleo, que satura e gera tensões de pico perigosas no secundário (risco de choque e de dano à isolação).\nPor isso o secundário do TC deve estar sempre fechado — por um instrumento ou por um curto (bloco de aferição com chave de curto).\nCom o TP é o contrário: o secundário nunca deve ser curto-circuitado.",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "medidas-06",
+    "topicoId": "medidas",
+    "enunciado": "Dois resistores de 100 kΩ formam um divisor de tensão alimentado por 10 V. A tensão sobre o resistor inferior é medida com um voltímetro de sensibilidade 20 kΩ/V, na escala de 10 V. A leitura do voltímetro será, aproximadamente:",
+    "alternativas": [
+      "3,33 V",
+      "5,00 V",
+      "4,00 V",
+      "4,50 V",
+      "6,67 V"
+    ],
+    "correta": 2,
+    "resolucao": "Resistência do voltímetro: Rv = 20 kΩ/V · 10 V = 200 kΩ.\nResistor inferior em paralelo com o voltímetro: 100 ∥ 200 = 66,7 kΩ.\nLeitura: V = 10 · 66,7/(100 + 66,7) = 4,00 V (o valor real, sem o instrumento, seria 5,00 V).\nEfeito de carga: erro de −20%. Ele é desprezível só quando Rv ≫ resistência do circuito.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "medidas-07",
+    "topicoId": "medidas",
+    "enunciado": "No método dos dois wattímetros aplicado a uma carga trifásica equilibrada indutiva, as leituras foram W1 = 5 kW e W2 = −1 kW (o segundo instrumento precisou ter a bobina de potencial invertida). O fator de potência da carga é, aproximadamente:",
+    "alternativas": [
+      "0,500",
+      "0,577",
+      "0,693",
+      "0,359",
+      "0,866"
+    ],
+    "correta": 3,
+    "resolucao": "P = W1 + W2 = 5 + (−1) = 4 kW.\ntan φ = √3 (W1 − W2)/(W1 + W2) = 1,732 · 6/4 = 2,598 → φ ≈ 69°.\nFP = cos φ ≈ 0,359.\nLeitura negativa em um dos wattímetros indica FP < 0,5 (φ > 60°). Com FP = 0,5, um dos wattímetros lê zero.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "medidas-08",
+    "topicoId": "medidas",
+    "enunciado": "Um medidor de energia eletromecânico tem constante Kd = 1,8 Wh/rotação. Observa-se que o disco completa 30 rotações em 60 segundos. A potência média da carga nesse intervalo é:",
+    "alternativas": [
+      "0,90 kW",
+      "1,62 kW",
+      "6,48 kW",
+      "54,0 kW",
+      "3,24 kW"
+    ],
+    "correta": 4,
+    "resolucao": "Energia em 60 s: 30 · 1,8 = 54 Wh.\nPotência: P = 54 Wh/(1/60 h) = 54 · 60 = 3.240 W = 3,24 kW.\nDistrator: 54,0 kW confunde a energia (Wh) do intervalo com potência.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

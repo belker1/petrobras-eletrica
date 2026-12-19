@@ -78,5 +78,53 @@
     "resolucao": "Condições de sincronização: mesma tensão (módulo), mesma frequência, mesma sequência de fases e ângulo de fase coincidente no instante do fechamento do disjuntor (verificado pelo relé 25).\nA potência nominal não precisa ser igual: um gerador pequeno pode ser ligado a um sistema muito maior (barramento infinito).",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-06",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Um gerador síncrono de rotor liso, com reatância síncrona de 1,0 pu e resistência desprezível, fornece corrente nominal (1,0 pu) com fator de potência 0,8 indutivo, sob tensão terminal de 1,0 pu. O módulo da tensão interna (força eletromotriz) é, aproximadamente:",
+    "alternativas": [
+      "1,79 pu",
+      "0,89 pu",
+      "1,00 pu",
+      "1,41 pu",
+      "2,00 pu"
+    ],
+    "correta": 0,
+    "resolucao": "E = V + j·Xs·I, com I = 1∠−36,87° = 0,8 − j0,6 pu.\nj·1,0·(0,8 − j0,6) = 0,6 + j0,8.\nE = 1 + 0,6 + j0,8 = 1,6 + j0,8 → |E| = √(1,6² + 0,8²) ≈ 1,79 pu (δ ≈ 26,6°).\nDistratores: 0,89 pu é o caso capacitivo (máquina subexcitada); 1,41 pu é o caso com FP unitário; 2,00 pu soma módulos.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-07",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Um gerador síncrono ligado a um barramento infinito tem potência máxima transferível (limite de estabilidade em regime) de 1,6 pu. Fornecendo 0,8 pu de potência ativa, seu ângulo de carga é:",
+    "alternativas": [
+      "15°",
+      "30°",
+      "26,6°",
+      "45°",
+      "60°"
+    ],
+    "correta": 1,
+    "resolucao": "P = Pmáx · sen δ → sen δ = 0,8/1,6 = 0,5 → δ = 30°.\nO limite teórico é δ = 90°. Na prática opera-se bem abaixo disso para ter margem de estabilidade transitória.\nDistrator: 60° usa cos δ = 0,5.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-08",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Uma instalação consome 1.000 kW com fator de potência 0,7 indutivo. Será instalado um motor síncrono que absorverá 300 kW, sobreexcitado de modo que o fator de potência total passe a ser unitário. A potência aparente do motor síncrono deve ser, aproximadamente:",
+    "alternativas": [
+      "300 kVA",
+      "720 kVA",
+      "1.063 kVA",
+      "1.020 kVA",
+      "1.429 kVA"
+    ],
+    "correta": 2,
+    "resolucao": "Reativo da instalação: Q = 1.000 · tan(arccos 0,7) = 1.000 · 1,0202 ≈ 1.020 kvar.\nPara FP total unitário, o motor deve fornecer 1.020 kvar enquanto absorve 300 kW.\nS_motor = √(300² + 1.020²) ≈ 1.063 kVA.\nDistratores: 1.020 kVA esquece a potência ativa do motor; 1.429 kVA é a potência aparente da instalação (1.000/0,7).",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

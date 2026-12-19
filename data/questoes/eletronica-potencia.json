@@ -78,5 +78,53 @@
     "resolucao": "Retificador de p pulsos gera harmônicos característicos de ordem h = k·p ± 1 no lado CA.\np = 6 → h = 5, 7, 11, 13, 17, 19…\nNão há harmônicos pares (simetria de meia onda) nem triplos (ponte trifásica a três fios, sem neutro).\nRetificador de 12 pulsos elimina a 5ª e a 7ª (h = 11, 13, 23, 25…).",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-06",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Um conversor buck ideal, em condução contínua, reduz 48 V para 12 V. A frequência de chaveamento é 50 kHz e a indutância é 100 µH. A ondulação pico a pico da corrente no indutor é:",
+    "alternativas": [
+      "0,45 A",
+      "1,80 A",
+      "0,90 A",
+      "3,60 A",
+      "7,20 A"
+    ],
+    "correta": 1,
+    "resolucao": "D = Vo/Vi = 12/48 = 0,25.\nDurante a condução: vL = Vi − Vo = 36 V por D·T = 0,25/50.000 = 5 µs.\nΔI = vL · D·T/L = 36 · 5×10⁻⁶/100×10⁻⁶ = 1,80 A.\nConferência na abertura: ΔI = Vo · (1 − D)·T/L = 12 · 15×10⁻⁶/100×10⁻⁶ = 1,80 A ✓.\nDistrator: 0,90 A é a amplitude (metade do pico a pico).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-07",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Um retificador monofásico de meia onda a tiristor alimenta uma carga resistiva a partir de 220 V eficazes. Com ângulo de disparo de 60°, a tensão média na carga é, aproximadamente:",
+    "alternativas": [
+      "49,5 V",
+      "99,0 V",
+      "74,3 V",
+      "148 V",
+      "198 V"
+    ],
+    "correta": 2,
+    "resolucao": "Meia onda controlada, carga R: Vdc = (Vm/2π)(1 + cos α).\nVm = √2 · 220 = 311,1 V → Vm/2π = 49,5 V.\nVdc = 49,5 · (1 + cos 60°) = 49,5 · 1,5 ≈ 74,3 V.\nDistratores: 99,0 V é a meia onda não controlada (α = 0); 148 V usa a fórmula de onda completa.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-08",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Um inversor trifásico de dois níveis, alimentado por barramento CC de 600 V, opera com modulação PWM senoidal na região linear, com índice de modulação 0,8. O valor eficaz da componente fundamental da tensão de linha na saída é, aproximadamente:",
+    "alternativas": [
+      "170 V",
+      "240 V",
+      "416 V",
+      "294 V",
+      "480 V"
+    ],
+    "correta": 3,
+    "resolucao": "Na região linear, o pico da tensão de fase (fundamental) é m · Vcc/2 = 0,8 · 300 = 240 V.\nEficaz de fase: 240/√2 ≈ 169,7 V.\nEficaz de linha: √3 · 169,7 ≈ 294 V (equivale a 0,612 · m · Vcc).\nDistratores: 170 V é a tensão de fase; 240 V é o pico de fase; 416 V é o pico de linha.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

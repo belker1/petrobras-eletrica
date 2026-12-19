@@ -78,5 +78,53 @@
     "resolucao": "Afundamento (sag/VTCD): tensão eficaz entre aproximadamente 0,1 e 0,9 pu, por curta duração; causa mais comum: curtos-circuitos na rede e partida de grandes motores.\nInterrupção: tensão abaixo de 0,1 pu. Elevação: acima de 1,1 pu.\nA faixa 0,1–0,9 pu é a da IEEE 1159; para a classificação e as durações exatas do PRODIST Módulo 8, confira a tabela da norma (não tenho certeza da redação da versão vigente).",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-06",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Uma carga não linear injeta 50 A de 5º harmônico em uma barra cuja impedância equivalente do sistema, na frequência fundamental, é uma reatância indutiva de 0,1 Ω (resistência desprezível). A tensão harmônica de 5ª ordem produzida na barra é:",
+    "alternativas": [
+      "2,5 V",
+      "5,0 V",
+      "25 V",
+      "125 V",
+      "250 V"
+    ],
+    "correta": 2,
+    "resolucao": "A reatância indutiva cresce com a ordem harmônica: Xh = h · X1 = 5 · 0,1 = 0,5 Ω.\nV5 = X5 · I5 = 0,5 · 50 = 25 V.\nDistratores: 5,0 V usa a reatância da fundamental (0,1 · 50); 125 V multiplica por h duas vezes.\nPor isso barras fracas (alta impedância) sofrem mais distorção de tensão para a mesma corrente harmônica.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-07",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Uma carga tem fator de deslocamento (cosseno do ângulo entre tensão e corrente fundamentais) igual a 0,95 e distorção harmônica total de corrente de 50%. Considerando a tensão senoidal, o fator de potência real é, aproximadamente:",
+    "alternativas": [
+      "0,475",
+      "0,634",
+      "0,712",
+      "0,850",
+      "0,950"
+    ],
+    "correta": 3,
+    "resolucao": "Com tensão senoidal: FP = FPdesl · I1/Irms = cos φ1/√(1 + THDi²).\nFP = 0,95/√(1 + 0,5²) = 0,95/√1,25 = 0,95/1,118 ≈ 0,850.\nDistratores: 0,950 ignora os harmônicos; 0,475 multiplica por THD; 0,634 divide por (1 + THD) sem a raiz.\nCapacitores corrigem só o fator de deslocamento; o fator de distorção exige filtros.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-08",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Um banco de capacitores é transformado em filtro dessintonizado com um reator série de 7% (reatância do reator igual a 7% da reatância capacitiva, na frequência fundamental). A ordem harmônica de sintonia do conjunto é, aproximadamente:",
+    "alternativas": [
+      "2,65",
+      "4,00",
+      "5,00",
+      "14,3",
+      "3,78"
+    ],
+    "correta": 4,
+    "resolucao": "Sintonia quando XL·h = XC/h → h² = XC/XL = 1/p.\nh = 1/√0,07 = 1/0,2646 ≈ 3,78 (≈ 227 Hz em 60 Hz).\nFica abaixo do 5º harmônico: para h > 3,78 o conjunto é indutivo e não ressoa com a rede nos harmônicos característicos (5º, 7º…).\nDistrator: 14,3 = 1/0,07 (esquece a raiz).",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

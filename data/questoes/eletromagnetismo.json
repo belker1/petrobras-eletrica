@@ -78,5 +78,53 @@
     "resolucao": "As correntes parasitas são induzidas no próprio núcleo pelo fluxo variável. Laminar o núcleo (chapas isoladas) interrompe o caminho dessas correntes; a perda por Foucault é proporcional ao quadrado da espessura da lâmina (Pf ∝ f² B² t²).\nA perda por histerese depende do material (área do laço B–H), por isso se usa aço-silício de grão orientado — não da laminação.\nA laminação aumenta ligeiramente a relutância (fator de empilhamento), não a reduz.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "eletromagnetismo-06",
+    "topicoId": "eletromagnetismo",
+    "enunciado": "Um núcleo de material com μr = 2.000 tem caminho magnético médio de 0,4 m, entreferro de 1 mm e seção de 10 cm² (desprezar espraiamento). A bobina tem 200 espiras. Para obter densidade de fluxo de 1 T no entreferro, a corrente deve ser, aproximadamente (μ0 = 4π×10⁻⁷ H/m):",
+    "alternativas": [
+      "0,80 A",
+      "3,98 A",
+      "9,55 A",
+      "7,96 A",
+      "4,77 A"
+    ],
+    "correta": 4,
+    "resolucao": "Lei de Ampère: N·I = H_núcleo·l_núcleo + H_gap·g, com B = 1 T nos dois trechos (mesma seção).\nH_gap = B/μ0 = 1/(4π×10⁻⁷) ≈ 795.775 A/m → H_gap·g = 795,8 A·e.\nH_núcleo = B/(μ0 μr) ≈ 397,9 A/m → · 0,4 m = 159,2 A·e.\nN·I = 955 A·e → I = 955/200 ≈ 4,77 A.\nDistratores: 3,98 A considera só o entreferro; 0,80 A só o núcleo; 9,55 A usa 100 espiras. Note que 1 mm de ar “pesa” 5 vezes mais que 40 cm de ferro.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletromagnetismo-07",
+    "topicoId": "eletromagnetismo",
+    "enunciado": "Em um entreferro de 1 mm de comprimento e 10 cm² de seção, a densidade de fluxo é 1 T (desprezar espraiamento). A energia magnética armazenada no entreferro é, aproximadamente (μ0 = 4π×10⁻⁷ H/m):",
+    "alternativas": [
+      "0,398 J",
+      "0,040 J",
+      "0,199 J",
+      "0,796 J",
+      "3,98 J"
+    ],
+    "correta": 0,
+    "resolucao": "Densidade de energia no ar: w = B²/(2μ0) = 1/(2 · 4π×10⁻⁷) ≈ 397.887 J/m³.\nVolume do entreferro: 10×10⁻⁴ m² · 1×10⁻³ m = 1×10⁻⁶ m³.\nW = 397.887 · 1×10⁻⁶ ≈ 0,398 J.\nDistrator: 0,796 J esquece o fator 1/2.\nA maior parte da energia de um circuito magnético com entreferro fica no entreferro.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletromagnetismo-08",
+    "topicoId": "eletromagnetismo",
+    "enunciado": "Uma bobina retangular de 100 espiras e área de 0,02 m² gira a 1.800 rpm em um campo magnético uniforme de 0,5 T, com eixo de rotação perpendicular ao campo. O valor eficaz da tensão induzida é, aproximadamente:",
+    "alternativas": [
+      "94,2 V",
+      "133 V",
+      "188 V",
+      "267 V",
+      "1.131 V"
+    ],
+    "correta": 1,
+    "resolucao": "Fluxo: φ(t) = B·A·cos ωt → e(t) = N·B·A·ω·sen ωt.\nω = 2π · 1.800/60 = 188,5 rad/s.\nEmáx = 100 · 0,5 · 0,02 · 188,5 ≈ 188,5 V → Eef = 188,5/√2 ≈ 133 V.\nDistratores: 188 V é o valor de pico; 267 V multiplica o pico por √2 em vez de dividir; 94,2 V divide o pico por 2.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

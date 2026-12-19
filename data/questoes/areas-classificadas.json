@@ -62,5 +62,53 @@
     "resolucao": "A Zona 0 exige equipamentos com nível de proteção EPL Ga (proteção muito alta), que se mantém segura mesmo com duas falhas.\nEx ia (segurança intrínseca, nível “ia”) atende EPL Ga, por isso é a solução típica para instrumentos em Zona 0.\nEx d, Ex e e Ex p correspondem em geral a EPL Gb (Zona 1); Ex nA corresponde a EPL Gc (Zona 2).",
     "dificuldade": 3,
     "origem": "autoral"
+  },
+  {
+    "id": "areas-classificadas-05",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Um equipamento tem a marcação Ex d IIB T4 Gb. Entre os locais abaixo, aquele em que ele pode ser instalado é:",
+    "alternativas": [
+      "Zona 0, com gás do grupo IIA",
+      "Zona 1, com hidrogênio (grupo IIC)",
+      "Zona 2, com gás de temperatura de autoignição de 120 °C",
+      "Zona 21, com poeira combustível",
+      "Zona 1, com gás do grupo IIA e temperatura de autoignição de 300 °C"
+    ],
+    "correta": 4,
+    "resolucao": "Leitura da marcação: Ex d (à prova de explosão) · IIB (grupo de gás) · T4 (superfície até 135 °C) · Gb (EPL para Zonas 1 e 2).\nGrupo: equipamento IIB serve para IIA e IIB, mas não para IIC (hidrogênio, acetileno).\nTemperatura: T4 (135 °C) < 300 °C ✓; mas 135 °C > 120 °C ✗.\nEPL Gb não serve para Zona 0 (exige Ga); “G” é para gases — poeiras usam grupo III e EPL D (Zonas 20–22).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "areas-classificadas-06",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Sobre os níveis de segurança intrínseca “ia” e “ib”, é correto afirmar que:",
+    "alternativas": [
+      "“ia” mantém a segurança mesmo com duas falhas contáveis, e “ib”, com uma falha",
+      "“ia” e “ib” são equivalentes, mudando apenas o grupo de gás",
+      "“ib” é mais seguro e por isso é exigido em Zona 0",
+      "“ia” só é permitido em Zona 2",
+      "“ib” não admite nenhuma falha e por isso só se usa em áreas não classificadas"
+    ],
+    "correta": 0,
+    "resolucao": "Segurança intrínseca limita a energia de modo que nenhuma faísca ou aquecimento inflame a atmosfera.\n• ia: segura em operação normal e com até duas falhas contáveis → EPL Ga (Zonas 0, 1 e 2).\n• ib: segura com até uma falha → EPL Gb (Zonas 1 e 2).\n• ic: segura em operação normal → EPL Gc (Zona 2).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "areas-classificadas-07",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Na classificação de áreas pela IEC 60079-10-1, um flange de tubulação de gás inflamável que só vaza em caso de falha (fonte de grau secundário), instalado em local aberto com boa ventilação, tipicamente dá origem a uma:",
+    "alternativas": [
+      "Zona 0",
+      "Zona 2",
+      "Zona 1",
+      "Zona 20",
+      "área não classificada em qualquer situação"
+    ],
+    "correta": 1,
+    "resolucao": "Relação típica entre grau da fonte de liberação e zona (com ventilação adequada):\n• grau contínuo → Zona 0; • grau primário (vaza periodicamente em operação normal) → Zona 1; • grau secundário (vaza só em falha) → Zona 2.\nO grau e a disponibilidade da ventilação podem alterar a extensão e até o tipo de zona; com ventilação muito alta, a zona pode ter extensão desprezível — mas não se pode afirmar que nunca há classificação.\nZona 20 refere-se a poeiras.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

@@ -78,5 +78,53 @@
     "resolucao": "“Unless” = “a menos que”, “se não” (if … not).\nParáfrase: se a resistência de isolamento não for medida regularmente, a degradação pode passar despercebida (go unnoticed) até ocorrer uma falha → E.\nAs demais alternativas invertem a relação de condição ou atribuem causas que o texto não menciona.",
     "dificuldade": 3,
     "origem": "autoral"
+  },
+  {
+    "id": "ingles-06",
+    "topicoId": "ingles",
+    "enunciado": "Read the passage.\n\n“Transformers are often filled with mineral oil, which cools the windings and insulates them. However, this oil is flammable, so some indoor installations use dry-type units instead.”\n\nThe pronoun “them” refers to:",
+    "alternativas": [
+      "transformers",
+      "mineral oil",
+      "indoor installations",
+      "the windings",
+      "dry-type units"
+    ],
+    "correta": 3,
+    "resolucao": "Em “which cools the windings and insulates them”, o óleo resfria os enrolamentos e os isola: “them” retoma “the windings”.\nNão pode ser “mineral oil” (singular, e é o próprio sujeito de “insulates”).\nPronomes de referência (it, they, them, which, this) são cobrados com frequência em provas de leitura técnica.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "ingles-07",
+    "topicoId": "ingles",
+    "enunciado": "Read the sentence.\n\n“According to the event log, the breaker should have tripped when the fault occurred.”\n\nThe sentence suggests that the breaker:",
+    "alternativas": [
+      "tripped exactly as expected.",
+      "must trip during the next fault.",
+      "was not supposed to trip.",
+      "may trip at some point in the future.",
+      "did not trip, although it was expected to."
+    ],
+    "correta": 4,
+    "resolucao": "“Should have” + particípio expressa algo que era esperado no passado, mas não aconteceu.\n“The breaker should have tripped” = o disjuntor deveria ter aberto (e não abriu).\nCompare: “must have tripped” = certamente abriu (dedução); “may/might have tripped” = talvez tenha aberto.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "ingles-08",
+    "topicoId": "ingles",
+    "enunciado": "Read the passage.\n\n“Although renewable sources are growing quickly, natural gas is expected to remain an important part of the energy mix for decades, mainly because it provides flexible generation when wind and solar output drops.”\n\nAccording to the passage, natural gas will remain important mainly because it:",
+    "alternativas": [
+      "can compensate for drops in wind and solar generation.",
+      "is replacing renewable sources in most countries.",
+      "is cheaper than any renewable source.",
+      "produces no greenhouse gas emissions.",
+      "prevents wind and solar output from dropping."
+    ],
+    "correta": 0,
+    "resolucao": "A razão vem após “mainly because”: “it provides flexible generation when wind and solar output drops” → compensa as quedas de geração eólica e solar.\n“Although renewable sources are growing quickly” contradiz a ideia de que o gás as estaria substituindo.\nCusto e emissões não são mencionados; o gás não impede a queda da geração renovável, apenas a compensa.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

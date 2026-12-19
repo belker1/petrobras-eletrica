@@ -62,5 +62,53 @@
     "resolucao": "Escolhendo uma base de potência única para o sistema e bases de tensão em cada zona na proporção da relação de transformação, a impedância do transformador em pu fica igual nos dois lados.\nCom isso, o transformador ideal “desaparece” do diagrama de impedâncias, que fica um circuito único.\nAlém disso, impedâncias de máquinas de tamanhos muito diferentes ficam em faixas típicas parecidas, o que ajuda a detectar erros de dados.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "sistema-pu-05",
+    "topicoId": "sistema-pu",
+    "enunciado": "Um gerador alimenta, por um transformador elevador de 50 MVA, 13,2/132 kV, x = 8%, uma linha de 50 Ω (reatância). As bases do sistema são 100 MVA e 138 kV na zona da linha (logo, 13,8 kV na zona do gerador). A reatância total, em pu, do transformador mais a linha é, aproximadamente:",
+    "alternativas": [
+      "0,363 pu",
+      "0,423 pu",
+      "0,437 pu",
+      "0,409 pu",
+      "0,526 pu"
+    ],
+    "correta": 3,
+    "resolucao": "Transformador (mudança de base): x = 0,08 · (132/138)² · (100/50) = 0,08 · 0,9149 · 2 ≈ 0,1464 pu.\nLinha: Zb = 138²/100 = 190,44 Ω → x = 50/190,44 ≈ 0,2626 pu.\nTotal: 0,1464 + 0,2626 ≈ 0,409 pu.\nDistratores: 0,423 pu não corrige a tensão do transformador (0,16 + 0,2626); 0,437 pu inverte a razão de tensões; 0,363 pu não corrige nada no transformador (0,10 + 0,2626).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "sistema-pu-06",
+    "topicoId": "sistema-pu",
+    "enunciado": "Uma carga de impedância constante consome 50 MW com fator de potência unitário quando submetida a 138 kV. Na base de 100 MVA e 138 kV, a resistência dessa carga em pu é:",
+    "alternativas": [
+      "2,0 pu",
+      "0,5 pu",
+      "1,0 pu",
+      "3,46 pu",
+      "4,0 pu"
+    ],
+    "correta": 0,
+    "resolucao": "Em ohms: R = V²/P = 138²/50 = 380,9 Ω. Zb = 138²/100 = 190,44 Ω → r = 380,9/190,44 = 2,0 pu.\nAtalho em pu: com v = 1 pu, p = 50/100 = 0,5 pu → r = v²/p = 1/0,5 = 2,0 pu.\nDistrator: 0,5 pu é a potência, não a resistência.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "sistema-pu-07",
+    "topicoId": "sistema-pu",
+    "enunciado": "Um gerador com reatância subtransitória de 0,2 pu alimenta, por um transformador de reatância 0,1 pu (ambos na base de 100 MVA), um barramento de 138 kV. Para um curto-circuito trifásico franco nesse barramento, com tensão pré-falta de 1 pu, a corrente de falta é, aproximadamente:",
+    "alternativas": [
+      "0,42 kA",
+      "2,09 kA",
+      "1,39 kA",
+      "2,42 kA",
+      "4,18 kA"
+    ],
+    "correta": 2,
+    "resolucao": "Icc = 1/(0,2 + 0,1) = 3,333 pu.\nCorrente de base em 138 kV: Ib = 100×10⁶/(√3 · 138×10³) ≈ 418,4 A.\nIcc = 3,333 · 418,4 ≈ 1.395 A ≈ 1,39 kA.\nDistratores: 2,42 kA esquece o √3 na base; 2,09 kA usa só o gerador (1/0,2 · 418); 0,42 kA é só a base.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

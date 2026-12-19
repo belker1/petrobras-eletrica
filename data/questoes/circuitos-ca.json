@@ -78,5 +78,53 @@
     "resolucao": "Na ressonância série, XL = XC; as reatâncias se cancelam e Z = R (mínima).\nLogo a corrente é máxima, em fase com a tensão (FP = 1).\nAs tensões no indutor e no capacitor são iguais em módulo, opostas em fase, e podem ser MAIORES que a tensão da fonte (fator Q) — não necessariamente iguais a ela.\nImpedância máxima e corrente mínima caracterizam a ressonância PARALELA.",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-06",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Uma carga de 4,4 kW com fator de potência 0,8 indutivo é alimentada em 220 V, 60 Hz. Um capacitor de 100 µF é ligado em paralelo com a carga. A corrente fornecida pela fonte passa a ser, aproximadamente:",
+    "alternativas": [
+      "16,7 A",
+      "21,1 A",
+      "25,0 A",
+      "28,6 A",
+      "33,3 A"
+    ],
+    "correta": 1,
+    "resolucao": "Corrente da carga: IL = P/(V cos φ) = 4.400/(220 · 0,8) = 25 A → componentes: ativa 25 · 0,8 = 20 A; reativa indutiva 25 · 0,6 = 15 A.\nCorrente do capacitor: IC = V · ωC = 220 · 377 · 100×10⁻⁶ ≈ 8,29 A (adiantada 90°).\nCorrente total: I = √(20² + (15 − 8,29)²) = √(400 + 45,0) ≈ 21,1 A.\nDistrator: 16,7 A = 25 − 8,29 (subtrair módulos, como se as correntes estivessem em fase/oposição).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-07",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Duas cargas estão em paralelo: a carga 1 absorve 10 kVA com fator de potência 0,8 indutivo; a carga 2 absorve 5 kW com fator de potência 0,6 capacitivo. A potência aparente total do conjunto é, aproximadamente:",
+    "alternativas": [
+      "8,00 kVA",
+      "10,0 kVA",
+      "13,0 kVA",
+      "15,0 kVA",
+      "18,3 kVA"
+    ],
+    "correta": 2,
+    "resolucao": "Some potências ativas e reativas (com sinal), nunca as aparentes:\nCarga 1: P1 = 10 · 0,8 = 8 kW; Q1 = 10 · 0,6 = +6 kvar (indutivo).\nCarga 2: P2 = 5 kW; S2 = 5/0,6 = 8,333 kVA; Q2 = −8,333 · 0,8 = −6,667 kvar (capacitivo).\nP = 13 kW; Q = 6 − 6,667 = −0,667 kvar → S = √(13² + 0,667²) ≈ 13,0 kVA (FP ≈ 0,999 capacitivo).\nDistratores: 18,3 kVA soma as potências aparentes (10 + 8,33); 15,0 soma S1 com P2.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-08",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Um circuito tanque é formado por uma bobina real (L = 10 mH, resistência série R = 5 Ω) em paralelo com um capacitor ideal de 1 µF. Na ressonância, a impedância vista pelos terminais do conjunto é, aproximadamente:",
+    "alternativas": [
+      "5 Ω",
+      "100 Ω",
+      "400 Ω",
+      "2.000 Ω",
+      "20.000 Ω"
+    ],
+    "correta": 3,
+    "resolucao": "Para bobina com baixa resistência (Q alto), a impedância na ressonância paralela é puramente resistiva e vale aproximadamente:\nZ0 ≈ L/(R·C) = 10×10⁻³/(5 · 1×10⁻⁶) = 2.000 Ω.\nConferência: √(L/C) = 100 Ω; Q = 100/5 = 20 → Z0 ≈ Q² · R = 400 · 5 = 2.000 Ω.\nDistratores: 5 Ω é a resistência da bobina; 100 Ω é √(L/C); 400 Ω é Q².\nNa ressonância paralela a impedância é máxima e a corrente da fonte é mínima.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

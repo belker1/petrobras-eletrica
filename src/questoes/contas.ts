@@ -110,4 +110,35 @@ export const CONTAS: Record<string, number> = {
   'luminotecnica-01': Math.ceil((300 * 10 * 8) / (0.6 * 0.8) / 6500),
   'luminotecnica-02': 1000 / 2 ** 2,
   'luminotecnica-03': 4000 / 40,
+
+  // ---------- Rodada de questões difíceis (peso 3) ----------
+  'circuitos-cc-06': ((12 * 8) / 12 - (12 * 6) / 12) / (paralelo(4, 8) + paralelo(6, 6) + 10) * 1000,
+  'circuitos-cc-07': 100 / 11, // nodal: 5V1 − 2V2 = 20; −2V1 + 3V2 = 12
+  'circuitos-cc-08': 3 / (12 / 6), // Vth/Isc
+  'circuitos-ca-06': Math.hypot(25 * 0.8, 25 * 0.6 - 220 * w60 * 100e-6),
+  'circuitos-ca-07': Math.hypot(8 + 5, 6 - 5 * tanAcos(0.6)),
+  'circuitos-ca-08': 10e-3 / (5 * 1e-6),
+  'circuitos-trifasicos-05': Math.hypot(
+    10 + 10 * Math.cos((-2 * PI) / 3) + 20 * Math.cos((2 * PI) / 3),
+    10 * Math.sin((-2 * PI) / 3) + 20 * Math.sin((2 * PI) / 3),
+  ),
+  'circuitos-trifasicos-06': (380 ** 2 / 38 + 380 ** 2 / 76) / 1000,
+  'circuitos-trifasicos-07': 100 * (tanAcos(0.75) - tanAcos(0.92)),
+  'transformadores-05': 1 * 0.8 + 5 * 0.6,
+  'transformadores-06': (10 * 330) / (330 - 220),
+  'transformadores-07': (900 * 6) / (4 + 6),
+  'motores-inducao-05': (1 - 0.03) * 20 - 0.4,
+  'motores-inducao-06': 1800 * (1 - (1800 - 1746) / 1800 / 2),
+  'sistema-pu-05': 0.08 * (132 / 138) ** 2 * (100 / 50) + 50 / (138 ** 2 / 100),
+  'sistema-pu-06': 138 ** 2 / 50 / (138 ** 2 / 100),
+  'sistema-pu-07': (1 / (0.2 + 0.1)) * (100e6 / (r3 * 138e3)) / 1000,
+  'curto-circuito-06': r3 / (0.2 + 0.2),
+  'curto-circuito-07': 3 * (1 / (0.2 + (0.2 * 0.1) / 0.3)) * (0.2 / 0.3),
+  'curto-circuito-08': 3 / (0.2 + 0.2 + 0.1 + 3 * 0.1),
+  'protecao-06': ((8000 * 5) / 400) * (100 / (56 * 2.5) + 0.05 + 0.2),
+  'protecao-07': (0.25 + 0.3) / (0.14 / (5 ** 0.02 - 1)),
+  'protecao-08': ((5 - 4) / ((5 + 4) / 2)) * 100,
+  'nbr5410-06': ((115 * 4) / 3000) ** 2 * 1000,
+  'nbr5410-07': 32 * 0.87 * 0.7,
+  'nbr5410-08': (0.8 * 127) / ((0.0225 * (40 + 40)) / 2.5),
 };

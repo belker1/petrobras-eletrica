@@ -62,5 +62,53 @@
     "resolucao": "Corrente nominal na BT: In = S/(√3 · VL) = 500.000/(1,732 · 380) ≈ 759,7 A.\nCom fonte infinita: Icc = In/z(pu) = 759,7/0,05 ≈ 15.190 A ≈ 15,2 kA.\nDistrator: 26,3 kA esquece o √3 (500.000/380/0,05).",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "transformadores-05",
+    "topicoId": "transformadores",
+    "enunciado": "Um transformador tem resistência equivalente de 1% e reatância equivalente de 5% (em pu da base nominal). Usando a expressão aproximada ε ≈ r·cos φ + x·sen φ, a regulação de tensão em carga nominal com fator de potência 0,8 indutivo é, aproximadamente:",
+    "alternativas": [
+      "−2,2%",
+      "3,8%",
+      "3,4%",
+      "4,6%",
+      "6,0%"
+    ],
+    "correta": 1,
+    "resolucao": "cos φ = 0,8 → sen φ = 0,6 (indutivo: sen φ positivo).\nε ≈ 1 · 0,8 + 5 · 0,6 = 0,8 + 3,0 = 3,8%.\nDistratores: 4,6% troca cos por sen (1 · 0,6 + 5 · 0,8); −2,2% é o caso capacitivo (0,8 − 3,0); 6,0% soma r + x.\nCom o termo de 2ª ordem, (x cos φ − r sen φ)²/200 = (4 − 0,6)²/200 ≈ 0,06%, o resultado vai a ≈ 3,86% — por isso o enunciado fixa a expressão aproximada.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "transformadores-06",
+    "topicoId": "transformadores",
+    "enunciado": "Um transformador monofásico de dois enrolamentos, 10 kVA, 220/110 V, é religado como autotransformador elevador de 220 V para 330 V (enrolamentos em série aditiva). Sem sobrecarregar os enrolamentos, a potência que o autotransformador pode fornecer é:",
+    "alternativas": [
+      "10 kVA",
+      "15 kVA",
+      "20 kVA",
+      "30 kVA",
+      "40 kVA"
+    ],
+    "correta": 3,
+    "resolucao": "Correntes nominais dos enrolamentos: 220 V → 10.000/220 = 45,45 A; 110 V → 10.000/110 = 90,9 A.\nComo autotransformador 220/330 V, o enrolamento de 110 V fica em série e conduz a corrente de saída: Isaída = 90,9 A.\nS = 330 · 90,9 = 30.000 VA = 30 kVA.\nAtalho: S_auto = S_2enr · V_alta/(V_alta − V_baixa) = 10 · 330/110 = 30 kVA. Só 10 kVA passam por indução; 20 kVA passam por condução direta.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "transformadores-07",
+    "topicoId": "transformadores",
+    "enunciado": "Dois transformadores de 500 kVA, com mesma relação de transformação e impedâncias de 4% (T1) e 6% (T2), operam em paralelo e alimentam uma carga total de 900 kVA (relações X/R iguais). A potência fornecida por T1 é:",
+    "alternativas": [
+      "540 kVA",
+      "360 kVA",
+      "450 kVA",
+      "500 kVA",
+      "600 kVA"
+    ],
+    "correta": 0,
+    "resolucao": "Em paralelo, a carga se divide na razão inversa das impedâncias (em ohms, ou em pu na mesma base):\nS1/S2 = z2/z1 = 6/4 = 1,5 → S1 = 900 · 6/(4 + 6) = 540 kVA; S2 = 360 kVA.\nT1 fica 8% sobrecarregado (540 > 500 kVA), mesmo com a carga total (900 kVA) abaixo da soma das potências nominais (1.000 kVA).\nPor isso, para paralelismo, recomenda-se impedâncias percentuais próximas.\nDistrator: 450 kVA divide igualmente; 360 kVA é a parcela de T2.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

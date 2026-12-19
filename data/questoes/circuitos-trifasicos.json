@@ -62,5 +62,53 @@
     "resolucao": "Em Δ, cada capacitor fica sob a tensão de linha e fornece 1/3 do reativo total:\nQcap = 30.000/3 = 10.000 var = ω C VL².\nC = 10.000/(2π · 60 · 380²) = 10.000/(376,99 · 144.400) ≈ 1,837×10⁻⁴ F ≈ 184 µF.\nDistrator: 551 µF seria a capacitância por fase em estrela (C_Y = 3 C_Δ, pois em Y cada capacitor fica sob VL/√3).",
     "dificuldade": 3,
     "origem": "autoral"
+  },
+  {
+    "id": "circuitos-trifasicos-05",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Um sistema trifásico a quatro fios, 220/127 V, sequência ABC, alimenta cargas resistivas ligadas entre fase e neutro que absorvem 10 A na fase A, 10 A na fase B e 20 A na fase C. A corrente no neutro é:",
+    "alternativas": [
+      "10 A",
+      "0 A",
+      "17,3 A",
+      "20 A",
+      "40 A"
+    ],
+    "correta": 0,
+    "resolucao": "Cargas resistivas → cada corrente está em fase com sua tensão de fase: IA = 10∠0°, IB = 10∠−120°, IC = 20∠120°.\nIN = IA + IB + IC. Decomponha IC = 10∠120° + 10∠120°: as três parcelas de 10 A formam um sistema equilibrado (soma zero), e sobra 10∠120°.\n|IN| = 10 A.\nDistrator: 40 A soma os módulos; 0 A valeria só para carga equilibrada.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-trifasicos-06",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Uma carga resistiva equilibrada ligada em triângulo, com 38 Ω por fase, é alimentada por 380 V (linha) e consome 11,4 kW. Se um dos condutores de linha se romper, a potência consumida pela carga passa a ser:",
+    "alternativas": [
+      "2,85 kW",
+      "3,80 kW",
+      "7,60 kW",
+      "11,4 kW",
+      "5,70 kW"
+    ],
+    "correta": 4,
+    "resolucao": "Com a linha A aberta, sobra só a tensão VBC = 380 V aplicada à carga:\n• o resistor ligado entre B e C fica diretamente sob 380 V: P = 380²/38 = 3.800 W;\n• os resistores AB e CA ficam em série (76 Ω) também sob 380 V: P = 380²/76 = 1.900 W.\nTotal: 3.800 + 1.900 = 5.700 W = 5,70 kW (metade da potência original).\nDistrator: 7,60 kW supõe que só uma fase deixa de funcionar (2/3 da potência).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-trifasicos-07",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Uma instalação trifásica de 380 V consome 100 kW com fator de potência 0,75 indutivo. Para elevar o fator de potência para 0,92, a potência do banco de capacitores deve ser, aproximadamente:",
+    "alternativas": [
+      "26,9 kvar",
+      "42,6 kvar",
+      "45,6 kvar",
+      "61,9 kvar",
+      "88,2 kvar"
+    ],
+    "correta": 2,
+    "resolucao": "Qc = P (tan φ1 − tan φ2).\ncos φ1 = 0,75 → sen φ1 = √(1 − 0,5625) = 0,6614 → tan φ1 = 0,8819.\ncos φ2 = 0,92 → sen φ2 = √(1 − 0,8464) = 0,3919 → tan φ2 = 0,4260.\nQc = 100 · (0,8819 − 0,4260) ≈ 45,6 kvar.\nEfeito: a corrente cai de 100.000/(√3 · 380 · 0,75) ≈ 203 A para 100.000/(√3 · 380 · 0,92) ≈ 165 A.\nDistratores: 88,2 kvar é o reativo original; 42,6 kvar é o reativo que sobra.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

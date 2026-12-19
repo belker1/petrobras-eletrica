@@ -78,5 +78,53 @@
     "resolucao": "Na energização, o núcleo pode saturar e aparece uma corrente de magnetização (inrush) só de um lado — o relé a vê como diferencial.\nEssa corrente tem conteúdo elevado de 2º harmônico; o relé bloqueia/restringe quando a razão I(2ª)/I(1ª) passa de um limiar (tipicamente 15–20%).\nO defasamento da ligação Dy e a diferença de relação dos TCs são compensados por ligação dos TCs ou por ajuste numérico, não pelo 2º harmônico.",
     "dificuldade": 3,
     "origem": "autoral"
+  },
+  {
+    "id": "protecao-06",
+    "topicoId": "protecao",
+    "enunciado": "Um TC de 400-5 A alimenta um relé. Para uma falta, a corrente primária é de 8.000 A. A fiação de ida e volta tem 100 m no total, de cobre com 2,5 mm² (ρ = 1/56 Ω·mm²/m); a carga do relé é 0,05 Ω e a resistência interna do secundário do TC é 0,2 Ω. A tensão que o TC precisa desenvolver no secundário, sem saturar, é aproximadamente:",
+    "alternativas": [
+      "96,4 V",
+      "35,7 V",
+      "48,2 V",
+      "71,4 V",
+      "192 V"
+    ],
+    "correta": 0,
+    "resolucao": "Corrente secundária: 8.000 · 5/400 = 100 A.\nResistência da fiação (ida e volta, 100 m): R = 100/(56 · 2,5) = 0,714 Ω.\nCarga total no secundário: 0,714 + 0,05 + 0,2 = 0,964 Ω.\nTensão necessária: Vs = 100 · 0,964 ≈ 96,4 V.\nDistratores: 71,4 V considera só a fiação; 192 V conta a fiação em dobro.\nEssa tensão deve ficar abaixo da tensão de saturação (ou da tensão de classe) do TC; se não, aumenta-se a seção da fiação ou escolhe-se TC de classe maior.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "protecao-07",
+    "topicoId": "protecao",
+    "enunciado": "Um relé a jusante elimina certa falta em 0,25 s. O relé a montante, com curva IEC normalmente inversa t = TMS · 0,14/[(I/Is)^0,02 − 1], vê essa falta com I/Is = 5. Adotando intervalo de coordenação de 0,3 s, o TMS do relé a montante deve ser, aproximadamente:",
+    "alternativas": [
+      "0,058",
+      "0,100",
+      "0,129",
+      "0,175",
+      "0,550"
+    ],
+    "correta": 2,
+    "resolucao": "Tempo exigido do relé a montante: 0,25 + 0,3 = 0,55 s.\nFator da curva: 0,14/(5^0,02 − 1) = 0,14/(1,03271 − 1) = 0,14/0,03271 ≈ 4,280 s (para TMS = 1).\nTMS = 0,55/4,280 ≈ 0,129.\nDistratores: 0,058 usa só 0,25 s (esquece o intervalo); 0,550 confunde tempo com TMS.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "protecao-08",
+    "topicoId": "protecao",
+    "enunciado": "Um relé diferencial percentual usa corrente de operação Iop = |I1 − I2| e corrente de restrição Ir = (|I1| + |I2|)/2, com inclinação (slope) de 25%. Durante uma falta externa, as correntes secundárias que chegam ao relé são I1 = 5,0 A e I2 = 4,0 A (em fase, após compensações). A razão Iop/Ir vale, aproximadamente:",
+    "alternativas": [
+      "11,1%",
+      "20,0%",
+      "25,0%",
+      "44,4%",
+      "22,2%"
+    ],
+    "correta": 4,
+    "resolucao": "Iop = 5,0 − 4,0 = 1,0 A.\nIr = (5,0 + 4,0)/2 = 4,5 A.\nIop/Ir = 1,0/4,5 ≈ 22,2% < 25% → o relé NÃO atua (correto, pois a falta é externa).\nA inclinação existe exatamente para tolerar diferenças por erros de TC, comutador de derivações e corrente de magnetização em faltas externas.\nDistratores: 20,0% divide por I1; 11,1% divide pela soma (9 A).",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

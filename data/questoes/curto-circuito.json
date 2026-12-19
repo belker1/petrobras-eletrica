@@ -78,5 +78,53 @@
     "resolucao": "Logo após a falta, os enrolamentos amortecedores e de campo se opõem à variação de fluxo; a máquina se comporta como uma fonte atrás da reatância subtransitória X''d (a menor delas → maior corrente).\nOrdem típica: X''d < X'd < Xd.\n• X''d → primeiros ciclos (corrente momentânea/subtransitória);\n• X'd → alguns ciclos depois (período transitório);\n• Xd → regime permanente da falta.",
     "dificuldade": 3,
     "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-06",
+    "topicoId": "curto-circuito",
+    "enunciado": "Em uma barra com Z1 = Z2 = j0,2 pu, ocorre um curto-circuito fase-fase franco (sem envolver a terra), com tensão pré-falta de 1 pu. O módulo da corrente de falta nas fases envolvidas é, aproximadamente:",
+    "alternativas": [
+      "2,50 pu",
+      "5,00 pu",
+      "7,50 pu",
+      "8,66 pu",
+      "4,33 pu"
+    ],
+    "correta": 4,
+    "resolucao": "Falta fase-fase (b-c): redes de sequência positiva e negativa em paralelo nos terminais de falta (sequência zero não participa).\nI1 = −I2 = 1/(Z1 + Z2) = 1/0,4 = 2,5 pu.\nIb = −Ic = −j√3 · I1 → |Ib| = √3 · 2,5 ≈ 4,33 pu.\nRelação útil: Iff = (√3/2) · I3φ quando Z1 = Z2 (aqui 0,866 · 5 = 4,33).\nDistratores: 2,50 pu é a corrente de sequência; 5,00 pu é a falta trifásica; 8,66 pu usa 2√3.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-07",
+    "topicoId": "curto-circuito",
+    "enunciado": "Em uma barra com Z1 = Z2 = j0,2 pu e Z0 = j0,1 pu, ocorre uma falta bifásica para a terra franca, com tensão pré-falta de 1 pu. A corrente que retorna pela terra (3·I0) é:",
+    "alternativas": [
+      "2,5 pu",
+      "7,5 pu",
+      "3,75 pu",
+      "5,0 pu",
+      "6,0 pu"
+    ],
+    "correta": 1,
+    "resolucao": "Falta bifásica-terra: rede positiva em série com o paralelo das redes negativa e zero.\nI1 = 1/(Z1 + Z2∥Z0) = 1/(0,2 + 0,2·0,1/0,3) = 1/(0,2 + 0,0667) = 3,75 pu.\nDivisor de corrente: I0 = −I1 · Z2/(Z2 + Z0) = −3,75 · 0,2/0,3 = −2,5 pu.\nCorrente de terra: |3 · I0| = 7,5 pu.\nDistratores: 2,5 pu é I0; 3,75 pu é I1; 6,0 pu é a falta fase-terra.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-08",
+    "topicoId": "curto-circuito",
+    "enunciado": "Em uma barra com Z1 = Z2 = j0,2 pu e Z0 = j0,1 pu ocorre uma falta fase-terra através de uma impedância de falta Zf = j0,1 pu. Com tensão pré-falta de 1 pu, o módulo da corrente de falta é:",
+    "alternativas": [
+      "1,25 pu",
+      "5,00 pu",
+      "6,00 pu",
+      "3,75 pu",
+      "10,0 pu"
+    ],
+    "correta": 3,
+    "resolucao": "Falta fase-terra com impedância: redes em série com 3·Zf.\nI0 = 1/(Z1 + Z2 + Z0 + 3Zf) = 1/(0,2 + 0,2 + 0,1 + 0,3) = 1/0,8 = 1,25 pu.\nIf = 3 · I0 = 3,75 pu.\nDistratores: 1,25 pu é I0; 5,00 pu esquece o fator 3 em Zf (3/0,6); 6,00 pu ignora a impedância de falta; 10,0 pu = 1/Zf.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

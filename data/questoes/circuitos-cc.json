@@ -78,5 +78,53 @@
     "resolucao": "Anular uma fonte significa zerar o seu valor:\n• fonte de corrente com I = 0 → não passa corrente → circuito aberto;\n• fonte de tensão com V = 0 → diferença de potencial nula → curto-circuito.\nFontes dependentes NÃO são anuladas: permanecem no circuito, pois dependem de grandezas do próprio circuito.",
     "dificuldade": 1,
     "origem": "autoral"
+  },
+  {
+    "id": "circuitos-cc-06",
+    "topicoId": "circuitos-cc",
+    "enunciado": "Uma fonte de 12 V alimenta dois divisores de tensão em paralelo. No ramo esquerdo, um resistor de 4 Ω (superior) está em série com um de 8 Ω (inferior); no ramo direito, um de 6 Ω (superior) está em série com outro de 6 Ω (inferior). Um resistor de 10 Ω é ligado entre os pontos médios dos dois ramos. A corrente nesse resistor de 10 Ω é, aproximadamente:",
+    "alternativas": [
+      "63,8 mA",
+      "100 mA",
+      "200 mA",
+      "128 mA",
+      "353 mA"
+    ],
+    "correta": 3,
+    "resolucao": "Thévenin visto pelos terminais do resistor de 10 Ω (ponte de Wheatstone desequilibrada):\n1) Vth = V(meio esquerdo) − V(meio direito) = 12 · 8/12 − 12 · 6/12 = 8 − 6 = 2 V.\n2) Rth (fonte em curto): os dois resistores de cada ramo ficam em paralelo entre si, e os dois paralelos ficam em série:\n   Rth = (4 ∥ 8) + (6 ∥ 6) = 2,667 + 3 = 5,667 Ω.\n3) I = Vth/(Rth + RL) = 2/(5,667 + 10) = 2/15,667 ≈ 0,128 A = 128 mA.\nDistratores: 200 mA = 2/10 (ignora Rth); 353 mA = 2/5,667 (curto nos terminais); 100 mA = 2/20.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-cc-07",
+    "topicoId": "circuitos-cc",
+    "enunciado": "Em um circuito, uma fonte de 10 V se liga ao nó 1 por um resistor de 2 Ω. Do nó 1 à referência há 4 Ω; do nó 1 ao nó 2, 2 Ω; do nó 2 à referência, 4 Ω. Uma fonte de corrente ideal injeta 3 A no nó 2 (retornando pela referência). A tensão do nó 2 em relação à referência é, aproximadamente:",
+    "alternativas": [
+      "9,09 V",
+      "6,00 V",
+      "7,64 V",
+      "10,9 V",
+      "12,0 V"
+    ],
+    "correta": 0,
+    "resolucao": "Análise nodal (correntes saindo do nó = correntes entrando):\nNó 1: (V1 − 10)/2 + V1/4 + (V1 − V2)/2 = 0 → ×4: 5V1 − 2V2 = 20.\nNó 2: (V2 − V1)/2 + V2/4 = 3 → ×4: −2V1 + 3V2 = 12.\nDa 1ª: V1 = (20 + 2V2)/5. Substituindo: −2(20 + 2V2)/5 + 3V2 = 12 → −40 − 4V2 + 15V2 = 60 → 11V2 = 100 → V2 ≈ 9,09 V.\nV1 = (20 + 18,18)/5 ≈ 7,64 V (distrator: é a tensão do nó 1).\nConferência no nó 2: (9,09 − 7,64)/2 + 9,09/4 = 0,727 + 2,273 = 3,00 A ✓.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-cc-08",
+    "topicoId": "circuitos-cc",
+    "enunciado": "Uma fonte de 12 V em série com um resistor de 6 Ω alimenta os terminais a-b. Entre a e b está ligada uma fonte de corrente dependente, de valor 0,5·Vab (em ampères, com Vab em volts), que drena corrente do terminal a para o terminal b. A resistência de Thévenin vista dos terminais a-b é:",
+    "alternativas": [
+      "0,5 Ω",
+      "2,0 Ω",
+      "6,0 Ω",
+      "8,0 Ω",
+      "1,5 Ω"
+    ],
+    "correta": 4,
+    "resolucao": "Com fonte dependente, não se pode simplesmente anular tudo: use Vth/Isc (ou fonte de teste).\nCircuito aberto: (12 − V)/6 = 0,5V → 12 − V = 3V → Vth = 3 V.\nCurto em a-b: Vab = 0 → a fonte dependente vale zero → Isc = 12/6 = 2 A.\nRth = Vth/Isc = 3/2 = 1,5 Ω.\nLeitura física: uma fonte de corrente 0,5·Vab no sentido de a para b equivale a uma condutância de 0,5 S (2 Ω) → 6 ∥ 2 = 1,5 Ω.\nDistratores: 6,0 Ω ignora a fonte dependente; 2,0 Ω é só o “resistor equivalente” da fonte dependente.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

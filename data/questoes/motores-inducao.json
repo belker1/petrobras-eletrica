@@ -62,5 +62,53 @@
     "resolucao": "O conjugado do motor de indução é proporcional ao quadrado da tensão aplicada: T ∝ V².\nT'/T = (0,9)² = 0,81 → 81%.\nDistrator: 90% supõe proporcionalidade linear.",
     "dificuldade": 2,
     "origem": "autoral"
+  },
+  {
+    "id": "motores-inducao-05",
+    "topicoId": "motores-inducao",
+    "enunciado": "Um motor de indução opera com potência no entreferro de 20 kW e escorregamento de 3%. As perdas rotacionais (atrito, ventilação e suplementares) somam 400 W. A potência útil no eixo é:",
+    "alternativas": [
+      "18,6 kW",
+      "19,4 kW",
+      "19,0 kW",
+      "19,6 kW",
+      "20,0 kW"
+    ],
+    "correta": 2,
+    "resolucao": "Perdas no cobre do rotor: Pcu2 = s · Pag = 0,03 · 20 = 0,6 kW.\nPotência mecânica desenvolvida: Pmec = (1 − s) · Pag = 19,4 kW.\nPotência útil: Peixo = Pmec − Prot = 19,4 − 0,4 = 19,0 kW.\nDistratores: 19,4 kW esquece as perdas rotacionais; 19,6 kW desconta só as rotacionais.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "motores-inducao-06",
+    "topicoId": "motores-inducao",
+    "enunciado": "Um motor de indução de 4 polos, 60 Hz, gira a 1.746 rpm com conjugado nominal. Na região de operação normal, o conjugado é aproximadamente proporcional ao escorregamento. Com metade do conjugado nominal, a velocidade será, aproximadamente:",
+    "alternativas": [
+      "1.692 rpm",
+      "1.719 rpm",
+      "1.746 rpm",
+      "1.800 rpm",
+      "1.773 rpm"
+    ],
+    "correta": 4,
+    "resolucao": "ns = 120 · 60/4 = 1.800 rpm → s nominal = (1.800 − 1.746)/1.800 = 54/1.800 = 3%.\nRegião linear: T ∝ s → com T/2, s = 1,5%.\nn = 1.800 · (1 − 0,015) = 1.773 rpm.\nDistratores: 1.692 rpm dobra o escorregamento (s = 6%, erro de inverter a proporção); 1.719 rpm usa s = 4,5%; 1.800 rpm é a velocidade síncrona, inatingível com carga.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "motores-inducao-07",
+    "topicoId": "motores-inducao",
+    "enunciado": "Em um motor de indução de rotor bobinado, o conjugado máximo ocorre com escorregamento de 20%. Inserindo resistências externas que dobram a resistência do rotor (referida ao estator), e desprezando a resistência do estator:",
+    "alternativas": [
+      "o conjugado máximo dobra e ocorre com s = 20%",
+      "o conjugado máximo não muda e ocorre com s = 40%",
+      "o conjugado máximo cai à metade e ocorre com s = 40%",
+      "o conjugado máximo não muda e ocorre com s = 10%",
+      "o conjugado máximo dobra e ocorre com s = 40%"
+    ],
+    "correta": 1,
+    "resolucao": "s(Tmáx) = R2'/√(Rth² + (Xth + X2')²) ≈ R2'/(Xth + X2') → proporcional a R2'. Dobrando R2', s(Tmáx) passa de 20% para 40%.\nTmáx = 3 Vth²/[2ωs (Rth + √(Rth² + (Xth + X2')²))] → não depende de R2'.\nPor isso a inserção de resistência no rotor bobinado desloca o conjugado máximo para escorregamentos maiores, aumentando o conjugado de partida sem alterar o máximo.",
+    "dificuldade": 3,
+    "origem": "autoral"
   }
 ]

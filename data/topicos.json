@@ -1,0 +1,198 @@
+[
+  {
+    "id": "portugues",
+    "area": "basicos",
+    "nome": "Língua Portuguesa",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "ingles",
+    "area": "basicos",
+    "nome": "Língua Inglesa (leitura técnica)",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "circuitos-cc",
+    "area": "fundamentos",
+    "nome": "Circuitos CC (Thévenin, Norton, superposição)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "circuitos-ca",
+    "area": "fundamentos",
+    "nome": "Circuitos CA monofásicos (fasores, potência, FP)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "circuitos-trifasicos",
+    "area": "fundamentos",
+    "nome": "Circuitos trifásicos",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "transitorios",
+    "area": "fundamentos",
+    "nome": "Transitórios e Laplace",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "eletromagnetismo",
+    "area": "fundamentos",
+    "nome": "Eletromagnetismo e circuitos magnéticos",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "medidas",
+    "area": "fundamentos",
+    "nome": "Medidas elétricas e instrumentação",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "transformadores",
+    "area": "maquinas",
+    "nome": "Transformadores",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "motores-inducao",
+    "area": "maquinas",
+    "nome": "Motores de indução",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "maquinas-sincronas",
+    "area": "maquinas",
+    "nome": "Máquinas síncronas",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "maquinas-cc",
+    "area": "maquinas",
+    "nome": "Máquinas CC",
+    "peso": 1,
+    "dominio": 0
+  },
+  {
+    "id": "eletronica-analogica",
+    "area": "eletronica",
+    "nome": "Eletrônica analógica",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "eletronica-digital",
+    "area": "eletronica",
+    "nome": "Eletrônica digital",
+    "peso": 1,
+    "dominio": 0
+  },
+  {
+    "id": "eletronica-potencia",
+    "area": "eletronica",
+    "nome": "Eletrônica de potência e acionamentos",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "sistema-pu",
+    "area": "potencia",
+    "nome": "Sistema por unidade (pu)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "curto-circuito",
+    "area": "potencia",
+    "nome": "Componentes simétricas e curto-circuito",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "fluxo-carga",
+    "area": "potencia",
+    "nome": "Fluxo de carga",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "protecao",
+    "area": "potencia",
+    "nome": "Proteção (relés, coordenação, TCs/TPs)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "qualidade-energia",
+    "area": "potencia",
+    "nome": "Qualidade de energia",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "gtd",
+    "area": "potencia",
+    "nome": "Geração, transmissão e distribuição",
+    "peso": 1,
+    "dominio": 0
+  },
+  {
+    "id": "nbr5410",
+    "area": "industrial",
+    "nome": "Instalações BT (NBR 5410)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "nbr14039",
+    "area": "industrial",
+    "nome": "Instalações MT (NBR 14039) e subestações",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "aterramento-spda",
+    "area": "industrial",
+    "nome": "Aterramento e SPDA",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "nr10",
+    "area": "industrial",
+    "nome": "NR-10",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "areas-classificadas",
+    "area": "industrial",
+    "nome": "Áreas classificadas (IEC 60079)",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "automacao",
+    "area": "industrial",
+    "nome": "Controle e automação",
+    "peso": 2,
+    "dominio": 0
+  },
+  {
+    "id": "luminotecnica",
+    "area": "industrial",
+    "nome": "Luminotécnica",
+    "peso": 1,
+    "dominio": 0
+  }
+]

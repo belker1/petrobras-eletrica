@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q001",
+    "topicoId": "transformadores",
+    "enunciado": "Um transformador monofásico de 10 kVA, 2.200/220 V, opera em condição nominal. A corrente nominal no enrolamento de baixa tensão é, aproximadamente:",
+    "alternativas": ["4,5 A", "22,7 A", "45,5 A", "4,55 A", "454,5 A"],
+    "correta": 2,
+    "resolucao": "I = S / V = 10.000 VA / 220 V ≈ 45,45 A ≈ 45,5 A.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "q002",
+    "topicoId": "motores-inducao",
+    "enunciado": "Um motor de indução trifásico de 4 polos, alimentado em 60 Hz, opera com escorregamento de 4%. Sua velocidade no eixo é:",
+    "alternativas": ["1.800 rpm", "1.728 rpm", "1.746 rpm", "3.456 rpm", "1.656 rpm"],
+    "correta": 1,
+    "resolucao": "ns = 120·f/p = 120·60/4 = 1.800 rpm. n = ns·(1 − s) = 1.800·0,96 = 1.728 rpm.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "q003",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Uma carga trifásica equilibrada, puramente resistiva, de 10 Ω por fase, ligada em estrela, é alimentada por tensão de linha de 380 V. A potência ativa total consumida é, aproximadamente:",
+    "alternativas": ["4,8 kW", "8,3 kW", "14,4 kW", "25,0 kW", "43,3 kW"],
+    "correta": 2,
+    "resolucao": "Vfase = 380/√3 ≈ 219,4 V. P = 3·Vf²/R = 3·(219,4²)/10 ≈ 14.440 W ≈ 14,4 kW (equivale a VL²/R = 380²/10).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "q004",
+    "topicoId": "sistema-pu",
+    "enunciado": "Em um sistema com potência base de 100 MVA e tensão base de 13,8 kV, a impedância base é, aproximadamente:",
+    "alternativas": ["0,138 Ω", "1,38 Ω", "1,90 Ω", "7,25 Ω", "190 Ω"],
+    "correta": 2,
+    "resolucao": "Zbase = Vbase² / Sbase = (13,8 kV)² / 100 MVA = 190,44 / 100 ≈ 1,90 Ω.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "q005",
+    "topicoId": "nr10",
+    "enunciado": "Segundo a NR-10, é considerada Alta Tensão (AT) a tensão:",
+    "alternativas": [
+      "superior a 50 V em corrente alternada ou 120 V em corrente contínua",
+      "superior a 220 V em corrente alternada ou 380 V em corrente contínua",
+      "superior a 600 V em corrente alternada ou 900 V em corrente contínua",
+      "superior a 1.000 V em corrente alternada ou 1.500 V em corrente contínua, entre fases ou entre fase e terra",
+      "superior a 13.800 V em corrente alternada"
+    ],
+    "correta": 3,
+    "resolucao": "Glossário da NR-10: AT é tensão superior a 1.000 V CA ou 1.500 V CC, entre fases ou entre fase e terra. A Extra-Baixa Tensão (EBT) é a não superior a 50 V CA ou 120 V CC.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "q006",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Na classificação de áreas para gases inflamáveis (IEC 60079-10-1), a Zona 0 corresponde ao local onde a atmosfera explosiva está presente:",
+    "alternativas": [
+      "apenas em condições anormais e por curtos períodos",
+      "continuamente, por longos períodos ou frequentemente",
+      "ocasionalmente, em operação normal",
+      "somente durante manutenção programada",
+      "nunca, sendo área não classificada"
+    ],
+    "correta": 1,
+    "resolucao": "Zona 0: presente continuamente, por longos períodos ou frequentemente. Zona 1: provável em operação normal, ocasionalmente. Zona 2: não provável em operação normal e, se ocorrer, por curto período.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

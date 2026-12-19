@@ -1,0 +1,103 @@
+import type { Card, Questao, Tentativa, Topico } from '../domain/tipos';
+import type { Config, Db } from './db';
+
+export const FORMATO_BACKUP = 1;
+export const APP_BACKUP = 'petrobras-eletrica';
+
+export interface Backup {
+  app: typeof APP_BACKUP;
+  formato: number;
+  exportadoEm: string;
+  topicos: Topico[];
+  questoes: Questao[];
+  tentativas: Tentativa[];
+  cards: Card[];
+  config: Config;
+}
+
+export async function exportarBackup(db: Db, agora = new Date()): Promise<Backup> {
+  const [topicos, questoes, tentativas, cards, dataProva] = await Promise.all([
+    db.getAll('topicos'),
+    db.getAll('questoes'),
+    db.getAll('tentativas'),
+    db.getAll('cards'),
+    db.get('config', 'dataProva'),
+  ]);
+  return {
+    app: APP_BACKUP,
+    formato: FORMATO_BACKUP,
+    exportadoEm: agora.toISOString(),
+    topicos,
+    questoes,
+    tentativas,
+    cards,
+    config: { dataProva: dataProva as string | undefined },
+  };
+}
+
+const ehObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+
+/**
+ * Valida um backup lido de arquivo. Lança Error com mensagem em português se for inválido.
+ * Backups de formatos antigos devem ser migrados aqui quando FORMATO_BACKUP subir.
+ */
+export function validarBackup(dados: unknown): Backup {
+  if (!ehObj(dados) || dados.app !== APP_BACKUP) throw new Error('Arquivo não é um backup deste app.');
+  if (typeof dados.formato !== 'number' || dados.formato > FORMATO_BACKUP)
+    throw new Error(`Formato de backup não suportado (${String(dados.formato)}). Atualize o app.`);
+  for (const k of ['topicos', 'questoes', 'tentativas', 'cards'] as const) {
+    if (!Array.isArray(dados[k])) throw new Error(`Backup incompleto: falta a lista "${k}".`);
+  }
+  const topicos = dados.topicos as unknown[];
+  const questoes = dados.questoes as unknown[];
+  const tentativas = dados.tentativas as unknown[];
+  const cards = dados.cards as unknown[];
+  topicos.forEach((t, i) => {
+    if (!ehObj(t) || typeof t.id !== 'string' || typeof t.nome !== 'string' || typeof t.dominio !== 'number')
+      throw new Error(`Tópico inválido na posição ${i + 1}.`);
+  });
+  questoes.forEach((q, i) => {
+    if (
+      !ehObj(q) ||
+      typeof q.id !== 'string' ||
+      typeof q.topicoId !== 'string' ||
+      !Array.isArray(q.alternativas) ||
+      q.alternativas.length !== 5 ||
+      typeof q.correta !== 'number' ||
+      q.correta < 0 ||
+      q.correta > 4
+    )
+      throw new Error(`Questão inválida na posição ${i + 1}.`);
+  });
+  tentativas.forEach((t, i) => {
+    if (!ehObj(t) || typeof t.questaoId !== 'string' || typeof t.data !== 'string' || typeof t.acertou !== 'boolean')
+      throw new Error(`Tentativa inválida na posição ${i + 1}.`);
+  });
+  cards.forEach((c, i) => {
+    if (!ehObj(c) || typeof c.id !== 'string' || typeof c.proximaRevisao !== 'string')
+      throw new Error(`Card inválido na posição ${i + 1}.`);
+  });
+  return {
+    app: APP_BACKUP,
+    formato: FORMATO_BACKUP,
+    exportadoEm: typeof dados.exportadoEm === 'string' ? dados.exportadoEm : '',
+    topicos: topicos as Topico[],
+    questoes: questoes as Questao[],
+    tentativas: tentativas as Tentativa[],
+    cards: cards as Card[],
+    config: ehObj(dados.config) ? (dados.config as Config) : {},
+  };
+}
+
+/** Substitui TODOS os dados atuais pelos do backup (numa única transação). */
+export async function importarBackup(db: Db, backup: Backup): Promise<void> {
+  const nomes = ['topicos', 'questoes', 'tentativas', 'cards', 'config'] as const;
+  const tx = db.transaction([...nomes], 'readwrite');
+  await Promise.all(nomes.map((n) => tx.objectStore(n).clear()));
+  for (const t of backup.topicos) await tx.objectStore('topicos').put(t);
+  for (const q of backup.questoes) await tx.objectStore('questoes').put(q);
+  for (const t of backup.tentativas) await tx.objectStore('tentativas').put(t);
+  for (const c of backup.cards) await tx.objectStore('cards').put(c);
+  if (backup.config.dataProva) await tx.objectStore('config').put(backup.config.dataProva, 'dataProva');
+  await tx.done;
+}

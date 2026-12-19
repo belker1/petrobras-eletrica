@@ -19,8 +19,9 @@ export function Painel({ dados, recarregar }: { dados: Dados; recarregar: () => 
   const areas = useMemo(() => dominioPorArea(topicos), [topicos]);
   const top = topPrioridades(topicos, agora, 3);
   const acertos = tentativas.filter((t) => t.acertou).length;
+  // Sequência: dias com questão respondida ou bloco de estudo concluído
   const streak = calcularStreak(
-    tentativas.map((t) => dataLocalISO(new Date(t.data))),
+    [...tentativas.map((t) => dataLocalISO(new Date(t.data))), ...(config.diasComBloco ?? [])],
     hoje,
   );
   const revisoesHoje = cardsParaHoje(cards, hoje).length;

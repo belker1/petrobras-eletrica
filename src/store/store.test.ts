@@ -5,6 +5,11 @@ import {
   abrirDb,
   descartarSimuladoEmAndamento,
   entregarSimulado,
+  iniciarBloco,
+  lerBlocoEmAndamento,
+  resolverBlocoNoBanco,
+  salvarCiclo,
+  salvarHorasSemana,
   excluirCard,
   lerConfig,
   lerSimuladoEmAndamento,
@@ -15,6 +20,7 @@ import {
   salvarSimuladoEmAndamento,
 } from './db';
 import { iniciarSimulado } from '../domain/simulado';
+import { gerarCiclo } from '../domain/plano';
 import { novoCardManual } from '../domain/revisao';
 import { exportarBackup, importarBackup, validarBackup } from './backup';
 import { carregarSementes, QUESTOES_SEMENTE, TOPICOS_SEMENTE } from './sementes';
@@ -228,5 +234,91 @@ describe('backup v2', () => {
     const migrado = validarBackup(v1);
     expect(migrado.simulados).toEqual([]);
     expect(() => validarBackup({ ...b, simulados: undefined })).toThrow(/simulados/);
+  });
+});
+
+describe('plano no banco', () => {
+  it('concluir bloco: marca no ciclo, atualiza último estudo, registra o dia e limpa o bloco em andamento', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const topicos = await db.getAll('topicos');
+    const ciclo = gerarCiclo(topicos, 5, new Date(2026, 11, 19, 8));
+    await salvarCiclo(db, ciclo);
+    const [b1, b2] = ciclo.blocos;
+    await iniciarBloco(db, b1.id, new Date(2026, 11, 19, 9));
+    expect((await lerBlocoEmAndamento(db))?.blocoId).toBe(b1.id);
+
+    const agora = new Date(2026, 11, 19, 9, 50);
+    const c = await resolverBlocoNoBanco(db, b1.id, 'concluido', agora);
+    expect(c.blocos[0].concluidoEm).toBe(agora.toISOString());
+    expect((await db.get('topicos', b1.topicoId))?.ultimoEstudo).toBe(agora.toISOString());
+    expect(await lerBlocoEmAndamento(db)).toBeUndefined();
+    expect((await lerConfig(db)).diasComBloco).toEqual(['2026-12-19']);
+
+    // pular não conta como estudo
+    const antes = (await db.get('topicos', b2.topicoId))?.ultimoEstudo;
+    await resolverBlocoNoBanco(db, b2.id, 'pulado', new Date(2026, 11, 20, 9));
+    expect((await db.get('topicos', b2.topicoId))?.ultimoEstudo).toBe(antes);
+    expect((await lerConfig(db)).diasComBloco).toEqual(['2026-12-19']);
+    expect((await lerConfig(db)).ciclo?.blocos[1].pulado).toBe(true);
+  });
+
+  it('não regride o último estudo e não duplica o dia', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const topicos = await db.getAll('topicos');
+    const ciclo = gerarCiclo(topicos, 50, new Date(2026, 11, 19, 8));
+    await salvarCiclo(db, ciclo);
+    const mesmoTopico = ciclo.blocos.filter((b) => b.topicoId === ciclo.blocos[0].topicoId);
+    await resolverBlocoNoBanco(db, mesmoTopico[0].id, 'concluido', new Date(2026, 11, 19, 10));
+    await resolverBlocoNoBanco(db, mesmoTopico[1].id, 'concluido', new Date(2026, 11, 19, 9)); // relógio "atrás"
+    expect((await db.get('topicos', mesmoTopico[0].topicoId))?.ultimoEstudo).toBe(new Date(2026, 11, 19, 10).toISOString());
+    expect((await lerConfig(db)).diasComBloco).toEqual(['2026-12-19']);
+  });
+
+  it('novo ciclo descarta o bloco em andamento; sem ciclo dá erro claro', async () => {
+    const db = await novoDb();
+    await iniciarBloco(db, 'qualquer');
+    await salvarCiclo(db, gerarCiclo(TOPICOS_SEMENTE, 1, new Date()));
+    expect(await lerBlocoEmAndamento(db)).toBeUndefined();
+    await expect(resolverBlocoNoBanco(await novoDb(), 'x', 'concluido')).rejects.toThrow(/Nenhum ciclo/);
+  });
+
+  it('backup leva ciclo, horas e dias de estudo (sem o bloco em andamento)', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    await salvarHorasSemana(db, 12);
+    const ciclo = gerarCiclo(await db.getAll('topicos'), 12, new Date());
+    await salvarCiclo(db, ciclo);
+    await resolverBlocoNoBanco(db, ciclo.blocos[0].id, 'concluido');
+    await iniciarBloco(db, ciclo.blocos[1].id);
+
+    const b = JSON.parse(JSON.stringify(await exportarBackup(db)));
+    expect(b.config.horasSemana).toBe(12);
+    expect(b.config.ciclo.blocos).toHaveLength(ciclo.blocos.length);
+    expect(b.config.diasComBloco).toHaveLength(1);
+    expect(b.config.blocoEmAndamento).toBeUndefined();
+
+    const destino = await novoDb();
+    await importarBackup(destino, validarBackup(b));
+    const cfg = await lerConfig(destino);
+    expect(cfg.horasSemana).toBe(12);
+    expect(cfg.ciclo?.blocos[0].concluidoEm).toBeDefined();
+  });
+});
+
+describe('validarBackup: config', () => {
+  it('descarta campos de config inválidos sem rejeitar o backup', () => {
+    const b = validarBackup({
+      app: 'petrobras-eletrica',
+      formato: 2,
+      topicos: [],
+      questoes: [],
+      tentativas: [],
+      cards: [],
+      simulados: [],
+      config: { dataProva: '15/03/2027', horasSemana: 'muitas', ciclo: { id: 'c', blocos: [] }, diasComBloco: ['2026-12-19'], lixo: 1 },
+    });
+    expect(b.config).toEqual({ ciclo: { id: 'c', blocos: [] }, diasComBloco: ['2026-12-19'] });
   });
 });

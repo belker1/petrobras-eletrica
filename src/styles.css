@@ -310,3 +310,14 @@ td.ruim { color: var(--erro); font-weight: 600; }
 td.bom { color: var(--acerto); font-weight: 600; }
 .selo.ok { color: var(--acerto); border-color: currentColor; background: transparent; }
 .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Plano */
+.grade-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.grade-2 > .secao { margin-bottom: 0; }
+.grade-2 { margin-bottom: 1rem; }
+.fila { margin: 0; padding-left: 1.5rem; display: grid; gap: 0.35rem; }
+ul.fila { list-style: none; padding-left: 0; }
+.fila li { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+.bloco-ativo { border-color: var(--destaque); }
+.relogio-bloco { font-size: 3rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 0.6rem; }
+.relogio-bloco.fim { font-size: 1.5rem; color: var(--acerto); }

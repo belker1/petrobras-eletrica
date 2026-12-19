@@ -1,6 +1,6 @@
 import type { SimuladoConcluido } from '../domain/simulado';
 import type { Card, Questao, Tentativa, Topico } from '../domain/tipos';
-import type { Config, Db } from './db';
+import { CHAVES_CONFIG_BACKUP, lerConfig, type Config, type Db } from './db';
 
 /** v1: dados da v0.1 · v2: + simulados */
 export const FORMATO_BACKUP = 2;
@@ -19,13 +19,13 @@ export interface Backup {
 }
 
 export async function exportarBackup(db: Db, agora = new Date()): Promise<Backup> {
-  const [topicos, questoes, tentativas, cards, simulados, dataProva] = await Promise.all([
+  const [topicos, questoes, tentativas, cards, simulados, config] = await Promise.all([
     db.getAll('topicos'),
     db.getAll('questoes'),
     db.getAll('tentativas'),
     db.getAll('cards'),
     db.getAll('simulados'),
-    db.get('config', 'dataProva'),
+    lerConfig(db),
   ]);
   return {
     app: APP_BACKUP,
@@ -36,7 +36,7 @@ export async function exportarBackup(db: Db, agora = new Date()): Promise<Backup
     tentativas,
     cards,
     simulados,
-    config: { dataProva: dataProva as string | undefined },
+    config,
   };
 }
 
@@ -97,7 +97,7 @@ export function validarBackup(dados: unknown): Backup {
     tentativas: tentativas as Tentativa[],
     cards: cards as Card[],
     simulados: simulados as SimuladoConcluido[],
-    config: ehObj(dados.config) ? (dados.config as Config) : {},
+    config: limparConfig(dados.config),
   };
 }
 
@@ -111,6 +111,20 @@ export async function importarBackup(db: Db, backup: Backup): Promise<void> {
   for (const t of backup.tentativas) await tx.objectStore('tentativas').put(t);
   for (const c of backup.cards) await tx.objectStore('cards').put(c);
   for (const s of backup.simulados) await tx.objectStore('simulados').put(s);
-  if (backup.config.dataProva) await tx.objectStore('config').put(backup.config.dataProva, 'dataProva');
+  for (const k of CHAVES_CONFIG_BACKUP) {
+    const v = backup.config[k];
+    if (v !== undefined) await tx.objectStore('config').put(v, k);
+  }
   await tx.done;
+}
+
+/** Mantém só os campos de config conhecidos e com o tipo certo; o resto é descartado. */
+function limparConfig(c: unknown): Config {
+  if (!ehObj(c)) return {};
+  const r: Config = {};
+  if (typeof c.dataProva === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.dataProva)) r.dataProva = c.dataProva;
+  if (typeof c.horasSemana === 'number' && c.horasSemana > 0 && c.horasSemana <= 100) r.horasSemana = c.horasSemana;
+  if (ehObj(c.ciclo) && typeof c.ciclo.id === 'string' && Array.isArray(c.ciclo.blocos)) r.ciclo = c.ciclo as unknown as Config['ciclo'];
+  if (Array.isArray(c.diasComBloco) && c.diasComBloco.every((d) => typeof d === 'string')) r.diasComBloco = c.diasComBloco as string[];
+  return r;
 }

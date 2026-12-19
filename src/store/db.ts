@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction, type St
 import { calcularDominio } from '../domain/dominio';
 import { dataLocalISO } from '../domain/datas';
 import { cardDeErro, cardId, revisarCard } from '../domain/revisao';
+import { resolverBloco, type BlocoEmAndamento, type Ciclo } from '../domain/plano';
 import { corrigirSimulado, type SimuladoConcluido, type SimuladoEmAndamento } from '../domain/simulado';
 import type { Card, Modo, Questao, Tentativa, Topico } from '../domain/tipos';
 
@@ -12,7 +13,16 @@ export const VERSAO_DB = 2;
 export interface Config {
   /** data da prova, AAAA-MM-DD */
   dataProva?: string;
+  /** Plano: horas de estudo por semana */
+  horasSemana?: number;
+  /** Plano: ciclo atual */
+  ciclo?: Ciclo;
+  /** dias (AAAA-MM-DD) com bloco de estudo concluído — entram na sequência do Painel */
+  diasComBloco?: string[];
 }
+
+/** Chaves de config que vão para o backup (andamentos em curso ficam de fora). */
+export const CHAVES_CONFIG_BACKUP = ['dataProva', 'horasSemana', 'ciclo', 'diasComBloco'] as const;
 
 export interface Schema extends DBSchema {
   topicos: { key: string; value: Topico };
@@ -176,7 +186,12 @@ export async function excluirCard(db: Db, id: string): Promise<void> {
 }
 
 export async function lerConfig(db: Db): Promise<Config> {
-  return { dataProva: (await db.get('config', 'dataProva')) as string | undefined };
+  const config: Record<string, unknown> = {};
+  for (const k of CHAVES_CONFIG_BACKUP) {
+    const v = await db.get('config', k);
+    if (v !== undefined) config[k] = v;
+  }
+  return config as Config;
 }
 
 export async function salvarDataProva(db: Db, data: string | undefined): Promise<void> {
@@ -231,4 +246,68 @@ export async function entregarSimulado(
   await tx.objectStore('config').delete(CHAVE_ANDAMENTO);
   await tx.done;
   return concluido;
+}
+
+// ---------- Plano (ciclo de estudos) ----------
+
+const CHAVE_BLOCO = 'blocoEmAndamento';
+
+export async function salvarHorasSemana(db: Db, horas: number): Promise<void> {
+  await db.put('config', horas, 'horasSemana');
+}
+
+export async function salvarCiclo(db: Db, ciclo: Ciclo): Promise<void> {
+  const tx = db.transaction('config', 'readwrite');
+  await tx.store.put(ciclo, 'ciclo');
+  await tx.store.delete(CHAVE_BLOCO); // um bloco em andamento de outro ciclo não faz mais sentido
+  await tx.done;
+}
+
+export async function lerBlocoEmAndamento(db: Db): Promise<BlocoEmAndamento | undefined> {
+  return (await db.get('config', CHAVE_BLOCO)) as BlocoEmAndamento | undefined;
+}
+
+export async function iniciarBloco(db: Db, blocoId: string, agora = new Date()): Promise<BlocoEmAndamento> {
+  const b: BlocoEmAndamento = { blocoId, iniciadoEm: agora.toISOString() };
+  await db.put('config', b, CHAVE_BLOCO);
+  return b;
+}
+
+export async function cancelarBlocoEmAndamento(db: Db): Promise<void> {
+  await db.delete('config', CHAVE_BLOCO);
+}
+
+/**
+ * Conclui ou pula um bloco do ciclo atual (numa transação).
+ * Concluir conta como estudo: atualiza o último estudo do tópico e registra o dia para a sequência.
+ */
+export async function resolverBlocoNoBanco(
+  db: Db,
+  blocoId: string,
+  como: 'concluido' | 'pulado',
+  agora = new Date(),
+): Promise<Ciclo> {
+  const tx = db.transaction(['config', 'topicos'], 'readwrite');
+  const config = tx.objectStore('config');
+  const atual = (await config.get('ciclo')) as Ciclo | undefined;
+  if (!atual) throw new Error('Nenhum ciclo de estudos ativo.');
+  const ciclo = resolverBloco(atual, blocoId, como, agora);
+  await config.put(ciclo, 'ciclo');
+
+  if (como === 'concluido') {
+    const topicoId = ciclo.blocos.find((b) => b.id === blocoId)!.topicoId;
+    const topico = await tx.objectStore('topicos').get(topicoId);
+    const iso = agora.toISOString();
+    if (topico && (!topico.ultimoEstudo || topico.ultimoEstudo < iso)) {
+      await tx.objectStore('topicos').put({ ...topico, ultimoEstudo: iso });
+    }
+    const dias = ((await config.get('diasComBloco')) as string[] | undefined) ?? [];
+    const hoje = dataLocalISO(agora);
+    if (!dias.includes(hoje)) await config.put([...dias, hoje], 'diasComBloco');
+  }
+
+  const emAndamento = (await config.get(CHAVE_BLOCO)) as BlocoEmAndamento | undefined;
+  if (emAndamento?.blocoId === blocoId) await config.delete(CHAVE_BLOCO);
+  await tx.done;
+  return ciclo;
 }

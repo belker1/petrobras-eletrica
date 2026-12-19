@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Painel } from './pages/Painel';
 import { Questoes } from './pages/Questoes';
-import { Formulario, Plano } from './pages/Esqueletos';
+import { Formulario } from './pages/Esqueletos';
+import { Plano } from './pages/Plano';
 import { Simulado } from './pages/Simulado';
 import { Erros } from './pages/Erros';
 import { useDados } from './store/useDados';
@@ -82,7 +83,7 @@ export default function App() {
           <>
             {aba === 'painel' && <Painel dados={estado.dados} recarregar={recarregar} />}
             {aba === 'questoes' && <Questoes dados={estado.dados} recarregar={recarregar} />}
-            {aba === 'plano' && <Plano />}
+            {aba === 'plano' && <Plano dados={estado.dados} recarregar={recarregar} />}
             {aba === 'simulado' && <Simulado dados={estado.dados} recarregar={recarregar} />}
             {aba === 'erros' && <Erros dados={estado.dados} recarregar={recarregar} />}
             {aba === 'formulario' && <Formulario />}

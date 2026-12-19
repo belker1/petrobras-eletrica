@@ -1,0 +1,82 @@
+[
+  {
+    "id": "maquinas-cc-01",
+    "topicoId": "maquinas-cc",
+    "enunciado": "Um gerador CC de excitação independente tem força eletromotriz interna de 230 V e resistência de armadura de 0,5 Ω. Fornecendo 20 A à carga, a tensão em seus terminais é:",
+    "alternativas": [
+      "210 V",
+      "215 V",
+      "220 V",
+      "230 V",
+      "240 V"
+    ],
+    "correta": 2,
+    "resolucao": "Gerador: Vt = Ea − Ra · Ia = 230 − 0,5 · 20 = 230 − 10 = 220 V.\nDistrator: 240 V usa a equação do motor (Vt = Ea + Ra·Ia).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-cc-02",
+    "topicoId": "maquinas-cc",
+    "enunciado": "Um motor CC de excitação independente, alimentado com 220 V na armadura, absorve 20 A e gira a 1.500 rpm; a resistência de armadura é 0,5 Ω. Mantendo o fluxo e o conjugado de carga (mesma corrente de armadura), a tensão de armadura é reduzida para 180 V. A nova velocidade é, aproximadamente:",
+    "alternativas": [
+      "1.071 rpm",
+      "1.214 rpm",
+      "1.227 rpm",
+      "1.500 rpm",
+      "1.833 rpm"
+    ],
+    "correta": 1,
+    "resolucao": "Com fluxo constante, n ∝ Ea.\nAntes: Ea1 = 220 − 0,5 · 20 = 210 V.\nDepois (mesma Ia, pois o conjugado T = Kφ·Ia não mudou): Ea2 = 180 − 0,5 · 20 = 170 V.\nn2 = 1.500 · 170/210 ≈ 1.214 rpm.\nDistrator: 1.227 rpm = 1.500 · 180/220 (ignora a queda em Ra).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-cc-03",
+    "topicoId": "maquinas-cc",
+    "enunciado": "Um motor CC opera com força contraeletromotriz de 210 V, corrente de armadura de 20 A e velocidade de 1.500 rpm. O conjugado eletromagnético desenvolvido é, aproximadamente:",
+    "alternativas": [
+      "26,7 N·m",
+      "28,0 N·m",
+      "44,6 N·m",
+      "140 N·m",
+      "4.200 N·m"
+    ],
+    "correta": 0,
+    "resolucao": "Potência convertida: Pconv = Ea · Ia = 210 · 20 = 4.200 W.\nω = 2π · 1.500/60 = 157,1 rad/s.\nT = Pconv/ω = 4.200/157,1 ≈ 26,7 N·m.\nDistrator: 28,0 N·m usa a tensão terminal (220 V) em vez de Ea; 4.200 é a potência em W.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-cc-04",
+    "topicoId": "maquinas-cc",
+    "enunciado": "Sobre o motor CC com excitação série, é correto afirmar que:",
+    "alternativas": [
+      "mantém velocidade praticamente constante com a variação da carga",
+      "tem conjugado de partida baixo, por isso é usado em ventiladores",
+      "pode ter o campo desligado sem risco",
+      "funciona apenas em corrente alternada",
+      "não deve operar a vazio, pois sua velocidade tende a valores perigosamente altos"
+    ],
+    "correta": 4,
+    "resolucao": "No motor série, o fluxo é produzido pela própria corrente de armadura: φ ∝ Ia (sem saturação).\nConjugado: T ∝ φ · Ia ∝ Ia² → conjugado de partida muito alto (tração, guindastes).\nA vazio, Ia é pequena → φ pequeno → ω = Ea/(Kφ) cresce muito (disparo). Por isso o acoplamento à carga deve ser rígido (nunca por correia).\nVelocidade quase constante é característica do motor em derivação (shunt).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-cc-05",
+    "topicoId": "maquinas-cc",
+    "enunciado": "Um motor CC tem resistência de armadura de 0,5 Ω e é alimentado por 220 V. Para limitar a corrente de partida a 40 A, a resistência a ser inserida em série com a armadura é:",
+    "alternativas": [
+      "0,5 Ω",
+      "4,5 Ω",
+      "5,0 Ω",
+      "5,5 Ω",
+      "10,5 Ω"
+    ],
+    "correta": 2,
+    "resolucao": "Na partida o rotor está parado: Ea = 0.\nIp = V/(Ra + Rext) → Ra + Rext = 220/40 = 5,5 Ω → Rext = 5,5 − 0,5 = 5,0 Ω.\nSem resistor, a corrente seria 220/0,5 = 440 A.\nDistrator: 5,5 Ω é a resistência total do circuito, não a externa.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

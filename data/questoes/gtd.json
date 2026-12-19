@@ -1,0 +1,82 @@
+[
+  {
+    "id": "gtd-01",
+    "topicoId": "gtd",
+    "enunciado": "Para transmitir a mesma potência, com o mesmo fator de potência e pela mesma linha, a tensão de transmissão é dobrada. As perdas por efeito Joule na linha passam a ser:",
+    "alternativas": [
+      "25% das originais",
+      "50% das originais",
+      "100% das originais",
+      "200% das originais",
+      "400% das originais"
+    ],
+    "correta": 0,
+    "resolucao": "Mesma potência com tensão dobrada → corrente cai à metade (P = √3 V I cos φ).\nPerdas: R · I² → (1/2)² = 1/4 → 25% das originais.\nÉ a razão econômica de se transmitir em alta tensão.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "gtd-02",
+    "topicoId": "gtd",
+    "enunciado": "Uma linha de transmissão de 500 kV tem impedância característica de 400 Ω. Sua potência natural (SIL) é, aproximadamente:",
+    "alternativas": [
+      "217 MW",
+      "361 MW",
+      "400 MW",
+      "625 MW",
+      "1.250 MW"
+    ],
+    "correta": 3,
+    "resolucao": "SIL = V²/Zc = 500²/400 = 250.000/400 = 625 MW (V de linha em kV → MW).\nOperando na potência natural, a linha não absorve nem fornece reativo líquido e o perfil de tensão é plano.\nDistrator: 361 MW divide por √3.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "gtd-03",
+    "topicoId": "gtd",
+    "enunciado": "Uma usina hidrelétrica tem vazão turbinada de 100 m³/s, queda líquida de 50 m e rendimento global de 90%. Considerando ρ = 1.000 kg/m³ e g = 9,81 m/s², a potência elétrica gerada é, aproximadamente:",
+    "alternativas": [
+      "4,4 MW",
+      "45 MW",
+      "49 MW",
+      "441 MW",
+      "44 MW"
+    ],
+    "correta": 4,
+    "resolucao": "P = η · ρ · g · Q · H = 0,9 · 1.000 · 9,81 · 100 · 50.\nP = 0,9 · 49,05×10⁶ W ≈ 44,1×10⁶ W ≈ 44 MW.\nDistrator: 49 MW esquece o rendimento.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "gtd-04",
+    "topicoId": "gtd",
+    "enunciado": "Uma linha de transmissão longa, energizada a vazio (receptor aberto), apresenta no terminal receptor tensão maior que no terminal emissor. Esse fenômeno é conhecido como:",
+    "alternativas": [
+      "efeito pelicular",
+      "efeito corona",
+      "efeito Ferranti",
+      "ressonância subsíncrona",
+      "efeito de proximidade"
+    ],
+    "correta": 2,
+    "resolucao": "A vazio, a corrente capacitiva da linha percorre a indutância série e eleva a tensão ao longo da linha: efeito Ferranti.\nCresce com o comprimento da linha; é controlado com reatores em derivação.\nEfeito pelicular: concentração de corrente na superfície do condutor; corona: ionização do ar em torno do condutor.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "gtd-05",
+    "topicoId": "gtd",
+    "enunciado": "Uma linha sem perdas tem indutância de 1 mH/km e capacitância de 10 nF/km. Sua impedância característica é, aproximadamente:",
+    "alternativas": [
+      "10 Ω",
+      "100 Ω",
+      "1.000 Ω",
+      "3.162 Ω",
+      "316 Ω"
+    ],
+    "correta": 4,
+    "resolucao": "Linha sem perdas: Zc = √(L/C) = √(1×10⁻³/10×10⁻⁹) = √(10⁵) ≈ 316 Ω (por km nos dois termos, a unidade se cancela).\nValores típicos de Zc em linhas aéreas ficam entre 250 e 400 Ω.\nDistratores: 100 Ω, 1.000 Ω e 3.162 Ω vêm de erros na potência de 10 (√10⁴, √10⁶ e √10⁷) — por exemplo, ao converter nF ou mH errado.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

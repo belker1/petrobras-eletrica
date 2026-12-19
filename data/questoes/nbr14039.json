@@ -1,0 +1,82 @@
+[
+  {
+    "id": "nbr14039-01",
+    "topicoId": "nbr14039",
+    "enunciado": "A NBR 14039 (instalações elétricas de média tensão) aplica-se a instalações com tensão nominal:",
+    "alternativas": [
+      "até 1 kV em corrente alternada",
+      "acima de 36,2 kV até 138 kV",
+      "de 1,0 kV a 36,2 kV",
+      "acima de 13,8 kV apenas",
+      "até 1.500 V em corrente contínua"
+    ],
+    "correta": 2,
+    "resolucao": "Campo de aplicação da NBR 14039: instalações de média tensão, de 1,0 kV a 36,2 kV, em 50 ou 60 Hz.\nAbaixo disso aplica-se a NBR 5410 (até 1.000 V CA ou 1.500 V CC); acima de 36,2 kV, outras normas e as especificações das concessionárias.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-02",
+    "topicoId": "nbr14039",
+    "enunciado": "A corrente nominal no primário de um transformador trifásico de 750 kVA, 13,8 kV/380 V, é aproximadamente:",
+    "alternativas": [
+      "31,4 A",
+      "18,1 A",
+      "54,3 A",
+      "94,1 A",
+      "1.140 A"
+    ],
+    "correta": 0,
+    "resolucao": "In = S/(√3 · V) = 750.000/(1,732 · 13.800) ≈ 31,4 A.\nDistratores: 54,3 A omite o √3; 18,1 A divide por 3; 1.140 A é a corrente no secundário (380 V).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-03",
+    "topicoId": "nbr14039",
+    "enunciado": "Um transformador de subestação abrigada de 13,8 kV/380-220 V tem placa com a designação Dyn1. Essa designação indica que:",
+    "alternativas": [
+      "o primário está em estrela aterrada e o secundário em triângulo, sem defasamento",
+      "ambos os enrolamentos estão em estrela, com neutro acessível no primário",
+      "o transformador é monofásico, com derivação central",
+      "o secundário está em triângulo e o primário em estrela, com 1° de defasamento",
+      "a AT está em triângulo, a BT em estrela com neutro acessível, e a BT está atrasada 30° em relação à AT"
+    ],
+    "correta": 4,
+    "resolucao": "Notação IEC 60076: letra maiúscula = AT (D = triângulo); minúsculas = BT (y = estrela; n = neutro acessível).\nO número é o índice horário: cada unidade vale 30°. “1” → a tensão da BT está atrasada 1 × 30° = 30° em relação à AT.\nDyn é a ligação típica de distribuição: o triângulo bloqueia os harmônicos triplos e a sequência zero da BT, e o neutro da BT alimenta cargas fase-neutro.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-04",
+    "topicoId": "nbr14039",
+    "enunciado": "A concessionária informa potência de curto-circuito trifásico de 250 MVA no ponto de entrega em 13,8 kV. A corrente de curto-circuito trifásico simétrica nesse ponto é, aproximadamente:",
+    "alternativas": [
+      "3,49 kA",
+      "6,04 kA",
+      "18,1 kA",
+      "10,5 kA",
+      "31,4 kA"
+    ],
+    "correta": 3,
+    "resolucao": "Icc = Scc/(√3 · V) = 250×10⁶/(1,732 · 13,8×10³) ≈ 10.460 A ≈ 10,5 kA.\nEsse valor é usado para especificar a capacidade de interrupção do disjuntor geral e a suportabilidade térmica/dinâmica dos equipamentos.\nDistrator: 18,1 kA omite o √3.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr14039-05",
+    "topicoId": "nbr14039",
+    "enunciado": "Em uma cabine primária de média tensão, a chave seccionadora instalada a montante do disjuntor geral tem como função principal:",
+    "alternativas": [
+      "interromper correntes de curto-circuito",
+      "proporcionar isolamento visível do circuito para manutenção, sendo operada sem carga",
+      "limitar a corrente de energização do transformador",
+      "proteger o transformador contra sobrecarga",
+      "medir a energia consumida pela instalação"
+    ],
+    "correta": 1,
+    "resolucao": "A seccionadora não tem capacidade de interrupção (exceto as seccionadoras sob carga): deve ser aberta somente após a abertura do disjuntor.\nSua função é criar uma separação visível, garantindo a segurança na manutenção do disjuntor e dos equipamentos a jusante — por isso costuma haver intertravamento entre disjuntor e seccionadora.\nQuem interrompe curto-circuito é o disjuntor (comandado por relés) ou o fusível.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

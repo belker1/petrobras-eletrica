@@ -1,0 +1,66 @@
+[
+  {
+    "id": "motores-inducao-01",
+    "topicoId": "motores-inducao",
+    "enunciado": "Um motor de indução de 6 polos, alimentado em 60 Hz, gira a 1.170 rpm. Seu escorregamento é:",
+    "alternativas": [
+      "1,5%",
+      "2,5%",
+      "3,0%",
+      "5,0%",
+      "25%"
+    ],
+    "correta": 1,
+    "resolucao": "ns = 120 f/p = 120 · 60/6 = 1.200 rpm.\ns = (ns − n)/ns = (1.200 − 1.170)/1.200 = 30/1.200 = 0,025 = 2,5%.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "motores-inducao-02",
+    "topicoId": "motores-inducao",
+    "enunciado": "Um motor de indução trifásico, ligado em triângulo na tensão da rede, tem corrente de partida direta de 300 A. Com chave estrela–triângulo, a corrente de linha na partida passa a ser, aproximadamente:",
+    "alternativas": [
+      "100 A",
+      "173 A",
+      "300 A",
+      "520 A",
+      "900 A"
+    ],
+    "correta": 0,
+    "resolucao": "Em estrela, cada enrolamento recebe VL/√3: a corrente no enrolamento cai √3 vezes.\nAlém disso, em Y a corrente de linha é igual à de fase, enquanto em Δ a de linha é √3 vezes a de fase.\nEfeito combinado: corrente de linha cai (√3)² = 3 vezes → 300/3 = 100 A. O conjugado de partida também cai a 1/3.\nDistrator: 173 A = 300/√3 considera só a redução de tensão.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "motores-inducao-03",
+    "topicoId": "motores-inducao",
+    "enunciado": "Um motor de indução de 4 polos, 60 Hz, opera com escorregamento de 4% e potência no entreferro de 10 kW. O conjugado eletromagnético desenvolvido é, aproximadamente:",
+    "alternativas": [
+      "5,31 N·m",
+      "26,5 N·m",
+      "50,9 N·m",
+      "53,1 N·m",
+      "106 N·m"
+    ],
+    "correta": 3,
+    "resolucao": "ωs = 2π · ns/60, com ns = 120 · 60/4 = 1.800 rpm → ωs = 188,5 rad/s.\nTind = Pag/ωs = 10.000/188,5 ≈ 53,1 N·m.\nConferência pelo lado mecânico: Pmec = (1 − s) Pag = 9.600 W; n = 1.728 rpm → ωm = 181,0 rad/s; T = 9.600/181,0 ≈ 53,1 N·m (mesmo valor).\nDistrator: 50,9 N·m divide Pmec por ωs (mistura grandezas).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "motores-inducao-04",
+    "topicoId": "motores-inducao",
+    "enunciado": "Se a tensão de alimentação de um motor de indução cair 10% em relação à nominal (escorregamento mantido), o conjugado desenvolvido passa a ser, aproximadamente, que percentual do original?",
+    "alternativas": [
+      "64%",
+      "73%",
+      "81%",
+      "90%",
+      "95%"
+    ],
+    "correta": 2,
+    "resolucao": "O conjugado do motor de indução é proporcional ao quadrado da tensão aplicada: T ∝ V².\nT'/T = (0,9)² = 0,81 → 81%.\nDistrator: 90% supõe proporcionalidade linear.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

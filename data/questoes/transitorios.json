@@ -1,0 +1,82 @@
+[
+  {
+    "id": "transitorios-01",
+    "topicoId": "transitorios",
+    "enunciado": "Um capacitor de 100 µF, inicialmente descarregado, é carregado por uma fonte de 12 V através de um resistor de 10 kΩ. A tensão no capacitor 2 s após o fechamento da chave é, aproximadamente:",
+    "alternativas": [
+      "4,42 V",
+      "7,59 V",
+      "10,4 V",
+      "11,8 V",
+      "12,0 V"
+    ],
+    "correta": 2,
+    "resolucao": "τ = RC = 10×10³ · 100×10⁻⁶ = 1 s.\nvC(t) = 12 (1 − e^(−t/τ)) → vC(2) = 12 (1 − e^(−2)) = 12 (1 − 0,1353) ≈ 10,4 V.\nDistratores: 7,59 V é o valor em t = τ (63,2%); 11,8 V seria em t ≈ 4τ.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "transitorios-02",
+    "topicoId": "transitorios",
+    "enunciado": "Em t = 0, uma fonte de 20 V é ligada a um circuito RL série com R = 10 Ω e L = 0,5 H (corrente inicial nula). A corrente em t = 50 ms é, aproximadamente:",
+    "alternativas": [
+      "0,736 A",
+      "1,26 A",
+      "1,73 A",
+      "2,00 A",
+      "2,74 A"
+    ],
+    "correta": 1,
+    "resolucao": "τ = L/R = 0,5/10 = 0,05 s = 50 ms. Corrente final: I∞ = 20/10 = 2 A.\ni(t) = 2 (1 − e^(−t/τ)) → i(50 ms) = 2 (1 − e^(−1)) = 2 · 0,632 ≈ 1,26 A.\nDistrator: 0,736 A = 2 e^(−1) (a parcela que ainda falta, não a corrente).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "transitorios-03",
+    "topicoId": "transitorios",
+    "enunciado": "Um circuito RLC série tem R = 20 Ω, L = 0,1 H e C = 100 µF. Sua resposta natural é:",
+    "alternativas": [
+      "superamortecida, pois α > ω0",
+      "criticamente amortecida, pois α = ω0",
+      "subamortecida, pois α < ω0",
+      "sem amortecimento, pois R = 0",
+      "instável, pois há polo no semiplano direito"
+    ],
+    "correta": 2,
+    "resolucao": "Série: α = R/(2L) = 20/(2 · 0,1) = 100 s⁻¹.\nω0 = 1/√(LC) = 1/√(0,1 · 100×10⁻⁶) = 1/√(10⁻⁵) ≈ 316 rad/s.\nα = 100 < ω0 = 316 → subamortecida (oscila com ωd = √(316² − 100²) = 300 rad/s, decaindo com e^(−100t)).\nCircuito RLC passivo com R > 0 nunca é instável.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "transitorios-04",
+    "topicoId": "transitorios",
+    "enunciado": "A transformada de Laplace de um sinal é F(s) = 10(s + 2)/[s(s + 5)]. O valor final de f(t), quando t → ∞, é:",
+    "alternativas": [
+      "2",
+      "4",
+      "5",
+      "8",
+      "10"
+    ],
+    "correta": 1,
+    "resolucao": "Teorema do valor final: f(∞) = lim(s→0) s·F(s), válido se os polos de s·F(s) estão no semiplano esquerdo.\ns·F(s) = 10(s + 2)/(s + 5) → polo em s = −5 (estável): o teorema se aplica.\nf(∞) = 10 · (0 + 2)/(0 + 5) = 20/5 = 4.\nDistrator: 10 é o valor inicial, lim(s→∞) s·F(s).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "transitorios-05",
+    "topicoId": "transitorios",
+    "enunciado": "Em regime permanente de um circuito alimentado por fontes de corrente contínua, o capacitor e o indutor ideais comportam-se, respectivamente, como:",
+    "alternativas": [
+      "curto-circuito e circuito aberto",
+      "resistor e curto-circuito",
+      "fonte de corrente e fonte de tensão",
+      "circuito aberto e curto-circuito",
+      "circuito aberto e circuito aberto"
+    ],
+    "correta": 3,
+    "resolucao": "Em CC, em regime, nada varia: dv/dt = 0 e di/dt = 0.\nCapacitor: i = C dv/dt = 0 → circuito aberto.\nIndutor: v = L di/dt = 0 → curto-circuito.\nPor isso, ao analisar transitórios, calcula-se x(∞) substituindo C por aberto e L por curto.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

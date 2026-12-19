@@ -1,0 +1,82 @@
+[
+  {
+    "id": "maquinas-sincronas-01",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Um hidrogerador síncrono deve gerar em 60 Hz girando a 200 rpm. O número de polos do gerador é:",
+    "alternativas": [
+      "18",
+      "24",
+      "36",
+      "72",
+      "300"
+    ],
+    "correta": 2,
+    "resolucao": "ns = 120 f/p → p = 120 f/ns = 120 · 60/200 = 36 polos.\nHidrogeradores giram devagar e por isso têm muitos polos (salientes); turbogeradores têm 2 ou 4 polos.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-02",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Um gerador síncrono trifásico de rotor liso, ligado em estrela a um barramento de 13,8 kV (linha), tem reatância síncrona de 5 Ω por fase e tensão interna de 9.000 V por fase. Desprezando a resistência de armadura, com ângulo de carga de 20°, a potência ativa fornecida é, aproximadamente:",
+    "alternativas": [
+      "4,91 MW",
+      "14,7 MW",
+      "25,5 MW",
+      "40,4 MW",
+      "44,1 MW"
+    ],
+    "correta": 1,
+    "resolucao": "Tensão de fase do barramento: Vf = 13.800/√3 ≈ 7.967 V.\nP = 3 · Vf · Ef · sen δ / Xs = 3 · 7.967 · 9.000 · sen 20° / 5.\nsen 20° = 0,342 → P = 3 · 7.967 · 9.000 · 0,342/5 ≈ 14,7×10⁶ W = 14,7 MW.\nDistratores: 4,91 MW é a potência de uma fase só; 25,5 MW usa a tensão de linha no lugar da de fase; 40,4 MW usa cos δ.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-03",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Um motor síncrono acionando carga mecânica constante tem sua corrente de campo aumentada até ficar sobreexcitado. Nessa condição, o motor:",
+    "alternativas": [
+      "passa a girar mais rápido que a velocidade síncrona",
+      "absorve potência reativa da rede, com fator de potência indutivo",
+      "perde o sincronismo imediatamente",
+      "reduz a potência ativa absorvida a zero",
+      "fornece potência reativa à rede, operando com fator de potência capacitivo"
+    ],
+    "correta": 4,
+    "resolucao": "A velocidade do motor síncrono é fixada pela frequência — não muda com a excitação.\nCom P constante, variar a corrente de campo altera a componente reativa da corrente (curva V):\n• subexcitado → absorve reativo (FP indutivo);\n• sobreexcitado → corrente adiantada, fornece reativo (FP capacitivo).\nPor isso motores síncronos sobreexcitados (ou compensadores síncronos) são usados para corrigir fator de potência.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-04",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Nos ensaios de um gerador síncrono, a corrente de campo necessária para obter a tensão nominal a vazio foi 200 A, e a necessária para circular a corrente nominal de armadura em curto-circuito foi 160 A. A relação de curto-circuito (RCC) é:",
+    "alternativas": [
+      "0,20",
+      "0,64",
+      "0,80",
+      "1,25",
+      "1,56"
+    ],
+    "correta": 3,
+    "resolucao": "RCC = If(tensão nominal a vazio) / If(corrente nominal em curto) = 200/160 = 1,25.\nA reatância síncrona (saturada) em pu é aproximadamente o inverso: xs ≈ 1/RCC = 0,80 pu.\nRCC alta → máquina mais robusta (maior margem de estabilidade), porém maior e mais cara.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "maquinas-sincronas-05",
+    "topicoId": "maquinas-sincronas",
+    "enunciado": "Para conectar um gerador síncrono em paralelo com o sistema, NÃO é condição necessária que gerador e sistema tenham:",
+    "alternativas": [
+      "a mesma potência nominal",
+      "a mesma frequência",
+      "a mesma sequência de fases",
+      "o mesmo valor de tensão",
+      "as tensões em fase no instante do fechamento"
+    ],
+    "correta": 0,
+    "resolucao": "Condições de sincronização: mesma tensão (módulo), mesma frequência, mesma sequência de fases e ângulo de fase coincidente no instante do fechamento do disjuntor (verificado pelo relé 25).\nA potência nominal não precisa ser igual: um gerador pequeno pode ser ligado a um sistema muito maior (barramento infinito).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

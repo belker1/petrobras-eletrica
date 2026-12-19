@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alternativas, atalhoPermitido, indiceDaTecla } from '../components/QuestaoInterativa';
+import { OrigemSelo } from '../components/OrigemSelo';
 import { dataLocalISO, diferencaDias } from '../domain/datas';
 import { LETRAS, type Card, type Topico } from '../domain/tipos';
 import { revisarCardNoBanco } from '../store/db';
@@ -154,6 +155,7 @@ export function RevisaoSessao({
         </strong>
         {topico && <span>· {topico.nome}</span>}
         <span className="selo">{questao ? 'Questão' : 'Card'}</span>
+        {questao && <OrigemSelo questao={questao} />}
         <span className="selo">intervalo atual: {card.intervaloDias} {card.intervaloDias === 1 ? 'dia' : 'dias'}</span>
         <span className="espaco" />
         <button onClick={aoSair}>Encerrar revisão</button>

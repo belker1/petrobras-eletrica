@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fluxo-carga-01",
+    "topicoId": "fluxo-carga",
+    "enunciado": "No problema de fluxo de carga, uma barra de geração com controle de tensão (barra PV) tem como grandezas especificadas:",
+    "alternativas": [
+      "a potência ativa injetada e o módulo da tensão",
+      "o módulo e o ângulo da tensão",
+      "as potências ativa e reativa injetadas",
+      "a potência reativa e o ângulo da tensão",
+      "apenas o ângulo da tensão"
+    ],
+    "correta": 0,
+    "resolucao": "Tipos de barra:\n• PQ (carga): P e Q especificados; calculam-se |V| e θ.\n• PV (geração): P e |V| especificados; calculam-se Q e θ.\n• Vθ (referência/swing): |V| e θ especificados; calculam-se P e Q (fecha o balanço de potência, incluindo as perdas).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-02",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Duas barras com tensões de 1,0 pu são ligadas por uma linha de reatância 0,5 pu (resistência desprezível). A diferença angular entre elas é de 30°. Na base de 100 MVA, a potência ativa transmitida é:",
+    "alternativas": [
+      "50 MW",
+      "87 MW",
+      "173 MW",
+      "200 MW",
+      "100 MW"
+    ],
+    "correta": 4,
+    "resolucao": "P = (V1 · V2 / X) · sen δ = (1 · 1/0,5) · sen 30° = 2 · 0,5 = 1,0 pu.\nP = 1,0 · 100 MVA = 100 MW.\nDistratores: 173 MW usa cos δ; 200 MW é o limite teórico (δ = 90°).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-03",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Comparado ao método de Gauss-Seidel, o método de Newton-Raphson aplicado ao fluxo de carga:",
+    "alternativas": [
+      "tem convergência quadrática e, em geral, precisa de bem menos iterações",
+      "dispensa o cálculo da matriz jacobiana",
+      "não pode ser usado em sistemas com barras PV",
+      "exige menos memória e cálculo por iteração",
+      "converge em número de iterações que cresce muito com o tamanho do sistema"
+    ],
+    "correta": 0,
+    "resolucao": "Newton-Raphson lineariza as equações de potência usando a matriz jacobiana; perto da solução, a convergência é quadrática — tipicamente 3 a 5 iterações, quase independentes do tamanho da rede.\nCada iteração é mais cara (monta e fatora a jacobiana), mas o total costuma ser bem menor.\nGauss-Seidel tem iteração barata, porém convergência linear e número de iterações que cresce com o porte do sistema.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-04",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Sobre o fluxo de carga linearizado (fluxo “CC”), NÃO é uma hipótese do modelo:",
+    "alternativas": [
+      "módulos de tensão iguais a 1 pu em todas as barras",
+      "resistência das linhas desprezível frente à reatância",
+      "diferenças angulares pequenas (sen θ ≈ θ)",
+      "consideração das perdas ativas nas linhas",
+      "desacoplamento entre potência ativa e reativa"
+    ],
+    "correta": 3,
+    "resolucao": "O fluxo CC resolve P = B'·θ, um sistema linear, com as hipóteses: |V| = 1 pu, R ≪ X (despreza-se R), sen θ ≈ θ e cos θ ≈ 1; trata só da potência ativa.\nComo despreza a resistência, o modelo básico NÃO calcula perdas ativas (há variantes que as estimam à parte).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "fluxo-carga-05",
+    "topicoId": "fluxo-carga",
+    "enunciado": "Em linhas de transmissão com resistência desprezível, o fluxo de potência ativa depende principalmente da diferença entre os ____ das tensões terminais, enquanto o fluxo de potência reativa depende principalmente da diferença entre os ____ dessas tensões.",
+    "alternativas": [
+      "módulos — ângulos",
+      "ângulos — ângulos",
+      "ângulos — módulos",
+      "módulos — módulos",
+      "frequências — módulos"
+    ],
+    "correta": 2,
+    "resolucao": "P ≈ (V1·V2/X) sen δ → controlado pela diferença angular.\nQ ≈ (V1/X)(V1 − V2 cos δ) ≈ (V1/X)(V1 − V2) para δ pequeno → controlado pela diferença de módulos.\nPor isso há o acoplamento P–δ e Q–V usado nos métodos desacoplados e no controle de tensão por reativos.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

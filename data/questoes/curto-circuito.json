@@ -1,0 +1,82 @@
+[
+  {
+    "id": "curto-circuito-01",
+    "topicoId": "curto-circuito",
+    "enunciado": "Em uma barra de 13,8 kV, a impedância equivalente de Thévenin é 0,1 pu na base de 100 MVA. A corrente de curto-circuito trifásico franco nessa barra é, aproximadamente:",
+    "alternativas": [
+      "4,18 kA",
+      "10,0 kA",
+      "24,2 kA",
+      "72,5 kA",
+      "41,8 kA"
+    ],
+    "correta": 4,
+    "resolucao": "Icc(pu) = 1/0,1 = 10 pu (tensão pré-falta de 1 pu).\nIb = 100×10⁶/(√3 · 13,8×10³) ≈ 4.184 A.\nIcc = 10 · 4.184 ≈ 41.840 A ≈ 41,8 kA.\nDistrator: 4,18 kA é só a corrente de base; 72,5 kA esquece o √3.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-02",
+    "topicoId": "curto-circuito",
+    "enunciado": "Em uma barra, as impedâncias de Thévenin de sequência positiva, negativa e zero são, respectivamente, j0,2, j0,2 e j0,1 pu. Para uma falta fase-terra franca, com tensão pré-falta de 1 pu, o módulo da corrente de falta é:",
+    "alternativas": [
+      "6,0 pu",
+      "2,0 pu",
+      "3,3 pu",
+      "5,0 pu",
+      "7,5 pu"
+    ],
+    "correta": 0,
+    "resolucao": "Na falta fase-terra, as três redes de sequência ficam em série:\nI1 = I2 = I0 = 1/(Z1 + Z2 + Z0) = 1/(0,2 + 0,2 + 0,1) = 1/0,5 = 2,0 pu.\nCorrente na fase com falta: Ia = 3 · I0 = 6,0 pu.\nDistratores: 2,0 pu é só a corrente de sequência; 5,0 pu é a falta trifásica (1/0,2) — aqui a falta monofásica é maior porque Z0 < Z1.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-03",
+    "topicoId": "curto-circuito",
+    "enunciado": "A potência de curto-circuito trifásico em uma barra de 138 kV é de 500 MVA. A impedância equivalente da rede vista dessa barra é, aproximadamente:",
+    "alternativas": [
+      "0,28 Ω",
+      "3,62 Ω",
+      "22,0 Ω",
+      "38,1 Ω",
+      "66,0 Ω"
+    ],
+    "correta": 3,
+    "resolucao": "Scc = V²/Zth → Zth = V²/Scc (com V de linha em kV e S em MVA, resultado em ohms).\nZth = 138²/500 = 19.044/500 ≈ 38,1 Ω.\nDistrator: 66,0 Ω multiplica por √3; 22,0 Ω divide por √3.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-04",
+    "topicoId": "curto-circuito",
+    "enunciado": "Em qual dos tipos de falta a seguir a corrente de falta NÃO tem componente de sequência zero?",
+    "alternativas": [
+      "Fase-terra",
+      "Fase-fase (bifásica sem contato com a terra)",
+      "Bifásica para a terra",
+      "Fase-terra através de impedância",
+      "Qualquer falta em sistema com neutro solidamente aterrado"
+    ],
+    "correta": 1,
+    "resolucao": "A componente de sequência zero só existe se há caminho de retorno pela terra/neutro: I0 = (Ia + Ib + Ic)/3.\nNa falta fase-fase sem terra, Ib = −Ic e Ia = 0 → soma nula → I0 = 0. Só as redes de sequência positiva e negativa participam (em paralelo).\nNas faltas que envolvem a terra (fase-terra, bifásica-terra), a rede de sequência zero participa.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "curto-circuito-05",
+    "topicoId": "curto-circuito",
+    "enunciado": "No cálculo da corrente de curto-circuito nos primeiros ciclos após a falta (usada, por exemplo, para verificar a suportabilidade dinâmica de equipamentos), as máquinas síncronas devem ser representadas pela reatância:",
+    "alternativas": [
+      "síncrona de eixo direto (Xd)",
+      "de sequência zero (X0)",
+      "de dispersão do estator (Xl)",
+      "transitória de eixo direto (X'd)",
+      "subtransitória de eixo direto (X''d)"
+    ],
+    "correta": 4,
+    "resolucao": "Logo após a falta, os enrolamentos amortecedores e de campo se opõem à variação de fluxo; a máquina se comporta como uma fonte atrás da reatância subtransitória X''d (a menor delas → maior corrente).\nOrdem típica: X''d < X'd < Xd.\n• X''d → primeiros ciclos (corrente momentânea/subtransitória);\n• X'd → alguns ciclos depois (período transitório);\n• Xd → regime permanente da falta.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

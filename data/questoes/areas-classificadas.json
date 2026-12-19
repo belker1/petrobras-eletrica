@@ -1,0 +1,66 @@
+[
+  {
+    "id": "areas-classificadas-01",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Segundo a IEC 60079-10-1, o local em que uma atmosfera explosiva de gás é provável de ocorrer ocasionalmente em operação normal é classificado como:",
+    "alternativas": [
+      "Zona 1",
+      "Zona 0",
+      "Zona 2",
+      "Zona 20",
+      "Zona 22"
+    ],
+    "correta": 0,
+    "resolucao": "Classificação para gases:\n• Zona 0: atmosfera explosiva presente continuamente ou por longos períodos;\n• Zona 1: provável de ocorrer ocasionalmente em operação normal;\n• Zona 2: não provável em operação normal e, se ocorrer, por curto período.\nZonas 20, 21 e 22 são as equivalentes para poeiras combustíveis.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "areas-classificadas-02",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Um equipamento será instalado em área com um gás cuja temperatura de autoignição é de 210 °C. A classe de temperatura menos restritiva aceitável para o equipamento é:",
+    "alternativas": [
+      "T1 (450 °C)",
+      "T2 (300 °C)",
+      "somente T6 (85 °C)",
+      "qualquer uma, pois a classe de temperatura não se aplica a gases",
+      "T3 (200 °C)"
+    ],
+    "correta": 4,
+    "resolucao": "A máxima temperatura de superfície do equipamento deve ser menor que a temperatura de autoignição do gás.\nClasses: T1 450 °C · T2 300 °C · T3 200 °C · T4 135 °C · T5 100 °C · T6 85 °C.\nT3 (200 °C < 210 °C) é a menos restritiva que atende; T4, T5 e T6 também atendem, mas são mais restritivas (e em geral mais caras). T1 e T2 não atendem.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "areas-classificadas-03",
+    "topicoId": "areas-classificadas",
+    "enunciado": "O tipo de proteção em que as partes capazes de inflamar a atmosfera explosiva ficam em um invólucro capaz de suportar a pressão de uma explosão interna e de impedir sua propagação para o exterior é o:",
+    "alternativas": [
+      "Ex e (segurança aumentada)",
+      "Ex i (segurança intrínseca)",
+      "Ex d (à prova de explosão)",
+      "Ex p (pressurizado)",
+      "Ex m (encapsulado)"
+    ],
+    "correta": 2,
+    "resolucao": "Ex d: o invólucro aceita que a explosão ocorra dentro dele, suporta a pressão e resfria os gases nas juntas (interstícios) para que a chama não passe para fora.\nEx e: evita arcos, faíscas e temperaturas excessivas. Ex i: limita a energia do circuito. Ex p: mantém o interior pressurizado com gás de proteção. Ex m: encapsula as partes em resina.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "areas-classificadas-04",
+    "topicoId": "areas-classificadas",
+    "enunciado": "Para instrumentação instalada em Zona 0, entre os tipos de proteção abaixo, o adequado é:",
+    "alternativas": [
+      "Ex d",
+      "Ex e",
+      "Ex nA",
+      "Ex ia",
+      "Ex p"
+    ],
+    "correta": 3,
+    "resolucao": "A Zona 0 exige equipamentos com nível de proteção EPL Ga (proteção muito alta), que se mantém segura mesmo com duas falhas.\nEx ia (segurança intrínseca, nível “ia”) atende EPL Ga, por isso é a solução típica para instrumentos em Zona 0.\nEx d, Ex e e Ex p correspondem em geral a EPL Gb (Zona 1); Ex nA corresponde a EPL Gc (Zona 2).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

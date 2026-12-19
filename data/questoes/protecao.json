@@ -1,0 +1,82 @@
+[
+  {
+    "id": "protecao-01",
+    "topicoId": "protecao",
+    "enunciado": "Um alimentador com corrente máxima de carga de 300 A tem relé de sobrecorrente de fase (51) ligado a TCs de 400-5 A. Ajustando a partida do relé em 1,5 vez a corrente máxima de carga, o valor de ajuste no secundário é:",
+    "alternativas": [
+      "3,75 A",
+      "4,50 A",
+      "6,00 A",
+      "5,63 A",
+      "7,50 A"
+    ],
+    "correta": 3,
+    "resolucao": "Corrente de partida no primário: 1,5 · 300 = 450 A.\nRelação do TC: 400/5 = 80.\nAjuste no secundário: 450/80 = 5,625 A ≈ 5,63 A.\nDistrator: 3,75 A = 300/80 (esquece o fator 1,5).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "protecao-02",
+    "topicoId": "protecao",
+    "enunciado": "Um relé de sobrecorrente com curva IEC normalmente inversa, t = TMS · 0,14 / [(I/Is)^0,02 − 1], tem TMS = 0,2. Para corrente igual a 10 vezes a de partida, o tempo de atuação é, aproximadamente:",
+    "alternativas": [
+      "0,59 s",
+      "0,30 s",
+      "1,49 s",
+      "2,97 s",
+      "3,50 s"
+    ],
+    "correta": 0,
+    "resolucao": "(I/Is)^0,02 = 10^0,02 = 1,0471 → denominador = 0,0471.\nt = 0,2 · 0,14/0,0471 = 0,2 · 2,971 ≈ 0,59 s.\nDistrator: 2,97 s é o tempo com TMS = 1.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "protecao-03",
+    "topicoId": "protecao",
+    "enunciado": "Na nomenclatura ANSI/IEEE C37.2, a função de proteção diferencial é identificada pelo número:",
+    "alternativas": [
+      "21",
+      "50",
+      "51",
+      "67",
+      "87"
+    ],
+    "correta": 4,
+    "resolucao": "Funções ANSI mais cobradas:\n21 distância · 25 sincronismo · 27 subtensão · 32 direcional de potência · 46 desequilíbrio de corrente · 49 térmica · 50 sobrecorrente instantânea · 51 sobrecorrente temporizada · 59 sobretensão · 67 sobrecorrente direcional · 81 frequência · 86 bloqueio · 87 diferencial.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "protecao-04",
+    "topicoId": "protecao",
+    "enunciado": "Em uma proteção de distância (função 21) aplicada a linhas de transmissão, a primeira zona é tipicamente ajustada para:",
+    "alternativas": [
+      "120% da linha, com atraso de 1 s",
+      "80% a 90% da linha, sem atraso intencional",
+      "100% da linha mais 50% da linha seguinte, sem atraso",
+      "apenas a barra remota, com atraso de 0,4 s",
+      "50% da linha, com atraso de 0,5 s"
+    ],
+    "correta": 1,
+    "resolucao": "A zona 1 é ajustada abaixo de 100% (tipicamente 80–90%) para não ultrapassar a barra remota por erros de TC/TP, da impedância da linha e do próprio relé; atua instantaneamente.\nA zona 2 cobre o restante da linha com folga (≈120% ou mais), com atraso de coordenação; a zona 3 serve de retaguarda remota, com atraso maior.\nOs percentuais exatos dependem da filosofia da empresa; os citados são os típicos da literatura.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "protecao-05",
+    "topicoId": "protecao",
+    "enunciado": "Na proteção diferencial de transformadores, a restrição por 2º harmônico é utilizada para:",
+    "alternativas": [
+      "evitar a atuação indevida durante a energização (corrente de inrush)",
+      "detectar faltas entre espiras",
+      "compensar o defasamento angular da ligação Dy",
+      "aumentar a sensibilidade para faltas à terra",
+      "compensar a diferença de relação dos TCs"
+    ],
+    "correta": 0,
+    "resolucao": "Na energização, o núcleo pode saturar e aparece uma corrente de magnetização (inrush) só de um lado — o relé a vê como diferencial.\nEssa corrente tem conteúdo elevado de 2º harmônico; o relé bloqueia/restringe quando a razão I(2ª)/I(1ª) passa de um limiar (tipicamente 15–20%).\nO defasamento da ligação Dy e a diferença de relação dos TCs são compensados por ligação dos TCs ou por ajuste numérico, não pelo 2º harmônico.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

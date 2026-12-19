@@ -1,0 +1,82 @@
+[
+  {
+    "id": "automacao-01",
+    "topicoId": "automacao",
+    "enunciado": "Um transmissor de pressão com faixa de 0 a 10 bar fornece sinal de 4 a 20 mA, linear. Quando o sinal é de 14 mA, a pressão medida é:",
+    "alternativas": [
+      "6,25 bar",
+      "5,00 bar",
+      "7,00 bar",
+      "7,50 bar",
+      "8,75 bar"
+    ],
+    "correta": 0,
+    "resolucao": "p = (I − 4)/(20 − 4) · 10 = (14 − 4)/16 · 10 = 10/16 · 10 = 6,25 bar.\nDistratores: 8,75 bar ignora o zero vivo (14/16 · 10); 7,00 bar usa 14/20; 5,00 bar usa (14 − 4)/20.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "automacao-02",
+    "topicoId": "automacao",
+    "enunciado": "Em um diagrama Ladder de partida de motor, um contato NA do próprio contator (ou da bobina de saída) ligado em paralelo com o botão de partida tem a função de:",
+    "alternativas": [
+      "proteger o motor contra sobrecarga",
+      "manter a bobina energizada após o botão de partida ser solto (selo)",
+      "inverter o sentido de rotação",
+      "intertravar dois contatores",
+      "temporizar a partida"
+    ],
+    "correta": 1,
+    "resolucao": "O botão de partida é pulsador (NA, retorno por mola). O contato de selo, em paralelo com ele, fecha quando a bobina é energizada e mantém o circuito fechado depois que o botão é solto.\nO botão de parada (NF) em série com o conjunto interrompe o selo e desliga o motor.\nIntertravamento usa contatos NF de um contator no circuito do outro.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "automacao-03",
+    "topicoId": "automacao",
+    "enunciado": "Em um controlador PID, a ação de controle responsável por eliminar o erro em regime permanente para uma entrada degrau é a ação:",
+    "alternativas": [
+      "proporcional",
+      "derivativa",
+      "proporcional-derivativa",
+      "liga-desliga",
+      "integral"
+    ],
+    "correta": 4,
+    "resolucao": "A ação integral acumula o erro ao longo do tempo; enquanto houver erro, a saída continua variando — logo, em regime, o erro é levado a zero (para degrau e planta estável).\nA ação proporcional sozinha deixa erro residual (offset) em plantas sem integrador.\nA ação derivativa reage à taxa de variação do erro: melhora a resposta transitória, mas não atua sobre erro constante.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "automacao-04",
+    "topicoId": "automacao",
+    "enunciado": "O ciclo de varredura (scan) típico de um CLP consiste, nessa ordem, em:",
+    "alternativas": [
+      "ler as entradas, executar o programa e atualizar as saídas",
+      "atualizar as saídas, ler as entradas e executar o programa",
+      "executar o programa, ler as entradas e atualizar as saídas",
+      "ler as entradas e atualizar as saídas, sem executar o programa a cada ciclo",
+      "executar o programa somente quando uma entrada muda de estado"
+    ],
+    "correta": 0,
+    "resolucao": "A cada ciclo o CLP: 1) lê as entradas físicas e copia seus estados para a memória-imagem; 2) executa o programa do usuário usando essa imagem; 3) escreve os resultados nas saídas físicas. Somam-se diagnóstico e comunicação.\nConsequência: uma entrada que muda e volta durante um único ciclo pode não ser vista; o tempo de resposta depende do tempo de varredura.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "automacao-05",
+    "topicoId": "automacao",
+    "enunciado": "Uma vantagem do sinal de 4 a 20 mA, em relação a uma faixa de 0 a 20 mA, é que:",
+    "alternativas": [
+      "permite transmitir sinais digitais sem modulação",
+      "dispensa o uso de fonte de alimentação",
+      "elimina a necessidade de calibração",
+      "permite distinguir o valor mínimo da medição de uma falha como rompimento do cabo",
+      "aumenta a precisão para 0,01%"
+    ],
+    "correta": 3,
+    "resolucao": "Com o “zero vivo”, o mínimo da faixa corresponde a 4 mA. Uma corrente próxima de 0 mA indica falha (cabo rompido, transmissor sem alimentação), não leitura mínima.\nAlém disso, os 4 mA permitem alimentar transmissores a dois fios pelo próprio laço, e a transmissão em corrente é pouco sensível à resistência dos cabos e a ruídos.\nO protocolo HART sobrepõe um sinal digital ao 4–20 mA, mas por modulação FSK.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

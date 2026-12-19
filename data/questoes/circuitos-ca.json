@@ -1,0 +1,82 @@
+[
+  {
+    "id": "circuitos-ca-01",
+    "topicoId": "circuitos-ca",
+    "enunciado": "A reatância de um indutor ideal de 0,1 H em 60 Hz é, aproximadamente:",
+    "alternativas": [
+      "6,0 Ω",
+      "26,5 Ω",
+      "37,7 Ω",
+      "60,0 Ω",
+      "377 Ω"
+    ],
+    "correta": 2,
+    "resolucao": "XL = ωL = 2πfL = 2 · π · 60 · 0,1 = 37,7 Ω.\nDistratores: 6,0 Ω = f·L (esquecer o 2π); 377 Ω = ω (esquecer o L).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-02",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Uma carga de impedância Z = 8 + j6 Ω é alimentada por 100 V eficazes. A potência ativa consumida é:",
+    "alternativas": [
+      "800 W",
+      "1.000 W",
+      "1.250 W",
+      "1.667 W",
+      "2.000 W"
+    ],
+    "correta": 0,
+    "resolucao": "|Z| = √(8² + 6²) = 10 Ω → I = 100/10 = 10 A.\nP = R·I² = 8 · 10² = 800 W (só a resistência consome potência ativa).\nOutras grandezas: Q = 6 · 10² = 600 var; S = 100 · 10 = 1.000 VA; FP = 8/10 = 0,8 indutivo.\nDistrator: 1.250 W = V²/R (usar a tensão total sobre R, errado: a tensão sobre R é R·I = 80 V).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-03",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Uma carga de 10 kW opera com fator de potência 0,6 indutivo. A potência reativa capacitiva necessária para elevar o fator de potência para 0,9 indutivo é, aproximadamente:",
+    "alternativas": [
+      "3,33 kvar",
+      "4,84 kvar",
+      "6,67 kvar",
+      "8,49 kvar",
+      "13,3 kvar"
+    ],
+    "correta": 3,
+    "resolucao": "Qc = P (tan φ1 − tan φ2).\ncos φ1 = 0,6 → sen φ1 = 0,8 → tan φ1 = 0,8/0,6 = 1,333.\ncos φ2 = 0,9 → sen φ2 = √(1 − 0,81) = 0,4359 → tan φ2 = 0,4359/0,9 = 0,4843.\nQc = 10 · (1,3333 − 0,4843) = 10 · 0,8490 ≈ 8,49 kvar.\nDistratores: 13,3 kvar é o reativo original (P tan φ1); 4,84 kvar é o reativo que permanece (P tan φ2).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-04",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Um circuito RLC série tem L = 10 mH e C = 10 µF. A frequência de ressonância é, aproximadamente:",
+    "alternativas": [
+      "159 Hz",
+      "316 Hz",
+      "503 Hz",
+      "1.000 Hz",
+      "3.162 Hz"
+    ],
+    "correta": 2,
+    "resolucao": "f0 = 1/(2π√(LC)).\nLC = 10×10⁻³ · 10×10⁻⁶ = 10⁻⁷ s² → √(LC) = 3,162×10⁻⁴ s.\nω0 = 1/3,162×10⁻⁴ = 3.162 rad/s → f0 = 3.162/(2π) ≈ 503 Hz.\nDistrator: 3.162 é ω0 em rad/s (esquecer de dividir por 2π).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-ca-05",
+    "topicoId": "circuitos-ca",
+    "enunciado": "Em um circuito RLC série alimentado por fonte senoidal na frequência de ressonância, é correto afirmar que:",
+    "alternativas": [
+      "a corrente é mínima e a impedância, máxima",
+      "a impedância é puramente resistiva e a corrente fica em fase com a tensão da fonte",
+      "a tensão no indutor é sempre igual à tensão da fonte",
+      "o fator de potência é nulo",
+      "a corrente fica adiantada 90° em relação à tensão"
+    ],
+    "correta": 1,
+    "resolucao": "Na ressonância série, XL = XC; as reatâncias se cancelam e Z = R (mínima).\nLogo a corrente é máxima, em fase com a tensão (FP = 1).\nAs tensões no indutor e no capacitor são iguais em módulo, opostas em fase, e podem ser MAIORES que a tensão da fonte (fator Q) — não necessariamente iguais a ela.\nImpedância máxima e corrente mínima caracterizam a ressonância PARALELA.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

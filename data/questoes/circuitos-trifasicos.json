@@ -1,0 +1,66 @@
+[
+  {
+    "id": "circuitos-trifasicos-01",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Uma carga trifásica equilibrada é alimentada com tensão de linha de 380 V e absorve corrente de linha de 10 A com fator de potência 0,8. A potência ativa total é, aproximadamente:",
+    "alternativas": [
+      "3,04 kW",
+      "5,27 kW",
+      "6,58 kW",
+      "9,12 kW",
+      "15,8 kW"
+    ],
+    "correta": 1,
+    "resolucao": "P = √3 · VL · IL · cos φ = 1,732 · 380 · 10 · 0,8 ≈ 5.265 W ≈ 5,27 kW.\nDistratores: 3,04 kW = VL·IL·cos φ (esquecer o √3); 6,58 corresponde ao valor da potência aparente (em kVA, não kW); 9,12 kW = 3·VL·IL·cos φ (usar 3 com grandezas de linha).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-trifasicos-02",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Uma carga equilibrada ligada em triângulo tem impedância de 30 + j40 Ω por fase e é alimentada por tensão de linha de 220 V. A corrente de linha é, aproximadamente:",
+    "alternativas": [
+      "2,54 A",
+      "4,40 A",
+      "5,50 A",
+      "7,62 A",
+      "13,2 A"
+    ],
+    "correta": 3,
+    "resolucao": "|Zf| = √(30² + 40²) = 50 Ω.\nEm Δ, cada fase recebe a tensão de linha: If = 220/50 = 4,40 A.\nCorrente de linha: IL = √3 · If = 1,732 · 4,40 ≈ 7,62 A.\nDistratores: 4,40 A é a corrente de fase; 2,54 A = 4,40/√3 (tratar como se fosse Y); 5,50 A = 220/40 (usar só a reatância).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-trifasicos-03",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Na medição de uma carga trifásica equilibrada pelo método dos dois wattímetros, as leituras foram 4 kW e 2 kW. O fator de potência da carga é, aproximadamente:",
+    "alternativas": [
+      "0,333",
+      "0,500",
+      "0,577",
+      "0,707",
+      "0,866"
+    ],
+    "correta": 4,
+    "resolucao": "Método de Aron: P = W1 + W2 = 6 kW; tan φ = √3 (W1 − W2)/(W1 + W2).\ntan φ = 1,732 · 2/6 = 0,5774 → φ = 30°.\nFP = cos 30° ≈ 0,866.\nDistrator: 0,577 é o valor de tan φ, não do fator de potência.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "circuitos-trifasicos-04",
+    "topicoId": "circuitos-trifasicos",
+    "enunciado": "Deseja-se instalar um banco de capacitores de 30 kvar (total), ligado em triângulo, em uma rede de 380 V (linha), 60 Hz. A capacitância de cada capacitor do banco deve ser, aproximadamente:",
+    "alternativas": [
+      "61,2 µF",
+      "106 µF",
+      "184 µF",
+      "318 µF",
+      "551 µF"
+    ],
+    "correta": 2,
+    "resolucao": "Em Δ, cada capacitor fica sob a tensão de linha e fornece 1/3 do reativo total:\nQcap = 30.000/3 = 10.000 var = ω C VL².\nC = 10.000/(2π · 60 · 380²) = 10.000/(376,99 · 144.400) ≈ 1,837×10⁻⁴ F ≈ 184 µF.\nDistrator: 551 µF seria a capacitância por fase em estrela (C_Y = 3 C_Δ, pois em Y cada capacitor fica sob VL/√3).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

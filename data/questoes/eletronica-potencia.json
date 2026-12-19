@@ -1,0 +1,82 @@
+[
+  {
+    "id": "eletronica-potencia-01",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Um retificador monofásico em ponte com diodos ideais é alimentado por 220 V eficazes e alimenta carga resistiva. A tensão média na carga é, aproximadamente:",
+    "alternativas": [
+      "99,0 V",
+      "198 V",
+      "220 V",
+      "297 V",
+      "311 V"
+    ],
+    "correta": 1,
+    "resolucao": "Onda completa: Vdc = 2Vm/π, com Vm = √2 · 220 = 311,1 V.\nVdc = 2 · 311,1/π ≈ 198 V (equivale a 0,9 · Vef).\nDistratores: 99,0 V é a meia onda (0,45 · Vef); 311 V é o valor de pico.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-02",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Um retificador trifásico em ponte (6 pulsos) com diodos ideais é alimentado por tensão de linha de 380 V eficazes. A tensão média de saída é, aproximadamente:",
+    "alternativas": [
+      "296 V",
+      "445 V",
+      "513 V",
+      "537 V",
+      "889 V"
+    ],
+    "correta": 2,
+    "resolucao": "Ponte trifásica: Vdc = (3√2/π) · VL = 1,350 · 380 ≈ 513 V.\nDistratores: 537 V é o pico da tensão de linha (√2 · 380); 445 V seria a ponte controlada com α = 30°.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-03",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Uma ponte trifásica totalmente controlada a tiristores, alimentada por 380 V de linha, opera com ângulo de disparo de 30° e corrente contínua na carga (carga altamente indutiva). A tensão média de saída é, aproximadamente:",
+    "alternativas": [
+      "222 V",
+      "257 V",
+      "385 V",
+      "444 V",
+      "513 V"
+    ],
+    "correta": 3,
+    "resolucao": "Vdc = 1,35 · VL · cos α = 1,350 · 380 · cos 30° = 513,2 · 0,866 ≈ 444 V.\nDistratores: 257 V usa cos 60° (α = 60°); 513 V é a ponte não controlada (α = 0).\nCom α > 90°, Vdc fica negativa e a ponte opera como inversor.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-04",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "Um conversor boost ideal, em modo de condução contínua, é alimentado por 12 V e opera com razão cíclica D = 0,6. A tensão de saída é:",
+    "alternativas": [
+      "4,8 V",
+      "7,2 V",
+      "18 V",
+      "20 V",
+      "30 V"
+    ],
+    "correta": 4,
+    "resolucao": "Boost: Vo = Vi/(1 − D) = 12/(1 − 0,6) = 12/0,4 = 30 V.\nDistratores: 7,2 V = D·Vi (fórmula do buck); 20 V = Vi/D; 18 V = Vi·D/(1 − D) (módulo do buck-boost).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-potencia-05",
+    "topicoId": "eletronica-potencia",
+    "enunciado": "As correntes harmônicas características drenadas da rede por um retificador trifásico de 6 pulsos são, além da fundamental, as de ordem:",
+    "alternativas": [
+      "5ª, 7ª, 11ª, 13ª…",
+      "2ª, 4ª, 6ª, 8ª…",
+      "3ª, 9ª, 15ª…",
+      "apenas a 3ª",
+      "todas as ordens ímpares, inclusive as triplas"
+    ],
+    "correta": 0,
+    "resolucao": "Retificador de p pulsos gera harmônicos característicos de ordem h = k·p ± 1 no lado CA.\np = 6 → h = 5, 7, 11, 13, 17, 19…\nNão há harmônicos pares (simetria de meia onda) nem triplos (ponte trifásica a três fios, sem neutro).\nRetificador de 12 pulsos elimina a 5ª e a 7ª (h = 11, 13, 23, 25…).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

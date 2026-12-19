@@ -1,0 +1,82 @@
+[
+  {
+    "id": "luminotecnica-01",
+    "topicoId": "luminotecnica",
+    "enunciado": "Um galpão de 10 m × 8 m deve ter iluminância média de 300 lx. O fator de utilização é 0,6 e o fator de manutenção, 0,8. Cada luminária emite 6.500 lm. Pelo método dos lúmens, o número mínimo de luminárias é:",
+    "alternativas": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correta": 4,
+    "resolucao": "Fluxo total necessário: Φ = E · A/(FU · FM) = 300 · 80/(0,6 · 0,8) = 24.000/0,48 = 50.000 lm.\nN = 50.000/6.500 ≈ 7,69 → arredonda-se para cima: 8 luminárias.\nDistratores: 7 ignora o fator de manutenção (40.000/6.500 = 6,15 → 7); 5 ignora o fator de utilização.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "luminotecnica-02",
+    "topicoId": "luminotecnica",
+    "enunciado": "Uma fonte de luz pontual com intensidade luminosa de 1.000 cd está a 2 m de altura, diretamente acima de um ponto de uma mesa horizontal. A iluminância nesse ponto é:",
+    "alternativas": [
+      "250 lx",
+      "125 lx",
+      "500 lx",
+      "1.000 lx",
+      "4.000 lx"
+    ],
+    "correta": 0,
+    "resolucao": "Lei do inverso do quadrado (incidência normal): E = I/d² = 1.000/2² = 250 lx.\nPara um ponto deslocado, com ângulo θ em relação à vertical: E = I(θ) · cos θ/d², em que d é a distância fonte–ponto (lei do cosseno).\nDistrator: 500 lx divide por d em vez de d².",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "luminotecnica-03",
+    "topicoId": "luminotecnica",
+    "enunciado": "Uma lâmpada LED de 40 W emite fluxo luminoso de 4.000 lm. Sua eficiência luminosa é:",
+    "alternativas": [
+      "10 lm/W",
+      "40 lm/W",
+      "160 lm/W",
+      "100 lm/W",
+      "0,01 lm/W"
+    ],
+    "correta": 3,
+    "resolucao": "Eficiência luminosa (eficácia) = Φ/P = 4.000 lm/40 W = 100 lm/W.\nDistrator: 0,01 é o inverso (W/lm).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "luminotecnica-04",
+    "topicoId": "luminotecnica",
+    "enunciado": "A grandeza fotométrica que corresponde ao fluxo luminoso incidente por unidade de área, cuja unidade no SI é o lux (lm/m²), é a:",
+    "alternativas": [
+      "intensidade luminosa",
+      "iluminância",
+      "luminância",
+      "eficiência luminosa",
+      "temperatura de cor"
+    ],
+    "correta": 1,
+    "resolucao": "Grandezas e unidades:\n• fluxo luminoso: lúmen (lm);\n• intensidade luminosa: candela (cd = lm/sr);\n• iluminância: lux (lx = lm/m²);\n• luminância: cd/m²;\n• eficiência luminosa: lm/W; temperatura de cor: K.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "luminotecnica-05",
+    "topicoId": "luminotecnica",
+    "enunciado": "O índice que avalia a capacidade de uma fonte de luz de reproduzir fielmente as cores dos objetos, em comparação com uma fonte de referência, numa escala de 0 a 100, é:",
+    "alternativas": [
+      "a temperatura de cor correlata",
+      "o fator de utilização",
+      "o fator de manutenção",
+      "o ofuscamento unificado (UGR)",
+      "o índice de reprodução de cor (IRC)"
+    ],
+    "correta": 4,
+    "resolucao": "IRC (Ra): 100 corresponde à fonte de referência; valores ≥ 80 são exigidos em muitos ambientes de trabalho internos, e valores maiores onde a distinção de cores é crítica.\nTemperatura de cor (K) indica a tonalidade (quente/fria), não a fidelidade das cores.\nUGR avalia o ofuscamento desconfortável.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

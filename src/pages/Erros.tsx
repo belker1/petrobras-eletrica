@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { FormCard } from '../components/FormCard';
+import { OrigemSelo } from '../components/OrigemSelo';
 import { dataLocalISO } from '../domain/datas';
 import { cardsParaHoje, novoCardManual, situacaoCard } from '../domain/revisao';
 import type { Card } from '../domain/tipos';
@@ -22,6 +23,7 @@ export function Erros({ dados, recarregar }: { dados: Dados; recarregar: () => v
   const pendentes = cardsParaHoje(cards, hoje);
   const atrasados = pendentes.filter((c) => situacaoCard(c, hoje) === 'atrasado').length;
   const nomeTopico = useMemo(() => new Map(topicos.map((t) => [t.id, t.nome])), [topicos]);
+  const questaoDoCard = (c: Card) => (c.questaoId ? questoes.find((q) => q.id === c.questaoId) : undefined);
   const topicoDoCard = (c: Card) => c.topicoId ?? questoes.find((q) => q.id === c.questaoId)?.topicoId;
 
   const lista = cards
@@ -183,6 +185,7 @@ export function Erros({ dados, recarregar }: { dados: Dados; recarregar: () => v
                     {sit === 'futuro' ? `Revisão ${fmtQuando(c.proximaRevisao, hoje)}` : sit === 'hoje' ? 'Revisar hoje' : `Revisar (${fmtQuando(c.proximaRevisao, hoje)})`}
                   </span>
                   <span className="selo">{c.questaoId ? 'Questão' : 'Card'}</span>
+                  {questaoDoCard(c) && <OrigemSelo questao={questaoDoCard(c)!} />}
                   {tId && <span>{nomeTopico.get(tId) ?? tId}</span>}
                   <span>
                     · intervalo {c.intervaloDias} {c.intervaloDias === 1 ? 'dia' : 'dias'} · {c.revisoes ?? 0}{' '}

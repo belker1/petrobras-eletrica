@@ -1,0 +1,82 @@
+[
+  {
+    "id": "portugues-01",
+    "topicoId": "portugues",
+    "enunciado": "Assinale a alternativa em que o acento grave indicativo de crase está empregado de acordo com a norma-padrão.",
+    "alternativas": [
+      "O técnico começou à trabalhar cedo.",
+      "Os relatórios foram enviados à todos os gerentes.",
+      "O engenheiro referiu-se às normas de segurança.",
+      "A subestação fica à duzentos metros da portaria.",
+      "Ele entregou o laudo à ela."
+    ],
+    "correta": 2,
+    "resolucao": "Crase = preposição “a” + artigo feminino “a(s)”.\nC) correta: “referir-se a” + “as normas” → “às normas”.\nA) não há crase antes de verbo (“a trabalhar”).\nB) não há crase antes de pronome indefinido (“a todos”), e “todos” é masculino.\nD) “a duzentos metros”: antes de numeral masculino, não há artigo feminino.\nE) não há crase antes de pronome pessoal (“a ela”).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "portugues-02",
+    "topicoId": "portugues",
+    "enunciado": "Assinale a frase que está de acordo com a norma-padrão quanto à concordância verbal.",
+    "alternativas": [
+      "Faz dois anos que a subestação foi inaugurada.",
+      "Houveram falhas no sistema de proteção.",
+      "Fazem cinco meses que o relé não atua.",
+      "Existe muitas dúvidas sobre a nova norma.",
+      "Devem haver soluções mais baratas."
+    ],
+    "correta": 0,
+    "resolucao": "A) correta: “fazer” indicando tempo decorrido é impessoal → fica no singular (“Faz dois anos”).\nB) “haver” no sentido de existir/ocorrer é impessoal → “Houve falhas”.\nC) mesmo caso de A → “Faz cinco meses”.\nD) “existir” é pessoal e concorda com o sujeito “muitas dúvidas” → “Existem muitas dúvidas”.\nE) o auxiliar de “haver” impessoal também fica no singular → “Deve haver soluções”.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "portugues-03",
+    "topicoId": "portugues",
+    "enunciado": "Assinale a alternativa em que a regência verbal está de acordo com a norma-padrão.",
+    "alternativas": [
+      "Os operadores assistiram o treinamento de segurança.",
+      "Prefiro mais manutenção preventiva do que corretiva.",
+      "O engenheiro visou o cargo de gerente.",
+      "Esqueci do procedimento de bloqueio.",
+      "O supervisor informou aos técnicos que a linha estava desenergizada."
+    ],
+    "correta": 4,
+    "resolucao": "E) correta: “informar algo a alguém” — “informou aos técnicos (OI) que a linha estava desenergizada (OD)”.\nA) “assistir” no sentido de ver/presenciar pede a preposição “a” → “assistiram ao treinamento”.\nB) “preferir” rege “a” e não admite “mais… do que” → “Prefiro manutenção preventiva à corretiva”.\nC) “visar” no sentido de almejar pede “a” → “visou ao cargo”.\nD) “esquecer” sem pronome é transitivo direto → “Esqueci o procedimento” (ou “Esqueci-me do procedimento”).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "portugues-04",
+    "topicoId": "portugues",
+    "enunciado": "Assinale a frase em que a vírgula está empregada de acordo com a norma-padrão.",
+    "alternativas": [
+      "Os técnicos da equipe de manutenção, chegaram cedo.",
+      "O relatório que foi enviado ontem, contém erros.",
+      "Antes de iniciar o serviço, o eletricista verificou a ausência de tensão.",
+      "A empresa investe em, energia renovável.",
+      "Solicitamos, que os equipamentos sejam inspecionados."
+    ],
+    "correta": 2,
+    "resolucao": "C) correta: o adjunto adverbial deslocado para o início (“Antes de iniciar o serviço”) é separado por vírgula.\nA) e B) não se separa o sujeito do verbo por vírgula (em B, a oração “que foi enviado ontem” é restritiva e faz parte do sujeito).\nD) não se separa a preposição do seu complemento.\nE) não se separa o verbo do seu complemento (oração objetiva direta “que os equipamentos…”).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "portugues-05",
+    "topicoId": "portugues",
+    "enunciado": "Leia o texto.\n\n“A manutenção preditiva não substitui a preventiva; complementa-a. Enquanto a preventiva segue um calendário fixo, a preditiva acompanha a condição real do equipamento — vibração, temperatura, análise de óleo — e indica o momento mais adequado para intervir. Assim, evita tanto paradas desnecessárias quanto falhas inesperadas.”\n\nDe acordo com o texto,",
+    "alternativas": [
+      "a manutenção preditiva torna a preventiva desnecessária.",
+      "a manutenção preventiva baseia-se na condição real do equipamento.",
+      "a manutenção preditiva elimina qualquer possibilidade de falha.",
+      "a manutenção preditiva usa indicadores do estado do equipamento para definir quando intervir.",
+      "a manutenção preventiva é a causa das falhas inesperadas."
+    ],
+    "correta": 3,
+    "resolucao": "D) correta: o texto diz que a preditiva “acompanha a condição real do equipamento — vibração, temperatura, análise de óleo — e indica o momento mais adequado para intervir”.\nA) contradiz “não substitui a preventiva; complementa-a”.\nB) inverte os conceitos: quem segue a condição real é a preditiva; a preventiva segue calendário.\nC) extrapolação: o texto diz que ela evita falhas inesperadas, não que elimina qualquer falha.\nE) o texto não atribui as falhas à manutenção preventiva.\nObs.: em “complementa-a”, o pronome “a” retoma “a (manutenção) preventiva”.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

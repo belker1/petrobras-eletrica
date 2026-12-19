@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { atalhoPermitido, indiceDaTecla } from '../../components/QuestaoInterativa';
+import { OrigemSelo } from '../../components/OrigemSelo';
 import { fmtDuracao, tempoRestanteSeg, type SimuladoConcluido, type SimuladoEmAndamento } from '../../domain/simulado';
 import { LETRAS } from '../../domain/tipos';
 import { descartarSimuladoEmAndamento, entregarSimulado, salvarSimuladoEmAndamento } from '../../store/db';
@@ -179,6 +180,9 @@ export function ProvaSimulado({
       <section className="cartao secao" aria-label={`Questão ${s.atual + 1}`}>
         {questao ? (
           <>
+            <div className="linha pequeno" style={{ marginBottom: '0.5rem' }}>
+              <OrigemSelo questao={questao} />
+            </div>
             <p className="enunciado">{questao.enunciado}</p>
             <ol className="alternativas" aria-label="Alternativas">
               {questao.alternativas.map((alt, i) => (

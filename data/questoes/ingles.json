@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ingles-01",
+    "topicoId": "ingles",
+    "enunciado": "Read the passage.\n\n“Offshore platforms rely on gas turbines to generate electricity. However, some operators are now studying the use of power from shore, which could reduce emissions significantly.”\n\nIn the passage, the word “However” introduces an idea of:",
+    "alternativas": [
+      "addition",
+      "cause",
+      "contrast",
+      "conclusion",
+      "example"
+    ],
+    "correta": 2,
+    "resolucao": "“However” (no entanto, porém) é um conectivo de contraste/oposição.\nA segunda frase contrasta a prática atual (turbinas a gás) com uma alternativa (energia vinda de terra).\nOutros conectivos: addition → moreover, furthermore, in addition; cause → because, since, due to; conclusion → therefore, thus; example → for instance, such as.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "ingles-02",
+    "topicoId": "ingles",
+    "enunciado": "Read the sentence.\n\n“The relay did not trip during the test. Actually, the fault current was below the pickup setting.”\n\nThe word “Actually” can be correctly translated as:",
+    "alternativas": [
+      "Atualmente",
+      "Eventualmente",
+      "Portanto",
+      "Além disso",
+      "Na verdade"
+    ],
+    "correta": 4,
+    "resolucao": "“Actually” é um falso cognato: significa “na verdade”, “de fato”.\n“Atualmente” em inglês é “currently” ou “nowadays”.\nSentido da frase: o relé não atuou porque, na verdade, a corrente de falta ficou abaixo do ajuste de partida.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "ingles-03",
+    "topicoId": "ingles",
+    "enunciado": "Read the passage.\n\n“All workers shall wear insulating gloves when operating switchgear. Visitors may enter the substation only if accompanied by an authorized employee.”\n\nAccording to the passage,",
+    "alternativas": [
+      "wearing insulating gloves is mandatory for workers operating switchgear.",
+      "visitors are not allowed to enter the substation under any circumstances.",
+      "visitors must wear insulating gloves at all times.",
+      "workers may choose whether or not to wear gloves.",
+      "only visitors are allowed to operate switchgear."
+    ],
+    "correta": 0,
+    "resolucao": "Em textos normativos, “shall” expressa obrigação (= must): “All workers shall wear insulating gloves” → é obrigatório.\n“May … only if accompanied” = podem entrar somente se acompanhados → B está errada (há uma condição, não uma proibição total).\nC) o texto não exige luvas dos visitantes. D) contradiz “shall”. E) não há essa informação.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "ingles-04",
+    "topicoId": "ingles",
+    "enunciado": "Read the sentence.\n\n“After several attempts, the engineers eventually found the cause of the outage.”\n\nThe word “eventually” means:",
+    "alternativas": [
+      "eventualmente (de vez em quando)",
+      "imediatamente",
+      "finalmente, por fim",
+      "raramente",
+      "atualmente"
+    ],
+    "correta": 2,
+    "resolucao": "“Eventually” é falso cognato: significa “finalmente”, “por fim”, “com o tempo”.\n“Eventualmente” (ocasionalmente) em inglês seria “occasionally” ou “from time to time”.\nSentido: depois de várias tentativas, os engenheiros finalmente encontraram a causa da falta de energia (outage).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "ingles-05",
+    "topicoId": "ingles",
+    "enunciado": "Read the sentence.\n\n“Unless the insulation resistance is measured regularly, degradation may go unnoticed until a failure occurs.”\n\nThe sentence means that:",
+    "alternativas": [
+      "insulation resistance should never be measured.",
+      "failures happen because insulation resistance is measured.",
+      "degradation is always noticed before a failure.",
+      "measuring insulation resistance causes degradation.",
+      "if insulation resistance is not measured regularly, degradation may not be detected before a failure."
+    ],
+    "correta": 4,
+    "resolucao": "“Unless” = “a menos que”, “se não” (if … not).\nParáfrase: se a resistência de isolamento não for medida regularmente, a degradação pode passar despercebida (go unnoticed) até ocorrer uma falha → E.\nAs demais alternativas invertem a relação de condição ou atribuem causas que o texto não menciona.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

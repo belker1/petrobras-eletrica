@@ -1,0 +1,66 @@
+[
+  {
+    "id": "sistema-pu-01",
+    "topicoId": "sistema-pu",
+    "enunciado": "Uma linha de transmissão de 138 kV tem impedância série de 38 Ω. Na base de 100 MVA e 138 kV, essa impedância vale, aproximadamente:",
+    "alternativas": [
+      "0,20 pu",
+      "0,28 pu",
+      "0,38 pu",
+      "1,38 pu",
+      "5,01 pu"
+    ],
+    "correta": 0,
+    "resolucao": "Impedância de base: Zb = Vb²/Sb = 138²/100 = 190,44 Ω (kV² / MVA dá ohms).\nz = 38/190,44 ≈ 0,20 pu.\nDistrator: 5,01 pu é o inverso (190,44/38).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "sistema-pu-02",
+    "topicoId": "sistema-pu",
+    "enunciado": "Um gerador de 50 MVA, 13,2 kV, tem reatância de 0,08 pu em seus valores nominais. Na base do sistema, de 100 MVA e 13,8 kV, essa reatância vale, aproximadamente:",
+    "alternativas": [
+      "0,037 pu",
+      "0,080 pu",
+      "0,160 pu",
+      "0,175 pu",
+      "0,146 pu"
+    ],
+    "correta": 4,
+    "resolucao": "Mudança de base: z_nova = z_velha · (V_velha/V_nova)² · (S_nova/S_velha).\nz = 0,08 · (13,2/13,8)² · (100/50) = 0,08 · 0,9149 · 2 ≈ 0,146 pu.\nDistratores: 0,160 pu ignora a mudança de tensão; 0,175 pu inverte a razão de tensões; 0,037 pu inverte a razão de potências.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "sistema-pu-03",
+    "topicoId": "sistema-pu",
+    "enunciado": "Em um sistema trifásico com base de 100 MVA e 69 kV (tensão de linha), a corrente de base é, aproximadamente:",
+    "alternativas": [
+      "837 A",
+      "483 A",
+      "1.000 A",
+      "1.449 A",
+      "2.510 A"
+    ],
+    "correta": 0,
+    "resolucao": "Ib = Sb/(√3 · Vb) = 100×10⁶/(1,732 · 69×10³) ≈ 837 A.\nDistratores: 1.449 A esquece o √3; 483 A divide por 3 em vez de √3.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "sistema-pu-04",
+    "topicoId": "sistema-pu",
+    "enunciado": "Uma das principais vantagens do sistema por unidade (pu) na análise de redes com transformadores é que:",
+    "alternativas": [
+      "elimina a necessidade de considerar a sequência zero",
+      "torna todas as impedâncias puramente resistivas",
+      "dispensa o uso de bases de potência",
+      "a impedância do transformador em pu é a mesma vista de qualquer um dos lados, se as bases de tensão seguirem a relação de transformação",
+      "faz com que a corrente de curto-circuito independa da tensão"
+    ],
+    "correta": 3,
+    "resolucao": "Escolhendo uma base de potência única para o sistema e bases de tensão em cada zona na proporção da relação de transformação, a impedância do transformador em pu fica igual nos dois lados.\nCom isso, o transformador ideal “desaparece” do diagrama de impedâncias, que fica um circuito único.\nAlém disso, impedâncias de máquinas de tamanhos muito diferentes ficam em faixas típicas parecidas, o que ajuda a detectar erros de dados.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

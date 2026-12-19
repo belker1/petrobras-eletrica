@@ -1,0 +1,82 @@
+[
+  {
+    "id": "eletronica-analogica-01",
+    "topicoId": "eletronica-analogica",
+    "enunciado": "Um amplificador operacional ideal está na configuração inversora, com resistor de realimentação de 100 kΩ e resistor de entrada de 10 kΩ. Para entrada de 0,2 V, a saída é:",
+    "alternativas": [
+      "−2,0 V",
+      "−0,02 V",
+      "0,2 V",
+      "2,0 V",
+      "2,2 V"
+    ],
+    "correta": 0,
+    "resolucao": "Ganho do inversor: Av = −Rf/R1 = −100/10 = −10.\nvo = −10 · 0,2 = −2,0 V.\nDistrator: 2,2 V usa o ganho do não inversor (1 + Rf/R1 = 11).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-analogica-02",
+    "topicoId": "eletronica-analogica",
+    "enunciado": "Um amplificador operacional ideal na configuração não inversora tem Rf = 47 kΩ e R1 = 4,7 kΩ. Para entrada de 0,5 V, a saída é:",
+    "alternativas": [
+      "−5,5 V",
+      "−5,0 V",
+      "0,5 V",
+      "5,0 V",
+      "5,5 V"
+    ],
+    "correta": 4,
+    "resolucao": "Ganho do não inversor: Av = 1 + Rf/R1 = 1 + 47/4,7 = 1 + 10 = 11.\nvo = 11 · 0,5 = 5,5 V (mesmo sinal da entrada).\nDistratores: 5,0 V usa só Rf/R1; −5,0 V é o resultado do inversor.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-analogica-03",
+    "topicoId": "eletronica-analogica",
+    "enunciado": "Um transistor bipolar com β = 100 opera na região ativa com corrente de base de 20 µA. A corrente de emissor é:",
+    "alternativas": [
+      "0,02 mA",
+      "1,98 mA",
+      "2,00 mA",
+      "2,02 mA",
+      "2,20 mA"
+    ],
+    "correta": 3,
+    "resolucao": "IC = β · IB = 100 · 20 µA = 2,00 mA.\nIE = IC + IB = (β + 1) · IB = 101 · 20 µA = 2,02 mA.\nDistrator: 2,00 mA é a corrente de coletor.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-analogica-04",
+    "topicoId": "eletronica-analogica",
+    "enunciado": "Um regulador com diodo Zener de 12 V é alimentado por 20 V através de um resistor de 200 Ω. A carga ligada em paralelo com o Zener tem 1 kΩ. Considerando o Zener ideal na região de ruptura, a corrente no Zener é:",
+    "alternativas": [
+      "12 mA",
+      "28 mA",
+      "40 mA",
+      "52 mA",
+      "60 mA"
+    ],
+    "correta": 1,
+    "resolucao": "O Zener fixa 12 V na carga.\nCorrente no resistor série: IR = (20 − 12)/200 = 8/200 = 40 mA.\nCorrente na carga: IL = 12/1.000 = 12 mA.\nCorrente no Zener: IZ = IR − IL = 40 − 12 = 28 mA (positiva → o Zener realmente está regulando).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "eletronica-analogica-05",
+    "topicoId": "eletronica-analogica",
+    "enunciado": "Um filtro passa-baixas RC de primeira ordem tem R = 1,6 kΩ e C = 100 nF. Sua frequência de corte (−3 dB) é, aproximadamente:",
+    "alternativas": [
+      "99,5 Hz",
+      "159 Hz",
+      "625 Hz",
+      "995 Hz",
+      "6.250 Hz"
+    ],
+    "correta": 3,
+    "resolucao": "fc = 1/(2πRC).\nRC = 1.600 · 100×10⁻⁹ = 1,6×10⁻⁴ s.\nfc = 1/(2π · 1,6×10⁻⁴) = 1/(1,005×10⁻³) ≈ 995 Hz.\nDistrator: 6.250 é 1/RC (rad/s), sem dividir por 2π.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

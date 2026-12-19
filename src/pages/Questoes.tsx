@@ -4,6 +4,7 @@ import { registrarTentativa, type ResultadoTentativa } from '../store/db';
 import type { Dados } from '../store/useDados';
 import { Alternativas, atalhoPermitido, indiceDaTecla } from '../components/QuestaoInterativa';
 import { linkFormulario } from '../formulario/formulario';
+import { OrigemSelo } from '../components/OrigemSelo';
 
 const DIFICULDADES = { 1: 'Fácil', 2: 'Média', 3: 'Difícil' } as const;
 
@@ -183,8 +184,8 @@ export function Questoes({ dados, recarregar }: { dados: Dados; recarregar: () =
               onChange={(e) => mudarFiltros({ ...filtros, origem: e.target.value as Filtros['origem'] })}
             >
               <option value="">Todas</option>
-              <option value="autoral">Autoral</option>
-              <option value="prova">Prova anterior</option>
+              <option value="autoral">Autoral (criada para o app)</option>
+              <option value="prova">Prova anterior (com fonte)</option>
             </select>
           </label>
         </div>
@@ -223,7 +224,7 @@ export function Questoes({ dados, recarregar }: { dados: Dados; recarregar: () =
             <span>·</span>
             <span>{topicoAtual?.nome ?? atual.topicoId}</span>
             <span className="selo">{DIFICULDADES[atual.dificuldade]}</span>
-            <span className="selo">{atual.origem === 'autoral' ? 'Autoral' : `Prova: ${atual.fonte ?? 'fonte não informada'}`}</span>
+            <OrigemSelo questao={atual} />
             <span className="espaco" />
             {historico.total > 0 && (
               <span>

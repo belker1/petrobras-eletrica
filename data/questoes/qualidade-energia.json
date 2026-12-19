@@ -1,0 +1,82 @@
+[
+  {
+    "id": "qualidade-energia-01",
+    "topicoId": "qualidade-energia",
+    "enunciado": "A corrente de uma carga não linear tem componente fundamental de 100 A, 5º harmônico de 20 A e 7º harmônico de 14 A (valores eficazes; demais desprezíveis). A distorção harmônica total de corrente (THD) é, aproximadamente:",
+    "alternativas": [
+      "14,0%",
+      "20,0%",
+      "34,0%",
+      "103%",
+      "24,4%"
+    ],
+    "correta": 4,
+    "resolucao": "THD = √(I5² + I7²)/I1 = √(20² + 14²)/100 = √(400 + 196)/100 = √596/100 ≈ 24,4/100 ≈ 24,4%.\nDistrator: 34,0% soma os harmônicos diretamente (20 + 14), em vez da soma quadrática.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-02",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Para a mesma corrente da questão anterior (fundamental de 100 A, 5º harmônico de 20 A, 7º de 14 A), o valor eficaz total é, aproximadamente:",
+    "alternativas": [
+      "103 A",
+      "100 A",
+      "124 A",
+      "134 A",
+      "113 A"
+    ],
+    "correta": 0,
+    "resolucao": "Irms = √(I1² + I5² + I7²) = √(100² + 20² + 14²) = √(10.000 + 400 + 196) = √10.596 ≈ 102,9 A ≈ 103 A.\nEquivale a I1 · √(1 + THD²) = 100 · √(1 + 0,244²) ≈ 102,9 A.\nDistrator: 134 A soma os valores eficazes aritmeticamente.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-03",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Em um sistema trifásico a quatro fios, cargas monofásicas não lineares equilibradas produzem 30 A de 3º harmônico em cada fase. A corrente de 3º harmônico no neutro é:",
+    "alternativas": [
+      "0 A",
+      "10 A",
+      "30 A",
+      "90 A",
+      "52 A"
+    ],
+    "correta": 3,
+    "resolucao": "Os harmônicos múltiplos de 3 (“triplos”) das três fases estão em fase entre si (comportam-se como sequência zero).\nPor isso, em vez de se cancelarem, eles se somam no neutro: 3 · 30 = 90 A.\nConsequência prática: o neutro pode conduzir mais corrente que as fases; a NBR 5410 trata disso no dimensionamento do neutro com harmônicos.\nDistrator: 0 A valeria para a componente fundamental equilibrada.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-04",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Em uma barra com potência de curto-circuito de 20 MVA será instalado um banco de capacitores de 0,8 Mvar. A ordem harmônica aproximada de ressonância paralela entre o banco e a rede é:",
+    "alternativas": [
+      "2",
+      "3",
+      "7",
+      "25",
+      "5"
+    ],
+    "correta": 4,
+    "resolucao": "h ≈ √(Scc/Qc) = √(20/0,8) = √25 = 5.\nA ressonância cai justamente no 5º harmônico — típico de retificadores de 6 pulsos —, o que pode amplificar tensões e correntes harmônicas.\nSolução usual: transformar o banco em filtro dessintonizado (reator em série) ou mudar a potência do banco.\nDistrator: 25 esquece a raiz quadrada.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "qualidade-energia-05",
+    "topicoId": "qualidade-energia",
+    "enunciado": "Uma redução de curta duração do valor eficaz da tensão para cerca de 0,5 pu, durando alguns ciclos, causada por um curto-circuito em um alimentador vizinho, é classificada como:",
+    "alternativas": [
+      "interrupção momentânea",
+      "afundamento de tensão (sag)",
+      "elevação de tensão (swell)",
+      "flutuação de tensão (flicker)",
+      "desequilíbrio de tensão"
+    ],
+    "correta": 1,
+    "resolucao": "Afundamento (sag/VTCD): tensão eficaz entre aproximadamente 0,1 e 0,9 pu, por curta duração; causa mais comum: curtos-circuitos na rede e partida de grandes motores.\nInterrupção: tensão abaixo de 0,1 pu. Elevação: acima de 1,1 pu.\nA faixa 0,1–0,9 pu é a da IEEE 1159; para a classificação e as durações exatas do PRODIST Módulo 8, confira a tabela da norma (não tenho certeza da redação da versão vigente).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

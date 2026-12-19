@@ -1,0 +1,82 @@
+[
+  {
+    "id": "nbr5410-01",
+    "topicoId": "nbr5410",
+    "enunciado": "Um circuito trifásico de 380 V alimenta uma carga resistiva de 30 A por condutores de cobre de 10 mm², com 50 m de comprimento. Adotando ρ = 1/56 Ω·mm²/m e desprezando a reatância, a queda de tensão (entre fases) é, aproximadamente:",
+    "alternativas": [
+      "4,64 V",
+      "1,22 V",
+      "2,68 V",
+      "5,36 V",
+      "8,04 V"
+    ],
+    "correta": 0,
+    "resolucao": "Trifásico equilibrado: ΔV = √3 · ρ · L · I · cos φ / S (cos φ = 1, carga resistiva).\nΔV = 1,732 · (1/56) · 50 · 30 / 10 = 1,732 · 2,679 ≈ 4,64 V → 4,64/380 ≈ 1,22% (o distrator 1,22 é o percentual, não a tensão).\nDistratores: 5,36 V usa o fator 2 do circuito monofásico; 2,68 V omite o √3; 8,04 V usa 3 em vez de √3.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr5410-02",
+    "topicoId": "nbr5410",
+    "enunciado": "Segundo a NBR 5410 (Tabela 47 — seção mínima dos condutores), em instalações fixas com condutores de cobre isolados, as seções mínimas para circuitos de iluminação e para circuitos de força (tomadas) são, respectivamente:",
+    "alternativas": [
+      "iluminação 1,0 mm²; força 1,5 mm²",
+      "iluminação 0,75 mm²; força 2,5 mm²",
+      "iluminação 2,5 mm²; força 4,0 mm²",
+      "iluminação 1,5 mm²; força 4,0 mm²",
+      "iluminação 1,5 mm²; força 2,5 mm²"
+    ],
+    "correta": 4,
+    "resolucao": "Tabela 47 da NBR 5410: cobre, condutores isolados/cabos em instalações fixas:\n• circuitos de iluminação: 1,5 mm²;\n• circuitos de força (inclui tomadas): 2,5 mm²;\n• circuitos de sinalização e controle: 0,5 mm².\nA seção mínima é só um dos critérios: a seção final é a maior entre os critérios (capacidade de corrente, queda de tensão, proteção etc.).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr5410-03",
+    "topicoId": "nbr5410",
+    "enunciado": "Um circuito tem corrente de projeto IB = 28 A, e o condutor escolhido tem capacidade de condução de corrente Iz = 34 A. Para atender à condição de proteção contra sobrecarga IB ≤ In ≤ Iz, o disjuntor deve ter corrente nominal de:",
+    "alternativas": [
+      "20 A",
+      "25 A",
+      "40 A",
+      "32 A",
+      "50 A"
+    ],
+    "correta": 3,
+    "resolucao": "Condição: IB ≤ In ≤ Iz → 28 ≤ In ≤ 34. Entre os valores padronizados oferecidos, só 32 A atende.\nSegunda condição: I2 ≤ 1,45 · Iz, onde I2 é a corrente de atuação convencional. Para disjuntores conforme NBR NM 60898, I2 = 1,45 · In = 46,4 A ≤ 1,45 · 34 = 49,3 A → atendida.\nAs duas condições estão no item de proteção contra sobrecorrentes da NBR 5410 (5.3.4.1 na edição de 2004, salvo engano — confira a numeração na sua edição).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr5410-04",
+    "topicoId": "nbr5410",
+    "enunciado": "A NBR 5410 exige proteção adicional por dispositivo DR de alta sensibilidade (IΔn ≤ 30 mA) em diversos locais de uma residência. Entre os circuitos abaixo, aquele para o qual essa exigência NÃO se aplica de forma geral é o circuito de:",
+    "alternativas": [
+      "tomadas de cozinha",
+      "iluminação de um quarto de dormir",
+      "chuveiro do banheiro",
+      "tomadas da área de serviço",
+      "tomadas externas da garagem"
+    ],
+    "correta": 1,
+    "resolucao": "Pela NBR 5410, devem ter DR ≤ 30 mA os circuitos que servem: locais com banheira ou chuveiro; tomadas em áreas externas; tomadas em áreas internas que possam alimentar equipamentos no exterior; cozinhas, copas, lavanderias, áreas de serviço, garagens e, em geral, áreas molhadas.\nUm quarto de dormir não está nessa lista (embora usar DR em todos os circuitos seja boa prática).\nO item é o 5.1.3.2.2; há exceções na própria norma (por exemplo, para alguns pontos de iluminação acima de certa altura) — confira a redação exata do item.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "nbr5410-05",
+    "topicoId": "nbr5410",
+    "enunciado": "Uma instalação industrial tem 50 kW de potência instalada, fator de demanda de 0,6 e fator de potência médio de 0,92, alimentada em 380 V trifásico. A corrente de projeto do alimentador geral é, aproximadamente:",
+    "alternativas": [
+      "33,0 A",
+      "41,2 A",
+      "49,5 A",
+      "82,6 A",
+      "85,8 A"
+    ],
+    "correta": 2,
+    "resolucao": "Demanda: D = 0,6 · 50 = 30 kW.\nIB = D/(√3 · V · cos φ) = 30.000/(1,732 · 380 · 0,92) ≈ 30.000/605,5 ≈ 49,5 A.\nDistratores: 82,6 A usa a potência instalada (sem fator de demanda); 85,8 A omite o √3.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

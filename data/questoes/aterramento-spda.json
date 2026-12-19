@@ -1,0 +1,82 @@
+[
+  {
+    "id": "aterramento-spda-01",
+    "topicoId": "aterramento-spda",
+    "enunciado": "Em uma medição de resistividade do solo pelo método de Wenner, com espaçamento de 4 m entre os eletrodos (profundidade de cravação desprezível), o terrômetro indicou 10 Ω. A resistividade aparente do solo é, aproximadamente:",
+    "alternativas": [
+      "40 Ω·m",
+      "62,8 Ω·m",
+      "126 Ω·m",
+      "503 Ω·m",
+      "251 Ω·m"
+    ],
+    "correta": 4,
+    "resolucao": "Wenner, com profundidade b ≪ a: ρ = 2π · a · R.\nρ = 2π · 4 · 10 ≈ 251 Ω·m.\nDistratores: 126 Ω·m usa π·a·R; 503 Ω·m usa 4π·a·R; 40 Ω·m esquece o 2π.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "aterramento-spda-02",
+    "topicoId": "aterramento-spda",
+    "enunciado": "Uma haste de aterramento de 2,4 m de comprimento e 16 mm de diâmetro é cravada em solo de resistividade 100 Ω·m. Usando a expressão R = [ρ/(2πL)] · ln(4L/d), a resistência de aterramento é, aproximadamente:",
+    "alternativas": [
+      "42,4 Ω",
+      "14,1 Ω",
+      "27,0 Ω",
+      "66,3 Ω",
+      "100 Ω"
+    ],
+    "correta": 0,
+    "resolucao": "ρ/(2πL) = 100/(2π · 2,4) ≈ 6,63 Ω.\n4L/d = 4 · 2,4/0,016 = 600 → ln 600 ≈ 6,40.\nR ≈ 6,63 · 6,40 ≈ 42,4 Ω.\nObs.: outras bibliografias usam ln(8L/d) − 1 (≈ 40 Ω aqui); a ordem de grandeza é a mesma. Por isso o enunciado indica a expressão.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "aterramento-spda-03",
+    "topicoId": "aterramento-spda",
+    "enunciado": "Durante uma falta para a terra, a diferença de potencial entre dois pontos da superfície do solo separados pela distância de um passo (cerca de 1 m) é chamada de:",
+    "alternativas": [
+      "tensão de toque",
+      "tensão de contato",
+      "tensão de passo",
+      "elevação de potencial da malha (GPR)",
+      "tensão transferida"
+    ],
+    "correta": 2,
+    "resolucao": "Tensão de passo: entre os pés de uma pessoa, separados de ~1 m, na superfície do solo.\nTensão de toque (ou de contato): entre a mão que toca uma estrutura aterrada e os pés.\nGPR: elevação de potencial da malha em relação ao terra remoto.\nTensão transferida: potencial da malha levado para longe por condutores metálicos (cabos, trilhos, tubulações).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "aterramento-spda-04",
+    "topicoId": "aterramento-spda",
+    "enunciado": "No método da esfera rolante, a NBR 5419-3 associa a cada classe de SPDA um raio de esfera. Para um SPDA classe III, o raio é:",
+    "alternativas": [
+      "20 m",
+      "30 m",
+      "60 m",
+      "45 m",
+      "100 m"
+    ],
+    "correta": 3,
+    "resolucao": "Raios da esfera rolante por classe de SPDA (NBR 5419-3):\n• Classe I: 20 m · Classe II: 30 m · Classe III: 45 m · Classe IV: 60 m.\nQuanto mais exigente a proteção (classe I), menor o raio — mais pontos da estrutura precisam ser protegidos.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "aterramento-spda-05",
+    "topicoId": "aterramento-spda",
+    "enunciado": "Na entrada de uma edificação, as tubulações metálicas, a blindagem dos cabos de telecomunicação, o condutor de proteção (PE) e o eletrodo de aterramento são interligados em um mesmo ponto. Esse ponto é o:",
+    "alternativas": [
+      "dispositivo de proteção contra surtos (DPS)",
+      "barramento de equipotencialização principal (BEP)",
+      "condutor PEN",
+      "eletrodo de referência do terrômetro",
+      "quadro de distribuição terminal"
+    ],
+    "correta": 1,
+    "resolucao": "O BEP (barramento de equipotencialização principal) reúne, na entrada da edificação, os elementos condutores que nela entram e o aterramento, de modo que todos fiquem no mesmo potencial.\nIsso evita diferenças de potencial perigosas entre massas e elementos condutores durante faltas e descargas atmosféricas.\nO DPS pode ser ligado ao BEP, mas é um dispositivo de proteção contra sobretensões, não o ponto de equipotencialização.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

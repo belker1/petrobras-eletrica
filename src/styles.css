@@ -200,7 +200,7 @@ details.area[open] summary { margin-bottom: 0.4rem; }
 .filtros { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .filtros label { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--texto-suave); }
 .filtros select { width: 100%; color: var(--texto); }
-.enunciado { font-size: 1.08rem; margin-bottom: 1rem; }
+.enunciado { font-size: 1.08rem; margin-bottom: 1rem; white-space: pre-line; }
 .alternativas { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
 .alternativa {
   width: 100%;
@@ -348,3 +348,4 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; backgr
   .formulario { grid-template-columns: 1fr; }
   .indice { position: static; max-height: none; }
 }
+.selo.origem-prova { color: var(--destaque); border-color: currentColor; background: transparent; }

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "transformadores-01",
+    "topicoId": "transformadores",
+    "enunciado": "No ensaio de curto-circuito de um transformador monofásico de 10 kVA, 2.200/220 V, realizado pelo lado de alta tensão com corrente nominal, foram medidos 110 V e 250 W. A resistência equivalente referida ao lado de alta tensão é, aproximadamente:",
+    "alternativas": [
+      "0,121 Ω",
+      "1,21 Ω",
+      "12,1 Ω",
+      "24,2 Ω",
+      "48,4 Ω"
+    ],
+    "correta": 2,
+    "resolucao": "Corrente nominal na AT: In = 10.000/2.200 = 4,545 A (o ensaio é feito com ela).\nReq(AT) = Pcc/In² = 250/4,545² = 250/20,66 ≈ 12,1 Ω.\nOutras grandezas: Zeq = 110/4,545 = 24,2 Ω; Xeq = √(24,2² − 12,1²) ≈ 21,0 Ω; z% = 110/2.200 = 5%.\nDistrator: 0,121 Ω é a mesma resistência referida à BT (dividida por a² = 10² = 100).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "transformadores-02",
+    "topicoId": "transformadores",
+    "enunciado": "Um transformador tem perdas no ferro de 200 W e perdas no cobre de 800 W em carga nominal. O rendimento máximo ocorre com carga igual a, aproximadamente:",
+    "alternativas": [
+      "25% da nominal",
+      "50% da nominal",
+      "71% da nominal",
+      "100% da nominal",
+      "125% da nominal"
+    ],
+    "correta": 1,
+    "resolucao": "O rendimento é máximo quando as perdas variáveis (cobre) igualam as fixas (ferro).\nPerdas no cobre variam com o quadrado da carga: Pcu = x² · Pcu,n.\nx² · 800 = 200 → x² = 0,25 → x = 0,5 → 50% da carga nominal.\nDistrator: 71% = √0,5 (erro de tirar a raiz da razão errada).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "transformadores-03",
+    "topicoId": "transformadores",
+    "enunciado": "Um transformador de 100 kVA, com perdas no ferro de 1,0 kW e perdas no cobre nominais de 1,5 kW, alimenta carga nominal com fator de potência 0,8. Seu rendimento é, aproximadamente:",
+    "alternativas": [
+      "93,0%",
+      "94,6%",
+      "95,5%",
+      "97,0%",
+      "98,5%"
+    ],
+    "correta": 3,
+    "resolucao": "Potência de saída: Ps = 100 kVA · 0,8 = 80 kW.\nPerdas totais em carga nominal: 1,0 + 1,5 = 2,5 kW.\nη = 80/(80 + 2,5) = 80/82,5 ≈ 0,970 → 97,0%.\nDistrator: 98,5% compara as perdas com 100 kVA esquecendo o FP e uma das perdas; o cálculo correto usa a potência ativa de saída (80 kW) e as duas perdas.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "transformadores-04",
+    "topicoId": "transformadores",
+    "enunciado": "Um transformador trifásico de 500 kVA, 13,8 kV/380 V, tem impedância percentual de 5%. Desprezando a impedância da rede, a corrente de curto-circuito trifásico nos terminais de baixa tensão é, aproximadamente:",
+    "alternativas": [
+      "7,60 kA",
+      "15,2 kA",
+      "20,9 kA",
+      "26,3 kA",
+      "45,6 kA"
+    ],
+    "correta": 1,
+    "resolucao": "Corrente nominal na BT: In = S/(√3 · VL) = 500.000/(1,732 · 380) ≈ 759,7 A.\nCom fonte infinita: Icc = In/z(pu) = 759,7/0,05 ≈ 15.190 A ≈ 15,2 kA.\nDistrator: 26,3 kA esquece o √3 (500.000/380/0,05).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

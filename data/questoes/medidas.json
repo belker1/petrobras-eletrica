@@ -1,0 +1,82 @@
+[
+  {
+    "id": "medidas-01",
+    "topicoId": "medidas",
+    "enunciado": "Um galvanômetro com resistência interna de 50 Ω e corrente de fundo de escala de 2 mA deve ser usado como amperímetro de 10 A. A resistência do shunt deve ser, aproximadamente:",
+    "alternativas": [
+      "10,0 mΩ",
+      "20,0 mΩ",
+      "50,0 mΩ",
+      "100 mΩ",
+      "200 mΩ"
+    ],
+    "correta": 0,
+    "resolucao": "No fundo de escala, o galvanômetro conduz 2 mA e o shunt, o restante: Ish = 10 − 0,002 = 9,998 A.\nMesma tensão nos dois (paralelo): Vm = 50 · 0,002 = 0,1 V.\nRsh = 0,1/9,998 ≈ 0,0100 Ω = 10,0 mΩ.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "medidas-02",
+    "topicoId": "medidas",
+    "enunciado": "Um instrumento com resistência interna de 1 kΩ e corrente de fundo de escala de 1 mA será usado como voltímetro de 10 V. O resistor a ser ligado em série deve ser:",
+    "alternativas": [
+      "1,0 kΩ",
+      "9,0 kΩ",
+      "9,9 kΩ",
+      "10,0 kΩ",
+      "11,0 kΩ"
+    ],
+    "correta": 1,
+    "resolucao": "Resistência total para 10 V com 1 mA: Rtotal = 10/0,001 = 10 kΩ.\nRsérie = Rtotal − Rm = 10 − 1 = 9,0 kΩ.\nDistrator: 10 kΩ esquece de descontar a resistência do próprio instrumento.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "medidas-03",
+    "topicoId": "medidas",
+    "enunciado": "Um voltímetro analógico de classe de exatidão 1,5, com fundo de escala de 300 V, indica 100 V. O erro relativo máximo possível dessa leitura é:",
+    "alternativas": [
+      "0,5%",
+      "1,5%",
+      "3,0%",
+      "4,5%",
+      "6,0%"
+    ],
+    "correta": 3,
+    "resolucao": "A classe é referida ao fundo de escala: erro máximo = 1,5% · 300 V = ±4,5 V, em qualquer ponto da escala.\nNa leitura de 100 V: erro relativo = 4,5/100 = 4,5%.\nLição: medir no início da escala aumenta o erro relativo; prefira escalas em que a leitura fique perto do fundo.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "medidas-04",
+    "topicoId": "medidas",
+    "enunciado": "Em uma ponte de Wheatstone em equilíbrio, o resistor desconhecido Rx ocupa o braço oposto a R1 = 100 Ω, e os outros dois braços têm R2 = 200 Ω e R3 = 150 Ω. O valor de Rx é:",
+    "alternativas": [
+      "50 Ω",
+      "75 Ω",
+      "133 Ω",
+      "200 Ω",
+      "300 Ω"
+    ],
+    "correta": 4,
+    "resolucao": "No equilíbrio, os produtos dos braços opostos são iguais: R1 · Rx = R2 · R3.\nRx = (200 · 150)/100 = 300 Ω.\nDistratores trocam os braços: 75 Ω = R1·R3/R2; 133 Ω = R1·R2/R3.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "medidas-05",
+    "topicoId": "medidas",
+    "enunciado": "Com o primário de um transformador de corrente (TC) energizado, o instrumento ligado ao secundário precisa ser retirado. O procedimento correto é:",
+    "alternativas": [
+      "abrir o secundário imediatamente, pois o TC não opera sem carga",
+      "curto-circuitar o secundário antes de retirar o instrumento",
+      "ligar um resistor de alto valor no secundário",
+      "aterrar o primário",
+      "reduzir a corrente primária a zero desligando o neutro"
+    ],
+    "correta": 1,
+    "resolucao": "O TC impõe a corrente: com o secundário aberto, não há fluxo de desmagnetização do secundário e toda a corrente primária magnetiza o núcleo, que satura e gera tensões de pico perigosas no secundário (risco de choque e de dano à isolação).\nPor isso o secundário do TC deve estar sempre fechado — por um instrumento ou por um curto (bloco de aferição com chave de curto).\nCom o TP é o contrário: o secundário nunca deve ser curto-circuitado.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  }
+]

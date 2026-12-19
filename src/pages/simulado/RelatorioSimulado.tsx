@@ -1,4 +1,5 @@
 import { Alternativas } from '../../components/QuestaoInterativa';
+import { OrigemSelo } from '../../components/OrigemSelo';
 import { fmtDuracao, relatorioPorTopico, type SimuladoConcluido } from '../../domain/simulado';
 import { LETRAS } from '../../domain/tipos';
 import type { Dados } from '../../store/useDados';
@@ -104,6 +105,7 @@ export function RelatorioSimulado({ sim, dados, aoVoltar }: { sim: SimuladoConcl
                   <strong>{i + 1}.</strong>
                   <span className={`selo ${it.acertou ? 'ok' : 'alerta'}`}>{status}</span>
                   <span className="suave">{nomeTopico.get(it.topicoId) ?? it.topicoId}</span>
+                  {q && <OrigemSelo questao={q} />}
                   <span className="suave">
                     · sua: {it.resposta === null ? '—' : LETRAS[it.resposta]} · correta: {LETRAS[it.correta]} · {fmtDuracao(it.tempoSeg)}
                   </span>

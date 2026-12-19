@@ -39,7 +39,7 @@ export interface Questao {
   fonte?: string;
 }
 
-export type Modo = 'treino' | 'simulado';
+export type Modo = 'treino' | 'simulado' | 'revisao';
 
 export interface Tentativa {
   /** chave auto-incremento do IndexedDB */
@@ -60,6 +60,12 @@ export interface Card {
   intervaloDias: number;
   /** data local AAAA-MM-DD */
   proximaRevisao: string;
+  /** ISO 8601 — opcional: cards da v0.1 não têm */
+  criadoEm?: string;
+  /** tópico do card (cards de questão herdam o da questão) */
+  topicoId?: string;
+  /** quantas revisões já foram feitas */
+  revisoes?: number;
 }
 
 export const LETRAS = ['A', 'B', 'C', 'D', 'E'] as const;

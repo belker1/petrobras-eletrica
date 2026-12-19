@@ -75,9 +75,13 @@ export function Painel({ dados, recarregar }: { dados: Dados; recarregar: () => 
             {streak} <span className="pequeno suave">{streak === 1 ? 'dia' : 'dias'}</span>
           </div>
           <p className="suave pequeno">
-            {revisoesHoje > 0
-              ? `${revisoesHoje} ${revisoesHoje === 1 ? 'revisão pendente' : 'revisões pendentes'} hoje`
-              : 'Nenhuma revisão pendente hoje'}
+            {revisoesHoje > 0 ? (
+              <a href="#erros">
+                {revisoesHoje} {revisoesHoje === 1 ? 'revisão pendente' : 'revisões pendentes'} hoje →
+              </a>
+            ) : (
+              'Nenhuma revisão pendente hoje'
+            )}
           </p>
         </section>
       </div>

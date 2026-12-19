@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AREAS, LETRAS, ORDEM_AREAS, type Area, type Questao } from '../domain/tipos';
 import { registrarTentativa, type ResultadoTentativa } from '../store/db';
 import type { Dados } from '../store/useDados';
+import { Alternativas, atalhoPermitido, indiceDaTecla } from '../components/QuestaoInterativa';
 
 const DIFICULDADES = { 1: 'Fácil', 2: 'Média', 3: 'Difícil' } as const;
 
@@ -115,14 +116,11 @@ export function Questoes({ dados, recarregar }: { dados: Dados; recarregar: () =
   // Atalhos: A–E ou 1–5 respondem; Enter ou N vai para a próxima.
   useEffect(() => {
     function tecla(e: KeyboardEvent) {
+      if (!atalhoPermitido(e)) return;
       const alvo = e.target as HTMLElement;
-      if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'SELECT', 'TEXTAREA'].includes(alvo.tagName)) return;
-      const k = e.key.toUpperCase();
-      const idx = LETRAS.indexOf(k as (typeof LETRAS)[number]);
-      const num = Number(k) - 1;
+      const idx = indiceDaTecla(e.key);
       if (!resposta && idx >= 0) responder(idx);
-      else if (!resposta && num >= 0 && num <= 4) responder(num);
-      else if (resposta && (k === 'N' || (k === 'ENTER' && alvo.tagName !== 'BUTTON' && alvo.tagName !== 'A'))) {
+      else if (resposta && (e.key.toUpperCase() === 'N' || (e.key === 'Enter' && alvo.tagName !== 'BUTTON' && alvo.tagName !== 'A'))) {
         e.preventDefault();
         proxima();
       }
@@ -237,28 +235,12 @@ export function Questoes({ dados, recarregar }: { dados: Dados; recarregar: () =
             {atual.enunciado}
           </p>
 
-          <ol className="alternativas" aria-label="Alternativas">
-            {atual.alternativas.map((alt, i) => {
-              let classe = '';
-              if (resposta) {
-                if (i === atual.correta) classe = 'certa';
-                else if (i === resposta.escolhida) classe = 'errada';
-              }
-              return (
-                <li key={i}>
-                  <button
-                    className={`alternativa ${classe}`}
-                    onClick={() => responder(i)}
-                    disabled={!!resposta || salvando}
-                    aria-label={`Alternativa ${LETRAS[i]}: ${alt}${classe === 'certa' ? ' (correta)' : classe === 'errada' ? ' (sua resposta, incorreta)' : ''}`}
-                  >
-                    <span className="letra">{LETRAS[i]}</span>
-                    <span>{alt}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          <Alternativas
+            questao={atual}
+            escolhida={resposta?.escolhida}
+            desabilitado={salvando}
+            aoEscolher={responder}
+          />
 
           {erro && <p className="aviso-msg erro" role="alert">{erro}</p>}
 

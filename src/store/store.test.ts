@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { abrirDb, lerConfig, registrarTentativa, salvarDataProva } from './db';
+import { abrirDb, excluirCard, lerConfig, registrarTentativa, revisarCardNoBanco, salvarCard, salvarDataProva } from './db';
+import { novoCardManual } from '../domain/revisao';
 import { exportarBackup, importarBackup, validarBackup } from './backup';
 import { carregarSementes, QUESTOES_SEMENTE, TOPICOS_SEMENTE } from './sementes';
 
@@ -79,5 +80,52 @@ describe('backup', () => {
         cards: [],
       }),
     ).toThrow(/Questão inválida/);
+  });
+});
+
+describe('revisarCardNoBanco', () => {
+  it('card de questão: acertou avança o intervalo e a tentativa (modo revisao) conta no domínio', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const q = QUESTOES_SEMENTE[0];
+    const { card } = await registrarTentativa(db, q, false, 30, 'treino', new Date(2026, 11, 18, 9));
+
+    const r = await revisarCardNoBanco(db, card!.id, true, 25, new Date(2026, 11, 19, 9));
+    expect(r.card).toMatchObject({ intervaloDias: 3, proximaRevisao: '2026-12-22', revisoes: 1 });
+    expect(r.topico?.dominio).toBe(67); // errou (peso 1), acertou na revisão (peso 2)
+    const tentativas = await db.getAll('tentativas');
+    expect(tentativas.map((t) => t.modo)).toEqual(['treino', 'revisao']);
+  });
+
+  it('card de questão: errou na revisão volta para 1 dia', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const { card } = await registrarTentativa(db, QUESTOES_SEMENTE[1], false, 30, 'treino', new Date(2026, 11, 18, 9));
+    await salvarCard(db, { ...card!, intervaloDias: 7 });
+    const r = await revisarCardNoBanco(db, card!.id, false, 10, new Date(2026, 11, 19, 9));
+    expect(r.card).toMatchObject({ intervaloDias: 1, proximaRevisao: '2026-12-20' });
+  });
+
+  it('card manual: atualiza o card sem gravar tentativa nem mexer no domínio', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const c = novoCardManual({ frente: 'f', verso: 'v', topicoId: 'sistema-pu' }, '2026-12-18');
+    await salvarCard(db, c);
+    const r = await revisarCardNoBanco(db, c.id, true, 5, new Date(2026, 11, 19, 9));
+    expect(r.topico).toBeUndefined();
+    expect(r.card.intervaloDias).toBe(3);
+    expect(await db.count('tentativas')).toBe(0);
+    expect((await db.get('topicos', 'sistema-pu'))?.ultimoEstudo).toBeUndefined();
+  });
+
+  it('excluirCard remove só o card pedido; card inexistente dá erro claro', async () => {
+    const db = await novoDb();
+    const a = novoCardManual({ frente: 'a', verso: 'a' }, '2026-12-19');
+    const b = novoCardManual({ frente: 'b', verso: 'b' }, '2026-12-19');
+    await salvarCard(db, a);
+    await salvarCard(db, b);
+    await excluirCard(db, a.id);
+    expect((await db.getAll('cards')).map((c) => c.id)).toEqual([b.id]);
+    await expect(revisarCardNoBanco(db, a.id, true)).rejects.toThrow(/não encontrado/);
   });
 });

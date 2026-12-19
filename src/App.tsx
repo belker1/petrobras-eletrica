@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Painel } from './pages/Painel';
 import { Questoes } from './pages/Questoes';
-import { Erros, Formulario, Plano, Simulado } from './pages/Esqueletos';
+import { Formulario, Plano, Simulado } from './pages/Esqueletos';
+import { Erros } from './pages/Erros';
 import { useDados } from './store/useDados';
 
 const ABAS = [
@@ -82,7 +83,7 @@ export default function App() {
             {aba === 'questoes' && <Questoes dados={estado.dados} recarregar={recarregar} />}
             {aba === 'plano' && <Plano />}
             {aba === 'simulado' && <Simulado />}
-            {aba === 'erros' && <Erros dados={estado.dados} />}
+            {aba === 'erros' && <Erros dados={estado.dados} recarregar={recarregar} />}
             {aba === 'formulario' && <Formulario />}
           </>
         )}

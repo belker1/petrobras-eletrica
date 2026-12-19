@@ -1,7 +1,7 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import { calcularDominio } from '../domain/dominio';
 import { dataLocalISO } from '../domain/datas';
-import { cardDeErro, cardId } from '../domain/revisao';
+import { cardDeErro, cardId, revisarCard } from '../domain/revisao';
 import type { Card, Modo, Questao, Tentativa, Topico } from '../domain/tipos';
 
 export const NOME_DB = 'petrobras-eletrica';
@@ -87,7 +87,31 @@ export async function registrarTentativa(
   modo: Modo,
   agora = new Date(),
 ): Promise<ResultadoTentativa> {
-  const tx = db.transaction(['questoes', 'tentativas', 'topicos', 'cards'], 'readwrite');
+  const tx = db.transaction([...STORES_TENTATIVA], 'readwrite');
+  const topico = await gravarTentativa(tx, questao, acertou, tempoSeg, modo, agora);
+
+  let card: Card | undefined;
+  if (!acertou) {
+    const cards = tx.objectStore('cards');
+    card = cardDeErro(questao, dataLocalISO(agora), await cards.get(cardId(questao.id)), agora);
+    await cards.put(card);
+  }
+  await tx.done;
+  return { topico, card };
+}
+
+const STORES_TENTATIVA = ['questoes', 'tentativas', 'topicos', 'cards'] as const;
+type TxTentativa = IDBPTransaction<Schema, (typeof STORES_TENTATIVA)[number][], 'readwrite'>;
+
+/** Grava a tentativa e recalcula domínio e último estudo do tópico (dentro de uma transação existente). */
+async function gravarTentativa(
+  tx: TxTentativa,
+  questao: Questao,
+  acertou: boolean,
+  tempoSeg: number,
+  modo: Modo,
+  agora: Date,
+): Promise<Topico> {
   const tentativa: Tentativa = { questaoId: questao.id, data: agora.toISOString(), acertou, tempoSeg, modo };
   await tx.objectStore('tentativas').add(tentativa);
 
@@ -100,15 +124,46 @@ export async function registrarTentativa(
   if (!topicoAtual) throw new Error(`Tópico não encontrado: ${questao.topicoId}`);
   const topico: Topico = { ...topicoAtual, dominio: calcularDominio(doTopico), ultimoEstudo: tentativa.data };
   await tx.objectStore('topicos').put(topico);
+  return topico;
+}
 
-  let card: Card | undefined;
-  if (!acertou) {
-    const cards = tx.objectStore('cards');
-    card = cardDeErro(questao, dataLocalISO(agora), await cards.get(cardId(questao.id)));
-    await cards.put(card);
+export interface ResultadoRevisao {
+  card: Card;
+  /** presente quando o card é de questão (a resposta conta para o domínio) */
+  topico?: Topico;
+}
+
+/**
+ * Registra a revisão de um card: avança ou volta o intervalo e, se o card for de questão,
+ * grava a tentativa (modo "revisao"), que entra no cálculo de domínio. Tudo numa transação.
+ */
+export async function revisarCardNoBanco(
+  db: Db,
+  id: string,
+  acertou: boolean,
+  tempoSeg = 0,
+  agora = new Date(),
+): Promise<ResultadoRevisao> {
+  const tx = db.transaction([...STORES_TENTATIVA], 'readwrite');
+  const atual = await tx.objectStore('cards').get(id);
+  if (!atual) throw new Error('Card não encontrado (pode ter sido excluído).');
+  let topico: Topico | undefined;
+  if (atual.questaoId) {
+    const questao = await tx.objectStore('questoes').get(atual.questaoId);
+    if (questao) topico = await gravarTentativa(tx, questao, acertou, tempoSeg, 'revisao', agora);
   }
+  const card = revisarCard(atual, acertou, dataLocalISO(agora));
+  await tx.objectStore('cards').put(card);
   await tx.done;
-  return { topico, card };
+  return { card, topico };
+}
+
+export async function salvarCard(db: Db, card: Card): Promise<void> {
+  await db.put('cards', card);
+}
+
+export async function excluirCard(db: Db, id: string): Promise<void> {
+  await db.delete('cards', id);
 }
 
 export async function lerConfig(db: Db): Promise<Config> {

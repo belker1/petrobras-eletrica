@@ -1,0 +1,130 @@
+[
+  {
+    "id": "matematica-01",
+    "topicoId": "matematica",
+    "enunciado": "O determinante da matriz A = [[2, 1, 0], [1, 3, 1], [0, 1, 2]] é:",
+    "alternativas": [
+      "8",
+      "6",
+      "10",
+      "12",
+      "4"
+    ],
+    "correta": 0,
+    "resolucao": "Expansão pela 1ª linha:\ndet A = 2·(3·2 − 1·1) − 1·(1·2 − 1·0) + 0 = 2·5 − 2 = 8.\nDistrator comum: 10 (esquecer o sinal alternado do segundo cofator).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-02",
+    "topicoId": "matematica",
+    "enunciado": "Os autovalores da matriz A = [[4, 1], [2, 3]] são:",
+    "alternativas": [
+      "λ = 1 e λ = 6",
+      "λ = 2 e λ = 5",
+      "λ = 3 e λ = 4",
+      "λ = −2 e λ = −5",
+      "λ = 2 e λ = −5"
+    ],
+    "correta": 1,
+    "resolucao": "det(A − λI) = (4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = 0.\nλ = [7 ± √(49 − 40)]/2 = (7 ± 3)/2 → λ = 5 e λ = 2.\nConferência: soma = traço = 7; produto = det A = 12 − 2 = 10.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-03",
+    "topicoId": "matematica",
+    "enunciado": "Sendo j a unidade imaginária, o valor de (1 + j)⁸ é:",
+    "alternativas": [
+      "−16",
+      "8",
+      "16",
+      "32",
+      "256"
+    ],
+    "correta": 2,
+    "resolucao": "Na forma polar: 1 + j = √2 ∠45°.\n(1 + j)⁸ = (√2)⁸ ∠(8·45°) = 16 ∠360° = 16.\nAtalho: (1 + j)² = 2j → (2j)⁴ = 16 j⁴ = 16.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-04",
+    "topicoId": "matematica",
+    "enunciado": "A transformada de Laplace de f(t), t ≥ 0, é F(s) = 5 / [s(s + 5)]. O valor de f(t) em t = 0,2 s é, aproximadamente:",
+    "alternativas": [
+      "0,368",
+      "0,865",
+      "1,000",
+      "0,632",
+      "0,500"
+    ],
+    "correta": 3,
+    "resolucao": "Frações parciais: 5/[s(s + 5)] = 1/s − 1/(s + 5).\nf(t) = 1 − e^(−5t).\nf(0,2) = 1 − e^(−1) = 1 − 0,368 = 0,632.\nDistrator: 0,368 é e^(−1) (só a parcela exponencial).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-05",
+    "topicoId": "matematica",
+    "enunciado": "Pelo teorema do valor final, o valor de regime de f(t) cuja transformada é F(s) = (3s + 12) / [s(s² + 5s + 6)] é:",
+    "alternativas": [
+      "0",
+      "3",
+      "6",
+      "12",
+      "2"
+    ],
+    "correta": 4,
+    "resolucao": "Os polos de sF(s) são as raízes de s² + 5s + 6 = (s + 2)(s + 3): −2 e −3, no semiplano esquerdo. Então o teorema vale.\nlim(t→∞) f(t) = lim(s→0) sF(s) = (0 + 12)/(0 + 0 + 6) = 2.\nDistrator: 12 é só o numerador avaliado em s = 0.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-06",
+    "topicoId": "matematica",
+    "enunciado": "No sistema linear\nx + y + z = 6\n2x − y + z = 3\nx + 2y − z = 2\no valor de y é:",
+    "alternativas": [
+      "2",
+      "1",
+      "3",
+      "6",
+      "−1"
+    ],
+    "correta": 0,
+    "resolucao": "Regra de Cramer: D = det[[1,1,1],[2,−1,1],[1,2,−1]] = 1·(1 − 2) − 1·(−2 − 1) + 1·(4 + 1) = −1 + 3 + 5 = 7.\nDy = det[[1,6,1],[2,3,1],[1,2,−1]] = 1·(−3 − 2) − 6·(−2 − 1) + 1·(4 − 3) = −5 + 18 + 1 = 14.\ny = Dy/D = 14/7 = 2.\nConferência: x = 1, y = 2, z = 3 satisfaz as três equações.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-07",
+    "topicoId": "matematica",
+    "enunciado": "O cosseno do ângulo entre os vetores a = (1, 2, 2) e b = (2, −1, 2) vale, aproximadamente:",
+    "alternativas": [
+      "0,333",
+      "0,444",
+      "0,667",
+      "0,222",
+      "0,889"
+    ],
+    "correta": 1,
+    "resolucao": "a·b = 1·2 + 2·(−1) + 2·2 = 4.\n|a| = √(1 + 4 + 4) = 3; |b| = √(4 + 1 + 4) = 3.\ncos θ = 4/(3·3) = 4/9 ≈ 0,444 (θ ≈ 63,6°).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "matematica-08",
+    "topicoId": "matematica",
+    "enunciado": "A transformada de Laplace de f(t), t ≥ 0, é F(s) = 10 / (s² + 2s + 5). O valor de f(t) em t = π/4 s é, aproximadamente:",
+    "alternativas": [
+      "3,10",
+      "5,00",
+      "2,28",
+      "1,14",
+      "4,56"
+    ],
+    "correta": 2,
+    "resolucao": "Completando o quadrado: s² + 2s + 5 = (s + 1)² + 2².\nF(s) = 5 · 2/[(s + 1)² + 2²] → f(t) = 5 e^(−t) sen(2t) (deslocamento em frequência de L{sen 2t} = 2/(s² + 4)).\nEm t = π/4: sen(π/2) = 1 → f = 5 e^(−π/4) = 5 · 0,456 ≈ 2,28.\nDistrator: 4,56 esquece o fator 1/2 que transforma o 10 em 5·2.",
+    "dificuldade": 3,
+    "origem": "autoral"
+  }
+]

@@ -28,7 +28,9 @@ export function cardDeErro(questao: Questao, hoje: string, existente?: Card, ago
     id: cardId(questao.id),
     questaoId: questao.id,
     frente: questao.enunciado,
-    verso: `Resposta: ${LETRAS[questao.correta]}) ${questao.alternativas[questao.correta]}\n\n${questao.resolucao}`,
+    verso: questao.caderno
+      ? questao.resolucao
+      : `Resposta: ${LETRAS[questao.correta]}) ${questao.alternativas[questao.correta]}\n\n${questao.resolucao}`,
     intervaloDias: INTERVALOS[0],
     proximaRevisao: hoje,
     criadoEm: agora.toISOString(),

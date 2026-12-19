@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alternativas, atalhoPermitido, indiceDaTecla } from '../components/QuestaoInterativa';
+import { Alternativas, atalhoPermitido, indiceDaTeclaNaQuestao } from '../components/QuestaoInterativa';
 import { OrigemSelo } from '../components/OrigemSelo';
 import { dataLocalISO, diferencaDias } from '../domain/datas';
 import { LETRAS, type Card, type Topico } from '../domain/tipos';
@@ -92,7 +92,7 @@ export function RevisaoSessao({
       const naBotao = (e.target as HTMLElement).tagName === 'BUTTON';
       const k = e.key.toUpperCase();
       if (questao) {
-        const i = indiceDaTecla(e.key);
+        const i = indiceDaTeclaNaQuestao(questao, e.key);
         if (fase === 'pergunta' && i >= 0) responderQuestao(i);
         else if (fase === 'respondida' && (k === 'N' || (k === 'ENTER' && !naBotao))) {
           e.preventDefault();
@@ -228,7 +228,16 @@ export function RevisaoSessao({
         <span className="atalhos">
           {questao ? (
             <>
-              <kbd>A</kbd>–<kbd>E</kbd> respondem · <kbd>N</kbd> próximo
+              {questao.caderno?.formato === 'ce' ? (
+                <>
+                  <kbd>C</kbd> certo · <kbd>E</kbd> errado
+                </>
+              ) : (
+                <>
+                  <kbd>A</kbd>–<kbd>E</kbd> respondem
+                </>
+              )}{' '}
+              · <kbd>N</kbd> próximo
             </>
           ) : (
             <>

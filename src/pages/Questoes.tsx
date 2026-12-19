@@ -35,7 +35,9 @@ interface Resposta {
 }
 
 export function Questoes({ dados, recarregar }: { dados: Dados; recarregar: () => void }) {
-  const { questoes, topicos, tentativas, db } = dados;
+  const { topicos, tentativas, db } = dados;
+  // registros de provas anteriores (sem enunciado) ficam fora do banco de treino
+  const questoes = useMemo(() => dados.questoes.filter((q) => !q.caderno), [dados.questoes]);
   const [filtros, setFiltros] = useState<Filtros>(filtrosDaUrl);
   const [ordem, setOrdem] = useState<string[] | null>(null); // ids embaralhados; null = ordem do banco
   const [atualId, setAtualId] = useState<string | undefined>();

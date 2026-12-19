@@ -173,4 +173,20 @@ export const CONTAS: Record<string, number> = {
   'automacao-06': 100 / (1 + 4 * 2),
   'automacao-07': Math.exp((-PI * 0.5) / Math.sqrt(1 - 0.5 ** 2)) * 100,
   'automacao-08': ((12e-3 * 250) / 5) * 4095,
+
+  // ---------- Tópicos criados a partir das provas anteriores (matemática e controle) ----------
+  'matematica-01': 2 * (3 * 2 - 1 * 1) - 1 * (1 * 2 - 1 * 0),
+  'matematica-03': 2 ** 4, // (1 + j)⁸ = (√2)⁸ ∠360°
+  'matematica-04': 1 - Math.exp(-5 * 0.2),
+  'matematica-05': 12 / 6,
+  'matematica-06': 14 / 7, // Cramer: Dy / D
+  'matematica-07': (1 * 2 + 2 * -1 + 2 * 2) / (3 * 3),
+  'matematica-08': 5 * Math.exp(-PI / 4) * Math.sin(2 * (PI / 4)),
+  'controle-01': 2 / (2 * Math.sqrt(10)),
+  'controle-02': Math.exp((-PI * 0.6) / Math.sqrt(1 - 0.6 ** 2)) * 100,
+  'controle-03': 1 / (1 + 20 / (1 * 4)),
+  'controle-04': 5 * 4, // Routh: linha s¹ = (5·4 − K)/5 > 0
+  'controle-05': 4 / (4 / 2),
+  'controle-06': 0.5 ** 3,
+  'controle-08': 20 * Math.log10(100 / Math.hypot(10, 10)),
 };

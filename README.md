@@ -9,8 +9,10 @@ App pessoal de preparação para o concurso da Petrobras (Cesgranrio), ênfase E
 ## Arquivos
 - `CLAUDE.md`: contexto e regras que o Claude Code lê em toda sessão.
 - `docs/topicos-edital.md`: conteúdo-base com pesos estimados (ajustar quando sair o edital).
-- `data/topicos.json`: os 28 tópicos usados pelo app.
-- `data/questoes-exemplo.json`: 6 questões autorais de exemplo, com resolução.
+- `data/topicos.json`: os 30 tópicos usados pelo app.
+- `data/questoes-exemplo.json` e `data/questoes/*.json`: banco de questões autorais, com resolução.
+- `data/provas/*.json`: gabaritos oficiais de provas anteriores e o tópico de cada questão (sem enunciados).
+- `docs/mapa-provas-anteriores.md`: o que as provas anteriores cobraram, por tópico.
 
 ## Acesso online (GitHub Pages)
 O app é publicado automaticamente em **https://belker1.github.io/petrobras-eletrica/** a cada push na `main`

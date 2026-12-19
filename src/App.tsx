@@ -4,6 +4,7 @@ import { Questoes } from './pages/Questoes';
 import { Plano } from './pages/Plano';
 import { Simulado } from './pages/Simulado';
 import { Erros } from './pages/Erros';
+import { Provas } from './pages/Provas';
 import { useDados } from './store/useDados';
 
 // KaTeX + marked só são baixados ao abrir o Formulário
@@ -14,6 +15,7 @@ const ABAS = [
   { id: 'plano', nome: 'Plano' },
   { id: 'questoes', nome: 'Questões' },
   { id: 'simulado', nome: 'Simulado' },
+  { id: 'provas', nome: 'Provas anteriores' },
   { id: 'erros', nome: 'Erros & Flashcards' },
   { id: 'formulario', nome: 'Formulário' },
 ] as const;
@@ -87,6 +89,7 @@ export default function App() {
             {aba === 'questoes' && <Questoes dados={estado.dados} recarregar={recarregar} />}
             {aba === 'plano' && <Plano dados={estado.dados} recarregar={recarregar} />}
             {aba === 'simulado' && <Simulado dados={estado.dados} recarregar={recarregar} />}
+            {aba === 'provas' && <Provas dados={estado.dados} recarregar={recarregar} />}
             {aba === 'erros' && <Erros dados={estado.dados} recarregar={recarregar} />}
             {aba === 'formulario' && (
               <Suspense fallback={<p className="suave">Carregando formulário…</p>}>

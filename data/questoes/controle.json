@@ -1,0 +1,130 @@
+[
+  {
+    "id": "controle-01",
+    "topicoId": "controle",
+    "enunciado": "Um processo G(s) = 10 / [s(s + 2)] opera em malha fechada com realimentação unitária. O coeficiente de amortecimento ζ do sistema em malha fechada é, aproximadamente:",
+    "alternativas": [
+      "0,100",
+      "0,500",
+      "0,632",
+      "0,316",
+      "1,00"
+    ],
+    "correta": 3,
+    "resolucao": "T(s) = G/(1 + G) = 10/(s² + 2s + 10).\nComparando com ωn²/(s² + 2ζωn s + ωn²): ωn = √10 ≈ 3,16 rad/s e 2ζωn = 2.\nζ = 1/√10 ≈ 0,316 (subamortecido).\nDistrator: 0,632 é 2/√10, que esquece o fator 2 de 2ζωn.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-02",
+    "topicoId": "controle",
+    "enunciado": "Um sistema de 2ª ordem padrão (sem zeros) tem ζ = 0,6. A máxima ultrapassagem percentual da resposta ao degrau é, aproximadamente:",
+    "alternativas": [
+      "16,3%",
+      "4,3%",
+      "25,4%",
+      "1,5%",
+      "9,5%"
+    ],
+    "correta": 4,
+    "resolucao": "Mp = exp(−πζ/√(1 − ζ²)).\n√(1 − 0,36) = 0,8 → expoente = −π·0,6/0,8 = −2,356.\nMp = e^(−2,356) ≈ 0,0948 → 9,5%.\nDistratores: 16,3% (ζ = 0,5), 4,3% (ζ ≈ 0,707), 25,4% (ζ = 0,4).",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-03",
+    "topicoId": "controle",
+    "enunciado": "A planta G(s) = 20 / [(s + 1)(s + 4)] está em malha fechada com realimentação unitária. O erro em regime permanente para entrada degrau unitário é, aproximadamente:",
+    "alternativas": [
+      "0,167",
+      "0,200",
+      "0,050",
+      "0",
+      "0,833"
+    ],
+    "correta": 0,
+    "resolucao": "Sistema tipo 0 (sem polo na origem): Kp = lim(s→0) G(s) = 20/(1·4) = 5.\ness = 1/(1 + Kp) = 1/6 ≈ 0,167.\nDistratores: 0,200 é 1/Kp; 0,833 é a saída em regime, Kp/(1 + Kp); erro nulo só com integrador.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-04",
+    "topicoId": "controle",
+    "enunciado": "O sistema G(s) = K / [s(s + 1)(s + 4)] opera com realimentação unitária negativa. Pelo critério de Routh-Hurwitz, a malha fechada é estável para 0 < K < K_máx, em que K_máx vale:",
+    "alternativas": [
+      "4",
+      "20",
+      "5",
+      "9",
+      "24"
+    ],
+    "correta": 1,
+    "resolucao": "Equação característica: s(s + 1)(s + 4) + K = s³ + 5s² + 4s + K = 0.\nTabela de Routh:\ns³: 1, 4\ns²: 5, K\ns¹: (5·4 − K)/5\ns⁰: K\nEstável se K > 0 e 20 − K > 0 → 0 < K < 20.\nEm K = 20, os polos ficam sobre o eixo imaginário em ω = √4 = 2 rad/s (oscilação sustentada).",
+    "dificuldade": 3,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-05",
+    "topicoId": "controle",
+    "enunciado": "Para o sistema T(s) = 25 / (s² + 4s + 25), o tempo de acomodação pelo critério de 2% (aproximação ts ≈ 4/(ζωn)) é:",
+    "alternativas": [
+      "1,0 s",
+      "4,0 s",
+      "2,0 s",
+      "0,8 s",
+      "0,5 s"
+    ],
+    "correta": 2,
+    "resolucao": "ωn² = 25 → ωn = 5 rad/s; 2ζωn = 4 → ζωn = 2 (ζ = 0,4).\nts ≈ 4/(ζωn) = 4/2 = 2,0 s.\nDistrator: 0,8 s usa 4/ωn em vez de 4/(ζωn).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-06",
+    "topicoId": "controle",
+    "enunciado": "Um sistema discreto e causal tem função de transferência H(z) = z / (z − 0,5). Com entrada impulso unitário δ(n), a saída em n = 3 vale:",
+    "alternativas": [
+      "0,25",
+      "0,5",
+      "0,0625",
+      "0,125",
+      "1,5"
+    ],
+    "correta": 3,
+    "resolucao": "H(z) = 1/(1 − 0,5 z⁻¹) → h(n) = 0,5ⁿ u(n) (resposta ao impulso).\nh(3) = 0,5³ = 0,125.\nO polo em z = 0,5 está dentro do círculo unitário: o sistema é estável e h(n) decai.",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-07",
+    "topicoId": "controle",
+    "enunciado": "Sobre a estabilidade BIBO de sistemas lineares e invariantes no tempo, é correto afirmar que:",
+    "alternativas": [
+      "um sistema contínuo é estável se todos os polos de H(s) tiverem parte real positiva",
+      "um sistema discreto causal é estável se todos os polos de H(z) tiverem parte real negativa",
+      "a posição dos zeros determina a estabilidade, independentemente dos polos",
+      "um polo simples sobre o eixo imaginário torna o sistema contínuo assintoticamente estável",
+      "um sistema discreto causal é estável se todos os polos de H(z) estiverem dentro do círculo unitário |z| < 1"
+    ],
+    "correta": 4,
+    "resolucao": "Contínuo: estável se todos os polos de H(s) estiverem no semiplano esquerdo (Re{s} < 0).\nDiscreto: estável se todos os polos de H(z) estiverem dentro do círculo unitário (|z| < 1). O mapeamento z = e^(sT) leva o semiplano esquerdo para o interior do círculo.\nZeros não definem a estabilidade. Polo simples no eixo imaginário dá estabilidade apenas marginal (oscilação sustentada).",
+    "dificuldade": 1,
+    "origem": "autoral"
+  },
+  {
+    "id": "controle-08",
+    "topicoId": "controle",
+    "enunciado": "O módulo de G(s) = 100 / (s + 10), avaliado na frequência ω = 10 rad/s, vale, em decibéis, aproximadamente:",
+    "alternativas": [
+      "20,0 dB",
+      "14,0 dB",
+      "17,0 dB",
+      "10,0 dB",
+      "23,0 dB"
+    ],
+    "correta": 2,
+    "resolucao": "|G(jω)| = 100/√(ω² + 100). Em ω = 10: |G| = 100/√200 = 7,07.\n20·log₁₀(7,07) ≈ 17,0 dB.\nInterpretação: ganho DC = 10 (20 dB) e, na frequência de canto ω = 10 rad/s, o módulo cai 3 dB.",
+    "dificuldade": 2,
+    "origem": "autoral"
+  }
+]

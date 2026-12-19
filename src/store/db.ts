@@ -5,6 +5,14 @@ import { cardDeErro, cardId, revisarCard } from '../domain/revisao';
 import { resolverBloco, type BlocoEmAndamento, type Ciclo } from '../domain/plano';
 import { corrigirSimulado, type SimuladoConcluido, type SimuladoEmAndamento } from '../domain/simulado';
 import type { Card, Modo, Questao, Tentativa, Topico } from '../domain/tipos';
+import {
+  corrigirProva,
+  itensParaDominio,
+  questaoDoCaderno,
+  type ProvaAnterior,
+  type ProvaCorrigida,
+  type ProvaEmAndamento,
+} from '../domain/provas';
 
 export const NOME_DB = 'petrobras-eletrica';
 /** Versão do schema do IndexedDB. Subiu? Escreva a migração em `upgrade`. */
@@ -19,10 +27,12 @@ export interface Config {
   ciclo?: Ciclo;
   /** dias (AAAA-MM-DD) com bloco de estudo concluído — entram na sequência do Painel */
   diasComBloco?: string[];
+  /** Provas anteriores entregues (modo cartão-resposta) */
+  provasFeitas?: ProvaCorrigida[];
 }
 
 /** Chaves de config que vão para o backup (andamentos em curso ficam de fora). */
-export const CHAVES_CONFIG_BACKUP = ['dataProva', 'horasSemana', 'ciclo', 'diasComBloco'] as const;
+export const CHAVES_CONFIG_BACKUP = ['dataProva', 'horasSemana', 'ciclo', 'diasComBloco', 'provasFeitas'] as const;
 
 export interface Schema extends DBSchema {
   topicos: { key: string; value: Topico };
@@ -61,8 +71,8 @@ export function getDb(): Promise<Db> {
 }
 
 /**
- * Adiciona tópicos e questões das sementes que ainda não existem no banco.
- * Nunca sobrescreve dados existentes (o domínio e o histórico do usuário são preservados).
+ * Adiciona tópicos e questões das sementes que ainda não existem no banco e atualiza peso/nome/área
+ * dos tópicos existentes. Domínio, último estudo, tentativas e questões existentes são preservados.
  * Retorna quantos itens foram adicionados.
  */
 export async function aplicarSementes(db: Db, topicos: Topico[], questoes: Questao[]): Promise<number> {
@@ -71,9 +81,14 @@ export async function aplicarSementes(db: Db, topicos: Topico[], questoes: Quest
   const qs = tx.objectStore('questoes');
   let adicionados = 0;
   for (const t of topicos) {
-    if ((await ts.getKey(t.id)) === undefined) {
+    const atual = await ts.get(t.id);
+    if (atual === undefined) {
       await ts.add(t);
       adicionados++;
+    } else if (atual.peso !== t.peso || atual.nome !== t.nome || atual.area !== t.area) {
+      // peso, nome e área vêm da semente (revisados a partir das provas anteriores);
+      // domínio e último estudo são do usuário e ficam como estão
+      await ts.put({ ...atual, peso: t.peso, nome: t.nome, area: t.area });
     }
   }
   for (const q of questoes) {
@@ -310,4 +325,52 @@ export async function resolverBlocoNoBanco(
   if (emAndamento?.blocoId === blocoId) await config.delete(CHAVE_BLOCO);
   await tx.done;
   return ciclo;
+}
+
+// ---------- Provas anteriores (cartão-resposta) ----------
+
+const CHAVE_PROVA = 'provaEmAndamento';
+
+export async function lerProvaEmAndamento(db: Db): Promise<ProvaEmAndamento | undefined> {
+  return (await db.get('config', CHAVE_PROVA)) as ProvaEmAndamento | undefined;
+}
+
+export async function salvarProvaEmAndamento(db: Db, a: ProvaEmAndamento): Promise<void> {
+  await db.put('config', a, CHAVE_PROVA);
+}
+
+export async function descartarProvaEmAndamento(db: Db): Promise<void> {
+  await db.delete('config', CHAVE_PROVA);
+}
+
+/**
+ * Entrega a prova numa transação: corrige pelo gabarito oficial, grava uma tentativa (modo "prova")
+ * por questão classificada num tópico do app, manda as erradas (não as em branco) para o caderno de erros,
+ * guarda o resultado no histórico e apaga o andamento.
+ */
+export async function entregarProva(
+  db: Db,
+  prova: ProvaAnterior,
+  a: ProvaEmAndamento,
+  tempoEsgotado: boolean,
+  agora = new Date(),
+): Promise<ProvaCorrigida> {
+  const stores: StoreNames<Schema>[] = [...STORES_TENTATIVA, 'config'];
+  const tx = db.transaction(stores, 'readwrite');
+  const corrigida = corrigirProva(prova, a, agora, tempoEsgotado);
+  const porNumero = new Map(prova.questoes.map((q) => [q.n, q]));
+  for (const [i, item] of itensParaDominio(prova, corrigida).entries()) {
+    const q = questaoDoCaderno(prova, { ...porNumero.get(item.n)!, topicoId: item.topicoId! });
+    if ((await tx.objectStore('questoes').getKey(q.id)) === undefined) await tx.objectStore('questoes').add(q);
+    const acertou = item.situacao === 'certa';
+    await gravarTentativa(tx, q, acertou, 0, 'prova', new Date(agora.getTime() + i));
+    // card só para a errada: em branco conta no domínio, mas não lota o caderno numa prova feita pela metade
+    if (item.situacao === 'errada') await gravarCardDeErro(tx, q, agora);
+  }
+  const config = tx.objectStore('config');
+  const feitas = ((await config.get('provasFeitas')) as ProvaCorrigida[] | undefined) ?? [];
+  await config.put([...feitas, corrigida], 'provasFeitas');
+  await config.delete(CHAVE_PROVA);
+  await tx.done;
+  return corrigida;
 }

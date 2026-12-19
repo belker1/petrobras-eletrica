@@ -18,12 +18,17 @@ import {
   salvarCard,
   salvarDataProva,
   salvarSimuladoEmAndamento,
+  descartarProvaEmAndamento,
+  entregarProva,
+  lerProvaEmAndamento,
+  salvarProvaEmAndamento,
 } from './db';
+import { novaProvaEmAndamento } from '../domain/provas';
 import { iniciarSimulado } from '../domain/simulado';
 import { gerarCiclo } from '../domain/plano';
 import { novoCardManual } from '../domain/revisao';
 import { exportarBackup, importarBackup, validarBackup } from './backup';
-import { carregarSementes, QUESTOES_SEMENTE, TOPICOS_SEMENTE } from './sementes';
+import { carregarSementes, PROVAS_ANTERIORES, QUESTOES_SEMENTE, TOPICOS_SEMENTE } from './sementes';
 
 let n = 0;
 const novoDb = () => abrirDb(`teste-${++n}`);
@@ -36,6 +41,16 @@ describe('sementes', () => {
     expect(await carregarSementes(db)).toBe(0);
     expect((await db.get('topicos', TOPICOS_SEMENTE[0].id))?.dominio).toBe(77);
     expect(await db.count('questoes')).toBe(QUESTOES_SEMENTE.length);
+  });
+
+  it('peso, nome e área do tópico seguem a semente; domínio e último estudo ficam', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const t = TOPICOS_SEMENTE[2];
+    await db.put('topicos', { ...t, peso: 1, nome: 'antigo', dominio: 55, ultimoEstudo: '2026-01-01T00:00:00Z' });
+    await carregarSementes(db);
+    const depois = await db.get('topicos', t.id);
+    expect(depois).toMatchObject({ peso: t.peso, nome: t.nome, dominio: 55, ultimoEstudo: '2026-01-01T00:00:00Z' });
   });
 
   it('as sementes são consistentes (5 alternativas, tópico existe, autorais)', () => {
@@ -320,5 +335,52 @@ describe('validarBackup: config', () => {
       config: { dataProva: '15/03/2027', horasSemana: 'muitas', ciclo: { id: 'c', blocos: [] }, diasComBloco: ['2026-12-19'], lixo: 1 },
     });
     expect(b.config).toEqual({ ciclo: { id: 'c', blocos: [] }, diasComBloco: ['2026-12-19'] });
+  });
+});
+
+describe('provas anteriores no banco', () => {
+  const prova = PROVAS_ANTERIORES.find((p) => p.id === 'transpetro-2026')!;
+
+  it('andamento é salvo, lido e descartado', async () => {
+    const db = await novoDb();
+    const a = novaProvaEmAndamento(prova, 'especificos', 180);
+    await salvarProvaEmAndamento(db, a);
+    expect(await lerProvaEmAndamento(db)).toEqual(a);
+    await descartarProvaEmAndamento(db);
+    expect(await lerProvaEmAndamento(db)).toBeUndefined();
+  });
+
+  it('entregar: tentativas por tópico, caderno de erros, histórico no backup e limpa o andamento', async () => {
+    const db = await novoDb();
+    await carregarSementes(db);
+    const t0 = new Date('2026-12-19T10:00:00Z');
+    const q21 = prova.questoes.find((q) => q.n === 21)!; // matemática
+    const q51 = prova.questoes.find((q) => q.n === 51)!; // máquinas síncronas
+    const errada = ['A', 'B', 'C', 'D', 'E'].find((l) => l !== q51.gabarito)!;
+    const a = { ...novaProvaEmAndamento(prova, 'especificos', 180, t0), respostas: { '21': q21.gabarito, '51': errada } };
+    await salvarProvaEmAndamento(db, a);
+    const c = await entregarProva(db, prova, a, false, new Date(t0.getTime() + 3_600_000));
+
+    expect(c.acertos).toBe(1);
+    expect(c.itens).toHaveLength(50);
+    // 50 específicas, todas classificadas num tópico do app → 50 tentativas (em branco = erro)
+    const tent = await db.getAll('tentativas');
+    expect(tent).toHaveLength(50);
+    expect(tent.every((t) => t.modo === 'prova')).toBe(true);
+    // 1 acerto entre as questões de matemática (as demais em branco contam como erro)
+    const dm = (await db.get('topicos', q21.topicoId!))!.dominio;
+    expect(dm).toBeGreaterThan(0);
+    expect(dm).toBeLessThan(50);
+    expect(await db.get('cards', 'erro-prova-transpetro-2026-051')).toBeDefined();
+    expect(await db.get('cards', 'erro-prova-transpetro-2026-021')).toBeUndefined();
+    expect(await db.get('cards', 'erro-prova-transpetro-2026-022')).toBeUndefined(); // em branco
+    expect(await db.count('cards')).toBe(1);
+    const q = await db.get('questoes', 'prova-transpetro-2026-051');
+    expect(q?.origem).toBe('prova');
+    expect(q?.caderno).toEqual({ provaId: 'transpetro-2026', numero: 51, formato: 'abcde' });
+    expect(await lerProvaEmAndamento(db)).toBeUndefined();
+
+    const backup = await exportarBackup(db);
+    expect(validarBackup(JSON.parse(JSON.stringify(backup))).config.provasFeitas).toHaveLength(1);
   });
 });

@@ -56,6 +56,20 @@
     "dominio": 0
   },
   {
+    "id": "matematica",
+    "area": "fundamentos",
+    "nome": "Matemática para engenharia (álgebra linear, complexos, Laplace)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
+    "id": "controle",
+    "area": "fundamentos",
+    "nome": "Controle e sinais (função de transferência, estabilidade, Z)",
+    "peso": 3,
+    "dominio": 0
+  },
+  {
     "id": "transformadores",
     "area": "maquinas",
     "nome": "Transformadores",
@@ -143,7 +157,7 @@
     "id": "gtd",
     "area": "potencia",
     "nome": "Geração, transmissão e distribuição",
-    "peso": 1,
+    "peso": 2,
     "dominio": 0
   },
   {
@@ -157,7 +171,7 @@
     "id": "nbr14039",
     "area": "industrial",
     "nome": "Instalações MT (NBR 14039) e subestações",
-    "peso": 2,
+    "peso": 1,
     "dominio": 0
   },
   {
@@ -178,7 +192,7 @@
     "id": "areas-classificadas",
     "area": "industrial",
     "nome": "Áreas classificadas (IEC 60079)",
-    "peso": 2,
+    "peso": 1,
     "dominio": 0
   },
   {

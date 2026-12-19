@@ -16,9 +16,12 @@ export function Alternativas({
   aoEscolher: (i: number) => void;
 }) {
   const respondida = escolhida !== undefined || !!revelar;
+  // questão de prova anterior: o texto está no PDF, aqui só as letras (ou Certo/Errado)
+  const ce = questao.caderno?.formato === 'ce';
+  const alternativas = ce ? questao.alternativas.slice(0, 2) : questao.alternativas;
   return (
-    <ol className="alternativas" aria-label="Alternativas">
-      {questao.alternativas.map((alt, i) => {
+    <ol className={`alternativas ${questao.caderno ? 'so-letras' : ''}`} aria-label="Alternativas">
+      {alternativas.map((alt, i) => {
         let classe = '';
         if (respondida) {
           if (i === questao.correta) classe = 'certa';
@@ -32,8 +35,9 @@ export function Alternativas({
               disabled={respondida || desabilitado}
               aria-label={`Alternativa ${LETRAS[i]}: ${alt}${classe === 'certa' ? ' (correta)' : classe === 'errada' ? ' (sua resposta, incorreta)' : ''}`}
             >
-              <span className="letra">{LETRAS[i]}</span>
-              <span>{alt}</span>
+              <span className="letra">{ce ? alt[0] : LETRAS[i]}</span>
+              {!questao.caderno && <span>{alt}</span>}
+              {ce && <span>{alt}</span>}
             </button>
           </li>
         );
@@ -49,6 +53,13 @@ export function indiceDaTecla(key: string): number {
   if (letra >= 0) return letra;
   const n = Number(k);
   return Number.isInteger(n) && n >= 1 && n <= 5 ? n - 1 : -1;
+}
+
+/** Tecla → alternativa da questão; em item certo/errado de prova, C = Certo e E = Errado (ou 1/2). */
+export function indiceDaTeclaNaQuestao(questao: Questao, key: string): number {
+  if (questao.caderno?.formato !== 'ce') return indiceDaTecla(key);
+  const k = key.toUpperCase();
+  return k === 'C' || k === '1' ? 0 : k === 'E' || k === '2' ? 1 : -1;
 }
 
 /** Ignora atalhos quando o foco está num campo de texto/seleção ou com modificadores. */

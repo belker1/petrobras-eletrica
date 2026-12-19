@@ -12,7 +12,9 @@ import type { Dados } from '../../store/useDados';
 const ATALHOS_N = [5, 10, 20];
 
 export function ConfigSimulado({ dados, aoIniciar }: { dados: Dados; aoIniciar: (s: SimuladoEmAndamento) => void }) {
-  const { questoes, topicos } = dados;
+  const { topicos } = dados;
+  // registros de provas anteriores (sem enunciado) não entram em simulado
+  const questoes = dados.questoes.filter((q) => !q.caderno);
   const [area, setArea] = useState<Area | ''>('');
   const [topicoId, setTopicoId] = useState('');
   const [n, setN] = useState(10);

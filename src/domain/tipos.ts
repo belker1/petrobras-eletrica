@@ -37,9 +37,11 @@ export interface Questao {
   origem: Origem;
   /** obrigatória quando origem = "prova" */
   fonte?: string;
+  /** questão de prova anterior resolvida pelo caderno (PDF): o app não guarda o enunciado */
+  caderno?: { provaId: string; numero: number; formato: 'abcde' | 'ce' };
 }
 
-export type Modo = 'treino' | 'simulado' | 'revisao';
+export type Modo = 'treino' | 'simulado' | 'revisao' | 'prova';
 
 export interface Tentativa {
   /** chave auto-incremento do IndexedDB */

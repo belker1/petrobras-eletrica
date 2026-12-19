@@ -126,5 +126,7 @@ function limparConfig(c: unknown): Config {
   if (typeof c.horasSemana === 'number' && c.horasSemana > 0 && c.horasSemana <= 100) r.horasSemana = c.horasSemana;
   if (ehObj(c.ciclo) && typeof c.ciclo.id === 'string' && Array.isArray(c.ciclo.blocos)) r.ciclo = c.ciclo as unknown as Config['ciclo'];
   if (Array.isArray(c.diasComBloco) && c.diasComBloco.every((d) => typeof d === 'string')) r.diasComBloco = c.diasComBloco as string[];
+  if (Array.isArray(c.provasFeitas) && c.provasFeitas.every((p) => ehObj(p) && typeof p.provaId === 'string' && Array.isArray(p.itens)))
+    r.provasFeitas = c.provasFeitas as unknown as Config['provasFeitas'];
   return r;
 }

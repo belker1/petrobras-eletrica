@@ -23,7 +23,7 @@ Banca esperada: **Cesgranrio** (múltipla escolha, 5 alternativas A–E). Usuár
 
 ## Estrutura de pastas
 ```
-data/        sementes: topicos.json, questoes-exemplo.json
+data/        sementes: topicos.json, questoes/, provas/ (só gabarito + tópico, sem enunciado)
 docs/        topicos-edital.md (conteúdo-base), decisões de design
 src/
   domain/    tipos, regras de domínio, repetição espaçada, priorização (puro, testável)
@@ -50,5 +50,6 @@ src/
 2. Plano — ciclo de estudos (não calendário rígido), blocos de 50 min, reordenado pela prioridade.
 3. Questões — banco com filtros (área, tópico, dificuldade, origem); modo treino com resolução imediata.
 4. Simulado — N questões cronometradas, correção só no fim, relatório por tópico.
-5. Erros & Flashcards — revisões do dia.
-6. Formulário — fórmulas e tabelas de consulta rápida (markdown + KaTeX).
+5. Provas anteriores — cartão-resposta: resolve pelo PDF, o app corrige pelo gabarito oficial e lança por tópico.
+6. Erros & Flashcards — revisões do dia.
+7. Formulário — fórmulas e tabelas de consulta rápida (markdown + KaTeX).

@@ -1,7 +1,9 @@
+import type { SimuladoConcluido } from '../domain/simulado';
 import type { Card, Questao, Tentativa, Topico } from '../domain/tipos';
 import type { Config, Db } from './db';
 
-export const FORMATO_BACKUP = 1;
+/** v1: dados da v0.1 · v2: + simulados */
+export const FORMATO_BACKUP = 2;
 export const APP_BACKUP = 'petrobras-eletrica';
 
 export interface Backup {
@@ -12,15 +14,17 @@ export interface Backup {
   questoes: Questao[];
   tentativas: Tentativa[];
   cards: Card[];
+  simulados: SimuladoConcluido[];
   config: Config;
 }
 
 export async function exportarBackup(db: Db, agora = new Date()): Promise<Backup> {
-  const [topicos, questoes, tentativas, cards, dataProva] = await Promise.all([
+  const [topicos, questoes, tentativas, cards, simulados, dataProva] = await Promise.all([
     db.getAll('topicos'),
     db.getAll('questoes'),
     db.getAll('tentativas'),
     db.getAll('cards'),
+    db.getAll('simulados'),
     db.get('config', 'dataProva'),
   ]);
   return {
@@ -31,6 +35,7 @@ export async function exportarBackup(db: Db, agora = new Date()): Promise<Backup
     questoes,
     tentativas,
     cards,
+    simulados,
     config: { dataProva: dataProva as string | undefined },
   };
 }
@@ -73,6 +78,12 @@ export function validarBackup(dados: unknown): Backup {
     if (!ehObj(t) || typeof t.questaoId !== 'string' || typeof t.data !== 'string' || typeof t.acertou !== 'boolean')
       throw new Error(`Tentativa inválida na posição ${i + 1}.`);
   });
+  // Formato 1 não tinha simulados: migra como lista vazia.
+  if (dados.formato >= 2 && !Array.isArray(dados.simulados)) throw new Error('Backup incompleto: falta a lista "simulados".');
+  const simulados = (dados.formato >= 2 ? dados.simulados : []) as unknown[];
+  simulados.forEach((s, i) => {
+    if (!ehObj(s) || typeof s.id !== 'string' || !Array.isArray(s.itens)) throw new Error(`Simulado inválido na posição ${i + 1}.`);
+  });
   cards.forEach((c, i) => {
     if (!ehObj(c) || typeof c.id !== 'string' || typeof c.proximaRevisao !== 'string')
       throw new Error(`Card inválido na posição ${i + 1}.`);
@@ -85,19 +96,21 @@ export function validarBackup(dados: unknown): Backup {
     questoes: questoes as Questao[],
     tentativas: tentativas as Tentativa[],
     cards: cards as Card[],
+    simulados: simulados as SimuladoConcluido[],
     config: ehObj(dados.config) ? (dados.config as Config) : {},
   };
 }
 
 /** Substitui TODOS os dados atuais pelos do backup (numa única transação). */
 export async function importarBackup(db: Db, backup: Backup): Promise<void> {
-  const nomes = ['topicos', 'questoes', 'tentativas', 'cards', 'config'] as const;
+  const nomes = ['topicos', 'questoes', 'tentativas', 'cards', 'simulados', 'config'] as const;
   const tx = db.transaction([...nomes], 'readwrite');
   await Promise.all(nomes.map((n) => tx.objectStore(n).clear()));
   for (const t of backup.topicos) await tx.objectStore('topicos').put(t);
   for (const q of backup.questoes) await tx.objectStore('questoes').put(q);
   for (const t of backup.tentativas) await tx.objectStore('tentativas').put(t);
   for (const c of backup.cards) await tx.objectStore('cards').put(c);
+  for (const s of backup.simulados) await tx.objectStore('simulados').put(s);
   if (backup.config.dataProva) await tx.objectStore('config').put(backup.config.dataProva, 'dataProva');
   await tx.done;
 }

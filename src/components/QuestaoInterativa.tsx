@@ -5,14 +5,17 @@ export function Alternativas({
   questao,
   escolhida,
   desabilitado,
+  revelar,
   aoEscolher,
 }: {
   questao: Questao;
   escolhida?: number;
   desabilitado?: boolean;
+  /** mostra a correta mesmo sem resposta (ex.: questão em branco no relatório) */
+  revelar?: boolean;
   aoEscolher: (i: number) => void;
 }) {
-  const respondida = escolhida !== undefined;
+  const respondida = escolhida !== undefined || !!revelar;
   return (
     <ol className="alternativas" aria-label="Alternativas">
       {questao.alternativas.map((alt, i) => {

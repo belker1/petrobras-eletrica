@@ -1,12 +1,13 @@
-import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction } from 'idb';
+import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction, type StoreNames } from 'idb';
 import { calcularDominio } from '../domain/dominio';
 import { dataLocalISO } from '../domain/datas';
 import { cardDeErro, cardId, revisarCard } from '../domain/revisao';
+import { corrigirSimulado, type SimuladoConcluido, type SimuladoEmAndamento } from '../domain/simulado';
 import type { Card, Modo, Questao, Tentativa, Topico } from '../domain/tipos';
 
 export const NOME_DB = 'petrobras-eletrica';
 /** Versão do schema do IndexedDB. Subiu? Escreva a migração em `upgrade`. */
-export const VERSAO_DB = 1;
+export const VERSAO_DB = 2;
 
 export interface Config {
   /** data da prova, AAAA-MM-DD */
@@ -19,6 +20,8 @@ export interface Schema extends DBSchema {
   tentativas: { key: number; value: Tentativa; indexes: { questaoId: string } };
   cards: { key: string; value: Card };
   config: { key: string; value: unknown };
+  /** v2 */
+  simulados: { key: string; value: SimuladoConcluido };
 }
 
 export type Db = IDBPDatabase<Schema>;
@@ -32,6 +35,10 @@ export function abrirDb(nome = NOME_DB): Promise<Db> {
         db.createObjectStore('tentativas', { keyPath: 'id', autoIncrement: true }).createIndex('questaoId', 'questaoId');
         db.createObjectStore('cards', { keyPath: 'id' });
         db.createObjectStore('config');
+      }
+      // v1 → v2: histórico de simulados (nada a converter nos dados existentes)
+      if (versaoAntiga < 2) {
+        db.createObjectStore('simulados', { keyPath: 'id' });
       }
     },
   });
@@ -87,25 +94,27 @@ export async function registrarTentativa(
   modo: Modo,
   agora = new Date(),
 ): Promise<ResultadoTentativa> {
-  const tx = db.transaction([...STORES_TENTATIVA], 'readwrite');
+  const tx = db.transaction(STORES_TENTATIVA, 'readwrite');
   const topico = await gravarTentativa(tx, questao, acertou, tempoSeg, modo, agora);
-
-  let card: Card | undefined;
-  if (!acertou) {
-    const cards = tx.objectStore('cards');
-    card = cardDeErro(questao, dataLocalISO(agora), await cards.get(cardId(questao.id)), agora);
-    await cards.put(card);
-  }
+  const card = acertou ? undefined : await gravarCardDeErro(tx, questao, agora);
   await tx.done;
   return { topico, card };
 }
 
-const STORES_TENTATIVA = ['questoes', 'tentativas', 'topicos', 'cards'] as const;
-type TxTentativa = IDBPTransaction<Schema, (typeof STORES_TENTATIVA)[number][], 'readwrite'>;
+const STORES_TENTATIVA: StoreNames<Schema>[] = ['questoes', 'tentativas', 'topicos', 'cards'];
+type TxEscrita = IDBPTransaction<Schema, StoreNames<Schema>[], 'readwrite'>;
+
+/** Cria o card de erro ou reinicia o existente para 1 dia (dentro de uma transação existente). */
+async function gravarCardDeErro(tx: TxEscrita, questao: Questao, agora: Date): Promise<Card> {
+  const cards = tx.objectStore('cards');
+  const card = cardDeErro(questao, dataLocalISO(agora), await cards.get(cardId(questao.id)), agora);
+  await cards.put(card);
+  return card;
+}
 
 /** Grava a tentativa e recalcula domínio e último estudo do tópico (dentro de uma transação existente). */
 async function gravarTentativa(
-  tx: TxTentativa,
+  tx: TxEscrita,
   questao: Questao,
   acertou: boolean,
   tempoSeg: number,
@@ -144,7 +153,7 @@ export async function revisarCardNoBanco(
   tempoSeg = 0,
   agora = new Date(),
 ): Promise<ResultadoRevisao> {
-  const tx = db.transaction([...STORES_TENTATIVA], 'readwrite');
+  const tx = db.transaction(STORES_TENTATIVA, 'readwrite');
   const atual = await tx.objectStore('cards').get(id);
   if (!atual) throw new Error('Card não encontrado (pode ter sido excluído).');
   let topico: Topico | undefined;
@@ -173,4 +182,53 @@ export async function lerConfig(db: Db): Promise<Config> {
 export async function salvarDataProva(db: Db, data: string | undefined): Promise<void> {
   if (data) await db.put('config', data, 'dataProva');
   else await db.delete('config', 'dataProva');
+}
+
+// ---------- Simulado ----------
+
+const CHAVE_ANDAMENTO = 'simuladoEmAndamento';
+
+export async function lerSimuladoEmAndamento(db: Db): Promise<SimuladoEmAndamento | undefined> {
+  return (await db.get('config', CHAVE_ANDAMENTO)) as SimuladoEmAndamento | undefined;
+}
+
+export async function salvarSimuladoEmAndamento(db: Db, s: SimuladoEmAndamento): Promise<void> {
+  await db.put('config', s, CHAVE_ANDAMENTO);
+}
+
+/** Descarta o simulado em andamento sem gravar nenhuma resposta. */
+export async function descartarSimuladoEmAndamento(db: Db): Promise<void> {
+  await db.delete('config', CHAVE_ANDAMENTO);
+}
+
+/**
+ * Entrega o simulado numa única transação: corrige, grava uma tentativa (modo "simulado") por questão —
+ * em branco conta como erro —, recalcula domínios, manda os erros para o caderno, salva no histórico
+ * e apaga o andamento.
+ */
+export async function entregarSimulado(
+  db: Db,
+  s: SimuladoEmAndamento,
+  tempoEsgotado: boolean,
+  agora = new Date(),
+): Promise<SimuladoConcluido> {
+  const stores: StoreNames<Schema>[] = [...STORES_TENTATIVA, 'simulados', 'config'];
+  const tx = db.transaction(stores, 'readwrite');
+  const questoes = new Map<string, Questao>();
+  for (const id of s.questaoIds) {
+    const q = await tx.objectStore('questoes').get(id);
+    if (q) questoes.set(id, q);
+  }
+  const concluido = corrigirSimulado(s, questoes, agora, tempoEsgotado);
+  for (const [i, item] of concluido.itens.entries()) {
+    const q = questoes.get(item.questaoId)!;
+    // +i ms: mantém a ordem das tentativas estável no cálculo de domínio
+    const instante = new Date(agora.getTime() + i);
+    await gravarTentativa(tx, q, item.acertou, item.tempoSeg, 'simulado', instante);
+    if (!item.acertou) await gravarCardDeErro(tx, q, agora);
+  }
+  await tx.objectStore('simulados').put(concluido);
+  await tx.objectStore('config').delete(CHAVE_ANDAMENTO);
+  await tx.done;
+  return concluido;
 }

@@ -22,14 +22,6 @@ export function Plano() {
   );
 }
 
-export function Simulado() {
-  return (
-    <EmBreve titulo="Simulado">
-      <p>N questões cronometradas, correção só no fim e relatório por tópico.</p>
-    </EmBreve>
-  );
-}
-
 export function Formulario() {
   return (
     <EmBreve titulo="Formulário">

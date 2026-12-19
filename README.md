@@ -11,3 +11,15 @@ App pessoal de preparação para o concurso da Petrobras (Cesgranrio), ênfase E
 - `docs/topicos-edital.md`: conteúdo-base com pesos estimados (ajustar quando sair o edital).
 - `data/topicos.json`: os 28 tópicos usados pelo app.
 - `data/questoes-exemplo.json`: 6 questões autorais de exemplo, com resolução.
+
+## Acesso online (GitHub Pages)
+O app é publicado automaticamente em **https://belker1.github.io/petrobras-eletrica/** a cada push na `main`
+(workflow `.github/workflows/pages.yml`: roda os testes, faz o build e publica). Funciona no navegador do PC, tablet e celular.
+
+**Seus dados ficam em cada navegador** (IndexedDB), não no GitHub: o progresso do PC não aparece sozinho no tablet.
+Para levar o progresso de um aparelho para outro, use **Exportar backup** num e **Importar backup** no outro (Painel).
+Limpar os dados do navegador apaga o progresso — exporte backups de vez em quando.
+
+## Rodar localmente
+- `npm install` e depois `npm run dev` → http://localhost:5180
+- `npm test` (testes) · `npm run build` (gera `dist/`)

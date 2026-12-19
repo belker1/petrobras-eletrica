@@ -5,12 +5,28 @@ import { AREAS, ORDEM_AREAS, type Topico } from '../domain/tipos';
 import { buscarSecoes, idSecao, SECOES, type SecaoFormulario } from '../formulario/formulario';
 import type { Dados } from '../store/useDados';
 
+const CONSULTA_ESTREITA = '(max-width: 800px)';
+
+/** true em telas estreitas (tablet em pé, celular): o índice vira uma lista recolhível. */
+function useTelaEstreita(): boolean {
+  const [estreita, setEstreita] = useState(() => window.matchMedia(CONSULTA_ESTREITA).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(CONSULTA_ESTREITA);
+    const mudar = () => setEstreita(mq.matches);
+    mq.addEventListener('change', mudar);
+    return () => mq.removeEventListener('change', mudar);
+  }, []);
+  return estreita;
+}
+
 function topicoDaUrl(): string | undefined {
   return new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('topico') ?? undefined;
 }
 
 export function Formulario({ dados }: { dados: Dados }) {
   const [busca, setBusca] = useState('');
+  const estreita = useTelaEstreita();
+  const [indiceAberto, setIndiceAberto] = useState(false);
   const topicoPorId = useMemo(() => new Map(dados.topicos.map((t) => [t.id, t])), [dados.topicos]);
 
   const encontrados = buscarSecoes(SECOES, busca);
@@ -40,8 +56,31 @@ export function Formulario({ dados }: { dados: Dados }) {
 
   function irPara(e: React.MouseEvent, s: SecaoFormulario) {
     e.preventDefault();
+    // Fecha o índice recolhível ANTES de rolar: senão a página encolhe durante a rolagem e para no lugar errado.
+    e.currentTarget.closest('details')?.removeAttribute('open');
+    setIndiceAberto(false);
     document.getElementById(idSecao(s.topicoId))?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
+
+  const totalSecoes = grupos.reduce((n, g) => n + g.secoes.length, 0);
+  const listaIndice = (
+    <nav>
+      {grupos.map((g) => (
+        <div key={g.area}>
+          <div className="indice-area">{AREAS[g.area]}</div>
+          <ul>
+            {g.secoes.map((s) => (
+              <li key={s.topicoId}>
+                <a href={`#formulario?topico=${s.topicoId}`} onClick={(e) => irPara(e, s)}>
+                  {s.titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
 
   return (
     <>
@@ -63,22 +102,16 @@ export function Formulario({ dados }: { dados: Dados }) {
               {encontrados.length} {encontrados.length === 1 ? 'seção' : 'seções'}
             </p>
           )}
-          <nav>
-            {grupos.map((g) => (
-              <div key={g.area}>
-                <div className="indice-area">{AREAS[g.area]}</div>
-                <ul>
-                  {g.secoes.map((s) => (
-                    <li key={s.topicoId}>
-                      <a href={`#formulario?topico=${s.topicoId}`} onClick={(e) => irPara(e, s)}>
-                        {s.titulo}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
+          {estreita ? (
+            <details className="indice-recolhivel" open={indiceAberto} onToggle={(e) => setIndiceAberto(e.currentTarget.open)}>
+              <summary>
+                Índice ({totalSecoes} {totalSecoes === 1 ? 'tópico' : 'tópicos'})
+              </summary>
+              {listaIndice}
+            </details>
+          ) : (
+            listaIndice
+          )}
         </aside>
 
         <div className="formulario-conteudo">

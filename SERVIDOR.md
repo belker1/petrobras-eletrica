@@ -17,13 +17,13 @@ Todos os comandos rodam como **root** (`sudo su`). Cada etapa tem **um comando**
 
 | Etapa | O que faz | Status | Observação |
 |---|---|---|---|
-| 0 | Conferir portas e Node | ⏳ pendente | |
-| 1 | Usuário e pastas | ⏳ pendente | |
-| 2 | Clonar o repositório | ⏳ pendente | |
-| 3 | Instalar, testar e compilar | ⏳ pendente | |
-| 4 | Publicar em `/var/www` | ⏳ pendente | |
-| 5 | Bloco no Caddy (`:8084`) | ⏳ pendente | |
-| 6 | Publicar na tailnet (`:8446`) | ⏳ pendente | |
+| 0 | Conferir portas e Node | ✅ 22/12/2026 | Node v22.24.0; 8084 e 8446 livres |
+| 1 | Usuário e pastas | ✅ 22/12/2026 | uid 985; três pastas `drwxr-xr-x` do usuário do app |
+| 2 | Clonar o repositório | ✅ 22/12/2026 | `main` em `a1c8eef` |
+| 3 | Instalar, testar e compilar | ✅ 22/12/2026 | 50 pacotes; 546 testes ok; build ok (avisos esperados: veja a etapa 3) |
+| 4 | Publicar em `/var/www` | ✅ 22/12/2026 | `index.html` e `assets/`; `namei` com `r-x` em todos os níveis |
+| 5 | Bloco no Caddy (`:8084`) | ✅ 22/12/2026 | `CADDY OK`; `diff -w` só com o bloco novo; 80/8081/8082/8083/8084 → 200; `no-cache`; só em 127.0.0.1 |
+| 6 | Publicar na tailnet (`:8446`) | 🟡 22/12/2026 | `serve` ativo em :8446 → 127.0.0.1:8084. O `curl` no próprio servidor deu `000`: falta a verificação nova da etapa 6 e abrir no navegador |
 | 7 | Levar o progresso (backup) | ⏳ pendente | feito no navegador |
 
 ---
@@ -71,10 +71,16 @@ Deve mostrar o último commit da `main`.
 `--ignore-scripts` é seguro aqui: o único script de instalação do projeto é o do `fsevents`, que é só para macOS. Os binários do Rolldown, do TypeScript 7 e do lightningcss já vêm pré-compilados para Linux e não precisam de `build-essential`.
 
 ```bash
-runuser -u petrobras-eletrica -- env HOME=/var/cache/petrobras-eletrica npm_config_cache=/var/cache/petrobras-eletrica/npm bash -c 'set -e; cd /opt/petrobras-eletrica; npm ci --ignore-scripts --no-audit --no-fund; npm test; npm run build' && echo "ETAPA 3 OK"
+runuser -u petrobras-eletrica -- env HOME=/var/cache/petrobras-eletrica npm_config_cache=/var/cache/petrobras-eletrica/npm npm_config_update_notifier=false bash -c 'set -e; cd /opt/petrobras-eletrica; npm ci --ignore-scripts --no-audit --no-fund; npm test; npm run build' && echo "ETAPA 3 OK"
 ```
 
-**Verificação:** no meio da saída deve aparecer `Tests  546 passed` (ou mais, se houver questões novas) e `✓ built`, e no fim `ETAPA 3 OK`. Depois:
+**Verificação:** no meio da saída deve aparecer `Tests  546 passed` (ou mais, se houver questões novas) e `✓ built`, e no fim `ETAPA 3 OK`.
+
+Dois avisos aparecem e não indicam erro:
+- `stderr | … motores-inducao.md … Unrecognized Unicode character "º"`: aviso do KaTeX num teste do Formulário. O teste passa.
+- `Some chunks are larger than 500 kB`: tamanho do pacote JavaScript, que só pesa no primeiro carregamento.
+
+Depois:
 
 ```bash
 ls -l /opt/petrobras-eletrica/dist/index.html /opt/petrobras-eletrica/dist/assets | head
@@ -184,13 +190,22 @@ O que esperar:
 tailscale serve --bg --https=8446 http://127.0.0.1:8084 && tailscale serve status
 ```
 
-**Verificação:** o `tailscale serve status` deve listar `:8446` repassando para `http://127.0.0.1:8084`, e as portas 443, 8443, 8444 e 8445 continuam lá. Para testar pela tailnet sem digitar o nome dela:
+**Verificação:** o `tailscale serve status` deve listar `:8446` repassando para `http://127.0.0.1:8084`, e as portas 443, 8443, 8444 e 8445 continuam lá.
+
+Para testar o HTTPS pela tailnet sem digitar o nome dela, rode o comando abaixo. Ele confere o DNS e depois faz o `curl` direto no IP do Tailscale (`--resolve`), para separar "o nome não resolve" de "o HTTPS não responde":
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' "https://$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))'):8446/"
+H=$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))'); I=$(tailscale ip -4); echo "IP tailscale: $I"; getent hosts "$H" >/dev/null && echo "DNS: resolve" || echo "DNS: o nome não resolve neste servidor"; for p in 8445 8446; do echo ":$p → $(curl -s -m 30 -o /dev/null -w '%{http_code} %{errormsg}' --resolve "$H:$p:$I" "https://$H:$p/")"; done
 ```
 
-Deve responder `200`. Depois abra `https://web.<tailnet>.ts.net:8446/` no PC e no tablet, ambos na tailnet.
+O que esperar:
+
+- `:8446 → 200`.
+- `:8445 → 200`, que serve de comparação com o diário de tarefas.
+- `DNS: o nome não resolve` não é problema. É comum quando o servidor não usa o MagicDNS (`--accept-dns=false`); o `--resolve` contorna isso.
+- Se vier `000` com um erro de certificado ou de timeout, espere um minuto e repita. Na primeira conexão numa porta nova, o Tailscale ainda pode estar emitindo o certificado HTTPS.
+
+**Prova final:** abra `https://web.<tailnet>.ts.net:8446/` no PC e no tablet, ambos na tailnet. Deve abrir o Painel do app.
 
 ## Etapa 7 — Levar o progresso (no navegador)
 
@@ -209,7 +224,7 @@ O IndexedDB é separado por endereço. O que você já estudou no GitHub Pages (
 Um comando. Ele só publica se o `git pull`, a instalação, os testes e o build passarem. Se algo falhar, o site continua na versão anterior.
 
 ```bash
-runuser -u petrobras-eletrica -- env HOME=/var/cache/petrobras-eletrica npm_config_cache=/var/cache/petrobras-eletrica/npm bash -c 'set -e; cd /opt/petrobras-eletrica; git pull --ff-only; npm ci --ignore-scripts --no-audit --no-fund; npm test; npm run build; rsync -a --delete dist/ /var/www/petrobras-eletrica/; git log --oneline -1' && echo "ATUALIZADO" || echo "NÃO PUBLICADO: veja o erro acima (o site continua na versão anterior)"
+runuser -u petrobras-eletrica -- env HOME=/var/cache/petrobras-eletrica npm_config_cache=/var/cache/petrobras-eletrica/npm npm_config_update_notifier=false bash -c 'set -e; cd /opt/petrobras-eletrica; git pull --ff-only; npm ci --ignore-scripts --no-audit --no-fund; npm test; npm run build; rsync -a --delete dist/ /var/www/petrobras-eletrica/; git log --oneline -1' && echo "ATUALIZADO" || echo "NÃO PUBLICADO: veja o erro acima (o site continua na versão anterior)"
 ```
 
 Não precisa recarregar o Caddy: os arquivos novos são servidos na hora. O `Cache-Control: no-cache` faz o navegador buscar a versão nova; se a aba já estava aberta, recarregue.
@@ -229,4 +244,5 @@ Não precisa recarregar o Caddy: os arquivos novos são servidos na hora. O `Cac
 | `:8084` dá `403` ou `404` | Faltou a etapa 4, ou permissão | `ls -l /var/www/petrobras-eletrica` e `namei -m /var/www/petrobras-eletrica/index.html` |
 | Página em branco na tailnet | Build antigo, ou cache de uma aba aberta | Recarregue a aba; confira `curl -s http://127.0.0.1:8084/ \| head` |
 | Dados "sumiram" no endereço novo | IndexedDB é por endereço | Etapa 7: exportar no antigo, importar no novo |
+| `curl` pela tailnet dá `000` no próprio servidor | O nome não resolve no servidor (sem MagicDNS) ou o certificado ainda está sendo emitido | Use o comando de verificação da etapa 6, que usa `--resolve` no IP do Tailscale e mostra a mensagem de erro; o teste que vale é abrir no navegador de outro aparelho |
 | Tirar o app da tailnet | — | `tailscale serve --https=8446 off` |

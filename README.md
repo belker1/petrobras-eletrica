@@ -14,9 +14,9 @@ App pessoal de preparação para o concurso da Petrobras (Cesgranrio), ênfase E
 - `data/provas/*.json`: gabaritos oficiais de provas anteriores e o tópico de cada questão (sem enunciados).
 - `docs/mapa-provas-anteriores.md`: o que as provas anteriores cobraram, por tópico.
 
-## Acesso online (GitHub Pages)
-O app é publicado automaticamente em **https://belker1.github.io/petrobras-eletrica/** a cada push na `main`
-(workflow `.github/workflows/pages.yml`: roda os testes, faz o build e publica). Funciona no navegador do PC, tablet e celular.
+## Acesso online (servidor pessoal)
+O app roda no servidor pessoal `web`, só na tailnet: `https://web.<tailnet>.ts.net:8446/`. Funciona no navegador do PC, do tablet e do celular.
+A instalação e o comando de atualização estão em `SERVIDOR.md`. O app não é publicado no GitHub Pages.
 
 **Seus dados ficam em cada navegador** (IndexedDB), não no GitHub: o progresso do PC não aparece sozinho no tablet.
 Para levar o progresso de um aparelho para outro, use **Exportar backup** num e **Importar backup** no outro (Painel).

@@ -211,7 +211,7 @@ O que esperar:
 
 ## Etapa 7 — Levar o progresso (no navegador)
 
-O IndexedDB é separado por endereço. O que você já estudou no GitHub Pages (ou em `localhost:5180`) **não aparece sozinho** no endereço novo.
+O IndexedDB é separado por endereço. O que você já estudou em outro endereço (por exemplo, `localhost:5180`) **não aparece sozinho** no endereço novo.
 
 1. No endereço antigo: **Painel → Exportar backup**. Isso baixa um `.json`.
 2. No endereço novo (`:8446`): **Painel → Importar backup**. Isso substitui os dados do navegador novo pelos do arquivo.

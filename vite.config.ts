@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Caminhos relativos: o build funciona tanto em belker1.github.io/petrobras-eletrica/ quanto aberto localmente.
+  // Caminhos relativos: o build funciona na raiz de qualquer site (servidor pessoal) ou numa subpasta.
   // A navegação usa hash (#painel, #questoes…), então não é preciso configurar rotas no servidor.
   base: './',
   // Porta fixa: o IndexedDB é separado por origem (porta), então mudar de porta "esconde" os dados.

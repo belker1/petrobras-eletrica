@@ -17,6 +17,8 @@ Todos os comandos rodam como **root** (`sudo su`). Cada etapa tem **um comando**
 
 **Deploy concluído em 22/12/2026.** Para novas versões, use "Atualizar o app depois".
 
+**22/12/2026, reboot:** o Caddy não subiu porque o Caddyfile no disco estava corrompido. Foi recuperado com "Recuperar o Caddyfile": `Valid configuration`, `active` e as cinco portas em 200.
+
 | Etapa | O que faz | Status | Observação |
 |---|---|---|---|
 | 0 | Conferir portas e Node | ✅ 22/12/2026 | Node v22.24.0; 8084 e 8446 livres |

@@ -23,7 +23,7 @@ Todos os comandos rodam como **root** (`sudo su`). Cada etapa tem **um comando**
 | 3 | Instalar, testar e compilar | ✅ 22/12/2026 | 50 pacotes; 546 testes ok; build ok (avisos esperados: veja a etapa 3) |
 | 4 | Publicar em `/var/www` | ✅ 22/12/2026 | `index.html` e `assets/`; `namei` com `r-x` em todos os níveis |
 | 5 | Bloco no Caddy (`:8084`) | ✅ 22/12/2026 | `CADDY OK`; `diff -w` só com o bloco novo; 80/8081/8082/8083/8084 → 200; `no-cache`; só em 127.0.0.1 |
-| 6 | Publicar na tailnet (`:8446`) | 🟡 22/12/2026 | `serve` ativo em :8446 → 127.0.0.1:8084. O `curl` no próprio servidor deu `000`: falta a verificação nova da etapa 6 e abrir no navegador |
+| 6 | Publicar na tailnet (`:8446`) | ✅ 22/12/2026 | `serve` em :8446 → 127.0.0.1:8084; via `--resolve` no IP do Tailscale: :8446 → 200 (e :8445 → 200). O servidor não resolve o próprio nome (sem MagicDNS): por isso o primeiro `curl` deu `000` |
 | 7 | Levar o progresso (backup) | ⏳ pendente | feito no navegador |
 
 ---

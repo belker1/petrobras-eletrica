@@ -15,6 +15,8 @@ Todos os comandos rodam como **root** (`sudo su`). Cada etapa tem **um comando**
 
 ## Andamento
 
+**Deploy concluído em 22/12/2026.** Para novas versões, use "Atualizar o app depois".
+
 | Etapa | O que faz | Status | Observação |
 |---|---|---|---|
 | 0 | Conferir portas e Node | ✅ 22/12/2026 | Node v22.24.0; 8084 e 8446 livres |
@@ -24,7 +26,7 @@ Todos os comandos rodam como **root** (`sudo su`). Cada etapa tem **um comando**
 | 4 | Publicar em `/var/www` | ✅ 22/12/2026 | `index.html` e `assets/`; `namei` com `r-x` em todos os níveis |
 | 5 | Bloco no Caddy (`:8084`) | ✅ 22/12/2026 | `CADDY OK`; `diff -w` só com o bloco novo; 80/8081/8082/8083/8084 → 200; `no-cache`; só em 127.0.0.1 |
 | 6 | Publicar na tailnet (`:8446`) | ✅ 22/12/2026 | `serve` em :8446 → 127.0.0.1:8084; via `--resolve` no IP do Tailscale: :8446 → 200 (e :8445 → 200). O servidor não resolve o próprio nome (sem MagicDNS): por isso o primeiro `curl` deu `000` |
-| 7 | Levar o progresso (backup) | ⏳ pendente | feito no navegador |
+| 7 | Levar o progresso (backup) | ➖ dispensada 22/12/2026 | sem progresso a levar agora; se precisar depois, siga a etapa 7 |
 
 ---
 

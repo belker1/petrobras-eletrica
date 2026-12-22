@@ -231,6 +231,95 @@ runuser -u petrobras-eletrica -- env HOME=/var/cache/petrobras-eletrica npm_conf
 
 Não precisa recarregar o Caddy: os arquivos novos são servidos na hora. O `Cache-Control: no-cache` faz o navegador buscar a versão nova; se a aba já estava aberta, recarregue.
 
+## Depois de reiniciar o servidor
+
+Tudo sobe sozinho no boot:
+
+- `caddy` e `tailscaled` são serviços `enabled` no systemd.
+- As regras do `tailscale serve --bg` ficam salvas e voltam com o `tailscaled`.
+- As APIs dos outros apps sobem pelas próprias units.
+- Este app não tem serviço próprio: o Caddy serve os arquivos.
+
+Para conferir, rode como root (o prompt precisa mostrar `root@web`):
+
+```bash
+for u in caddy tailscaled; do printf '%-11s enabled=%s active=%s\n' "$u" "$(systemctl is-enabled $u)" "$(systemctl is-active $u)"; done; echo "== Caddyfile"; caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1 | tail -1; echo "== APIs"; ss -ltnp | grep -E '127.0.0.1:(8090|3002) ' || echo "nenhuma API escutando"; echo "== units com falha"; systemctl --failed --no-legend; echo "== sites"; for p in 80 8081 8082 8083 8084; do echo "$p → $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$p/)"; done; echo "== tailnet"; tailscale serve status
+```
+
+O esperado é:
+
+- `enabled=enabled active=active` nas duas linhas;
+- `Valid configuration` no Caddyfile;
+- 8090 e 3002 escutando;
+- nenhuma unit com falha;
+- as cinco portas em `200`;
+- as cinco regras do `serve`.
+
+**Atenção: o `systemctl reload caddy` recusa um Caddyfile inválido e segue com a configuração anterior, que fica na memória.** Um arquivo quebrado no disco passa despercebido até o próximo boot, e aí o Caddy não sobe: todos os sites dão `000`. Isso aconteceu em 22/12/2026: um heredoc colado no terminal saiu embaralhado e gravou saída de terminal dentro do Caddyfile. **Depois de qualquer edição, só confie no `caddy validate`.**
+
+### Recuperar o Caddyfile (todos os sites, incluindo o `:8084`)
+
+O comando guarda o arquivo quebrado em `/etc/caddy/Caddyfile.quebrado-<data>`, grava a versão completa e válida, formata, valida, reinicia o Caddy e testa as cinco portas:
+
+```bash
+cp -a /etc/caddy/Caddyfile /etc/caddy/Caddyfile.quebrado-$(date +%Y%m%d-%H%M%S) && cat > /etc/caddy/Caddyfile <<'EOF'
+(estatico) {
+    encode gzip
+    header Cache-Control "no-cache"
+    file_server {
+        hide .git
+    }
+}
+
+# trilha-hsk
+:80 {
+    root * /var/www/trilha-hsk
+    import estatico
+}
+
+# treinador de piano
+:8081 {
+    bind 127.0.0.1
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8090
+    }
+    handle {
+        root * /var/www/treinador-de-piano-app
+        import estatico
+    }
+}
+
+# central de hábitos (v2 + tema pokémon)
+:8082 {
+    bind 127.0.0.1
+    handle /api/* {
+        reverse_proxy 127.0.0.1:3002
+    }
+    handle {
+        root * /var/www/central-habitos
+        import estatico
+    }
+}
+
+# diário de tarefas (só estático: os dados ficam no navegador, não há API)
+:8083 {
+    bind 127.0.0.1
+    root * /var/www/diario-tarefas
+    import estatico
+}
+
+# petrobras-eletrica (só estático: os dados ficam no navegador, não há API)
+:8084 {
+    bind 127.0.0.1
+    root * /var/www/petrobras-eletrica
+    import estatico
+}
+EOF
+caddy fmt --overwrite /etc/caddy/Caddyfile && caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile && systemctl restart caddy && sleep 2 && systemctl is-active caddy && for p in 80 8081 8082 8083 8084; do echo "$p → $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$p/)"; done || echo "FALHOU: o Caddy não subiu — mande esta saída"
+```
+
+O que esperar: `Valid configuration`, `active` e as cinco portas em `200`. Se você mudou algum site depois deste guia (outra porta, outro `root`), ajuste o bloco no comando antes de colar.
+
 ## Se algo der errado
 
 | Sintoma | Causa provável | O que fazer |
@@ -247,4 +336,6 @@ Não precisa recarregar o Caddy: os arquivos novos são servidos na hora. O `Cac
 | Página em branco na tailnet | Build antigo, ou cache de uma aba aberta | Recarregue a aba; confira `curl -s http://127.0.0.1:8084/ \| head` |
 | Dados "sumiram" no endereço novo | IndexedDB é por endereço | Etapa 7: exportar no antigo, importar no novo |
 | `curl` pela tailnet dá `000` no próprio servidor | O nome não resolve no servidor (sem MagicDNS) ou o certificado ainda está sendo emitido | Use o comando de verificação da etapa 6, que usa `--resolve` no IP do Tailscale e mostra a mensagem de erro; o teste que vale é abrir no navegador de outro aparelho |
+| Depois de um reboot, todos os sites dão `000` e o `caddy` está `failed` | Caddyfile inválido no disco (o reload anterior recusou e o erro ficou escondido) | `caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile`; para corrigir, use "Recuperar o Caddyfile" |
+| `journalctl` mostra `No entries` ou o `systemctl` dá `Access denied` | O comando rodou como `webserver`, não como root | `sudo su` antes (o prompt deve mostrar `root@web`) |
 | Tirar o app da tailnet | — | `tailscale serve --https=8446 off` |
